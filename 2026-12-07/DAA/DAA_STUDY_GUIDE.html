@@ -1,0 +1,2005 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAA — Guia de Estudo</title><style>/* Estilo comum aos dossiers — pensado para leitura com PHDA/autismo:
+   blocos curtos, cores com significado fixo, muito espaço em branco. */
+:root{
+  --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fb;
+  --def:#1f5fbf;  --def-bg:#eef4ff;
+  --ex:#1d7a46;   --ex-bg:#ecf8f1;
+  --warn:#b5470b; --warn-bg:#fff3ea;
+  --exer:#6b3fb5; --exer-bg:#f4efff;
+  --sol:#3d5a40;  --sol-bg:#f1f6ef;
+  --obj:#0b6e79;  --obj-bg:#e9f7f8;
+  --src:#555f6e;  --src-bg:#f3f4f6;
+  --conf:#b0182d; --conf-bg:#fff0f2;
+  --key:#8a6d00;  --key-bg:#fff9e0;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:50rem;margin:0 auto;padding:1.5rem 1.5rem 6rem}
+h1,h2,h3,h4{line-height:1.25;font-weight:650}
+h1{font-size:1.75rem;margin:3rem 0 1rem;padding-bottom:.4rem;border-bottom:3px solid var(--ink)}
+h2{font-size:1.3rem;margin:2.2rem 0 .8rem;padding:.35rem .6rem;background:var(--paper);border-left:5px solid var(--ink);border-radius:4px}
+h3{font-size:1.08rem;margin:1.6rem 0 .5rem;color:#24324a}
+h4{font-size:1rem;margin:1.2rem 0 .4rem}
+p{margin:.5rem 0}
+ul,ol{margin:.4rem 0 .6rem;padding-left:1.4rem}
+li{margin:.18rem 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:#f1f3f7;padding:.05rem .3rem;border-radius:3px}
+pre{background:#f6f7fa;border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;overflow-x:auto;font-size:.85rem;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;vertical-align:top;text-align:left}
+th{background:#eef1f6;font-weight:600}
+tr:nth-child(even) td{background:#fafbfd}
+hr{border:none;border-top:1px dashed var(--line);margin:1.5rem 0}
+blockquote{margin:.6rem 0;padding:.3rem .9rem;border-left:4px solid var(--line);color:var(--muted)}
+.cover{padding:2rem 0 1rem;border-bottom:3px solid var(--ink);margin-bottom:1rem}
+.cover .k{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cover .t{font-size:2.1rem;font-weight:700;margin:.2rem 0}
+.cover .s{color:var(--muted)}
+
+/* Etiquetas de prioridade e de tipo de evidência */
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.05rem .4rem;border-radius:3px;vertical-align:middle;margin:0 .15rem;border:1px solid transparent;white-space:nowrap}
+.p-e{background:#c8102e;color:#fff}
+.p-i{background:#e8a317;color:#1d2433}
+.p-c{background:#dfe4ec;color:#3b4456}
+.ev-exp{background:#fff;border-color:#1f5fbf;color:#1f5fbf}
+.ev-pad{background:#fff;border-color:#6b3fb5;color:#6b3fb5}
+.ev-inf{background:#fff;border-color:#b5470b;color:#b5470b}
+.ev-comp{background:#fff;border-color:#555f6e;color:#555f6e}
+.time{background:#0b6e79;color:#fff}
+
+/* Caixas (admonitions) */
+.admonition{border:1px solid var(--line);border-left:6px solid var(--src);border-radius:6px;padding:.55rem .85rem .6rem;margin:.9rem 0;background:var(--src-bg);break-inside:avoid}
+.admonition>.admonition-title{font-weight:700;margin:0 0 .3rem;font-size:.95rem}
+.admonition p:last-child{margin-bottom:0}
+.admonition.def{border-left-color:var(--def);background:var(--def-bg)}
+.admonition.def>.admonition-title{color:var(--def)}
+.admonition.ex{border-left-color:var(--ex);background:var(--ex-bg)}
+.admonition.ex>.admonition-title{color:var(--ex)}
+.admonition.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.admonition.warn>.admonition-title{color:var(--warn)}
+.admonition.exer{border-left-color:var(--exer);background:var(--exer-bg)}
+.admonition.exer>.admonition-title{color:var(--exer)}
+.admonition.obj{border-left-color:var(--obj);background:var(--obj-bg)}
+.admonition.obj>.admonition-title{color:var(--obj)}
+.admonition.src{border-left-color:var(--src);background:var(--src-bg)}
+.admonition.src>.admonition-title{color:var(--src)}
+.admonition.conf{border-left-color:var(--conf);background:var(--conf-bg)}
+.admonition.conf>.admonition-title{color:var(--conf)}
+.admonition.key{border-left-color:var(--key);background:var(--key-bg)}
+.admonition.key>.admonition-title{color:var(--key)}
+.admonition.method{border-left-color:var(--obj);background:#fff}
+.admonition.method>.admonition-title{color:var(--obj)}
+.admonition.inf{border-left-color:var(--warn);background:#fff}
+.admonition.inf>.admonition-title{color:var(--warn)}
+.admonition.miss{border-left-color:#888;background:#fafafa;border-style:dashed}
+.admonition.miss>.admonition-title{color:#555}
+
+/* Soluções escondidas */
+details.sol{border:1px solid #c9d8c5;border-radius:6px;background:var(--sol-bg);margin:.5rem 0 1rem;padding:.2rem .8rem}
+details.sol>summary{cursor:pointer;font-weight:650;color:var(--sol);padding:.3rem 0}
+details.sol[open]>summary{border-bottom:1px dashed #c9d8c5;margin-bottom:.4rem}
+
+/* Diagramas */
+figure{margin:1rem 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* Navegação HTML */
+.layout{display:flex}
+nav.toc{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:18rem;flex:none;border-right:1px solid var(--line);background:var(--paper);padding:1rem .8rem;font-size:.86rem}
+nav.toc ul{list-style:none;padding-left:.7rem;margin:.1rem 0}
+nav.toc>ul{padding-left:0}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.12rem .3rem;border-radius:3px}
+nav.toc a:hover{background:#e6eaf2}
+nav.toc .tools{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+nav.toc button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.2rem .45rem;cursor:pointer}
+.content{flex:1;min-width:0}
+section.collapsible>h2{cursor:pointer}
+section.collapsible>h2::after{content:" ▾";color:var(--muted);font-weight:400}
+section.collapsible.closed>h2::after{content:" ▸"}
+section.collapsible.closed>*:not(h2){display:none}
+.legend{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;margin:1rem 0;background:#fff}
+@media (max-width:900px){nav.toc{display:none}}
+
+/* Impressão / PDF */
+@media print{
+  html{font-size:10.5pt}
+  main{max-width:none;padding:0}
+  nav.toc,.noprint{display:none!important}
+  h1{break-before:page;margin-top:0}
+  h1.first,.cover+h1{break-before:auto}
+  h2,h3{break-after:avoid}
+  table,pre,.admonition,figure{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  details.sol>summary{display:none}
+}
+</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.querySelector('main'); let sec=null;
+  for(const el of [...m.children]){
+    if(el.tagName==='H1'||el.classList.contains('cover')){sec=null;continue}
+    if(el.tagName==='H2'){sec=document.createElement('section');sec.className='collapsible';el.before(sec);sec.append(el);
+      el.title='Clique para recolher/expandir';el.addEventListener('click',e=>e.currentTarget.parentElement.classList.toggle('closed'));continue}
+    if(sec) sec.append(el);
+  }
+  const all=(f)=>document.querySelectorAll('section.collapsible').forEach(f);
+  document.getElementById('b-exp').onclick=()=>all(s=>s.classList.remove('closed'));
+  document.getElementById('b-col').onclick=()=>all(s=>s.classList.add('closed'));
+  document.getElementById('b-sol').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=true);
+  document.getElementById('b-hid').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=false);
+  const reveal=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(t){let p=t.closest('section.collapsible');if(p)p.classList.remove('closed');
+      if(t.tagName==='H2'&&t.parentElement.classList.contains('collapsible'))t.parentElement.classList.remove('closed');t.scrollIntoView();}};
+  window.addEventListener('hashchange',reveal); reveal();
+});
+</script></head><body><div class="layout"><nav class="toc"><div class="tools noprint"><button id="b-exp">Expandir tudo</button><button id="b-col">Recolher tudo</button><button id="b-sol">Mostrar soluções</button><button id="b-hid">Esconder soluções</button></div><b>Índice</b><ul><li><a href="#a-orientacao">A. Orientação</a><ul><li><a href="#a1-informacao-da-prova">A1. Informação da prova</a></li><li><a href="#a2-codigos-das-fontes">A2. Códigos das fontes</a></li><li><a href="#a3-mapa-global">A3. Mapa global</a></li><li><a href="#a4-como-estudar-hoje-16501800">A4. Como estudar hoje (16:50–18:00)</a></li></ul></li><li><a href="#b-explicacao-por-tema">B. Explicação por tema</a><ul><li><a href="#b1-fundamentos-e-processo-essencial">B1. Fundamentos e processo ESSENCIAL</a></li><li><a href="#b2-preparacao-e-exploracao-de-dados-essencial">B2. Preparação e exploração de dados ESSENCIAL</a></li><li><a href="#b3-avaliacao-de-modelos-essencial">B3. Avaliação de modelos ESSENCIAL</a></li><li><a href="#b4-regressao-linear-e-logistica-descida-do-gradiente-t3-importante">B4. Regressão linear e logística, descida do gradiente [T3] IMPORTANTE</a></li><li><a href="#b5-arvores-de-decisao-t4-pl2-pl5-f2-f5-essencial">B5. Árvores de decisão [T4; PL2; PL5; F2; F5] ESSENCIAL</a></li><li><a href="#b6-ensembles-t5-pl6-f6-essencial">B6. Ensembles [T5; PL6; F6] ESSENCIAL</a></li><li><a href="#b7-redes-neuronais-artificiais-t6-pl8-f8-importante">B7. Redes neuronais artificiais [T6; PL8; F8] IMPORTANTE</a></li><li><a href="#b8-aprendizagem-nao-supervisionada-t8-pl9-f9-importante">B8. Aprendizagem não supervisionada [T8; PL9; F9] IMPORTANTE</a></li><li><a href="#b9-svm-t9-pl10a-f10a-essencial">B9. SVM [T9; PL10a; F10a] ESSENCIAL</a></li><li><a href="#b10-aprendizagem-por-reforco-t10-pl10b-f10b-essencial">B10. Aprendizagem por reforço [T10; PL10b; F10b] ESSENCIAL</a></li><li><a href="#b11-interpretabilidade-pl7-f7-complementar">B11. Interpretabilidade [PL7; F7] COMPLEMENTAR</a></li><li><a href="#b12-hiperparametros-e-tuning-pl5-f5-t6-importante">B12. Hiperparâmetros e tuning [PL5; F5; T6] IMPORTANTE</a></li></ul></li><li><a href="#c-fichas-praticas-e-metodologia">C. Fichas práticas e metodologia</a><ul><li><a href="#c1-fichas-e-teoria">C1. Fichas e teoria</a></li><li><a href="#c2-metodo-para-o-grupo-4-corrigir-codigo-essencial">C2. Método para o Grupo 4 (corrigir código) ESSENCIAL</a></li><li><a href="#c3-metodo-para-os-vf-justificados-g3">C3. Método para os V/F justificados (G3)</a></li></ul></li><li><a href="#d-analise-das-provas-anteriores">D. Análise das provas anteriores</a><ul><li><a href="#d1-evolucao-do-formato-explicito-nas-fontes">D1. Evolução do formato EXPLÍCITO NAS FONTES</a></li><li><a href="#d2-frequencia-de-temas-202223-202526-padrao-observado">D2. Frequência de temas (2022/23 → 2025/26) PADRÃO OBSERVADO</a></li><li><a href="#d3-padroes-observados-padrao-observado">D3. Padrões observados PADRÃO OBSERVADO</a></li></ul></li><li><a href="#e-preparacao-ativa">E. Preparação ativa</a><ul><li><a href="#e1-grupo-4-real-corrigir-codigo-x6-202526">E1. Grupo 4 real: corrigir código (X6, 2025/26)</a></li><li><a href="#e2-grupos-3-e-5-reais-vf">E2. Grupos 3 e 5 reais (V/F)</a></li><li><a href="#e3-grupos-1-e-2-reais">E3. Grupos 1 e 2 reais</a></li><li><a href="#e4-calculos">E4. Cálculos</a></li><li><a href="#e5-solucoes-propostas-nao-oficiais">E5. Soluções (propostas, não oficiais)</a></li></ul></li><li><a href="#f-revisao-rapida">F. Revisão rápida</a><ul><li><a href="#f1-formulas-e-definicoes-numa-pagina">F1. Fórmulas e definições numa página</a></li><li><a href="#f2-pares-que-o-exame-confunde">F2. Pares que o exame confunde</a></li><li><a href="#f3-api-sklearnpandas-a-forma-correta">F3. API sklearn/pandas: a forma correta</a></li><li><a href="#f4-lista-de-verificacao-antes-do-exame">F4. Lista de verificação antes do exame</a></li></ul></li></ul></nav><div class="content"><main><div class="cover"><div class="k">MEI · Dossier de estudo · gerado a 07/12/2026</div><div class="t">DAA — Guia de Estudo</div><div class="s">Dados e Aprendizagem Automática · Exame: quarta-feira, 16/12/2026, 09:00–12:00</div></div><div class="legend"><b>Legenda.</b> Prioridade: <span class="tag p-e">ESSENCIAL</span> <span class="tag p-i">IMPORTANTE</span> <span class="tag p-c">COMPLEMENTAR</span> · Origem da afirmação: <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> <span class="tag ev-pad">PADRÃO OBSERVADO</span> <span class="tag ev-inf">INFERÊNCIA</span> <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span> · Caixas: 📘 definição · 🧪 exemplo · ⚠️ armadilha · ✏️ exercício · 🔑 a reter · ⚖️ discrepância · ❓ em falta.</div><h1 id="a-orientacao">A. Orientação</h1>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Que disciplina é esta, afinal?</p>
+<p>A missão fala em "algoritmos e complexidade", mas <strong>todos</strong> os materiais da pasta <code>DAA/</code> são de <strong>Dados e Aprendizagem Automática</strong> (Machine Learning, UMinho DI). Isto inclui os diapositivos teóricos (Aula2a–Aula10), as PL 1–10, as fichas 1–10b e as 6 provas de 2021 a 2025.</p>
+<p>Este dossier segue <strong>o conteúdo real das fontes</strong>. Não encontrei nenhum material de "Design e Análise de Algoritmos".</p>
+</div>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · O que este dossier te dá</p>
+<ul>
+<li>O <strong>formato estável da prova</strong> (5 grupos, 20 valores), extraído de 6 provas reais.</li>
+<li>A teoria de cada tema em blocos curtos, com fórmulas e exemplos numéricos dos diapositivos.</li>
+<li>Um <strong>método para o Grupo 4</strong> (corrigir código sklearn, que vale 6 valores).</li>
+<li>As perguntas reais de 2023–2025, com propostas de resolução separadas.</li>
+</ul>
+</div>
+<h2 id="a1-informacao-da-prova">A1. Informação da prova</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td><strong>Quarta-feira, 16/12/2026, 09:00–12:00</strong></td>
+<td>Indicada por ti</td>
+</tr>
+<tr>
+<td>Estrutura (desde 2023)</td>
+<td>G1 lacunas (4 v) · G2 desenvolvimento a/b/c (4 v) · G3 4 V/F <strong>justificados</strong> (4 v) · G4 <strong>corrigir código</strong> Python/sklearn (6 v) · G5 escolha V/F, em que <strong>um erro anula um acerto</strong> (2 v)</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> nas provas de 14/12/2023, 12/12/2024, 16/01/2025 e 17/12/2025 [X3–X6]</td>
+</tr>
+<tr>
+<td>Provas anteriores a 2023</td>
+<td>2021/22 com estrutura diferente (com código Keras); 2022/23 já próxima da atual</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [X1, X2]</td>
+</tr>
+<tr>
+<td>Peso, nota mínima, consulta</td>
+<td><strong>Não encontrado nas fontes da pasta</strong></td>
+<td>❓</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Regra crítica dos grupos 3 e 5</p>
+<ul>
+<li><strong>G3</strong>: "NÃO SÃO CONSIDERADAS respostas para as quais não exista justificação expressa". Um V/F sem justificação vale zero.</li>
+<li><strong>G5</strong>: "uma afirmação INCORRETAMENTE assinalada ANULA uma resposta assinalada corretamente". Se não tens a certeza, <strong>deixa em branco</strong>.</li>
+</ul>
+</div>
+<h2 id="a2-codigos-das-fontes">A2. Códigos das fontes</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Ficheiro (pasta <code>DAA/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2a, T2b</td>
+<td><code>Teoricas/Aula2a - DAA_2627.pdf</code> (intro, CRISP-DM), <code>Aula2b</code> (preparação de dados)</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><code>Teoricas/Aula3 - DAA_2627_RL.pdf</code> (Regressão <strong>Linear/Logística</strong>; "RL" aqui <strong>não</strong> é reforço)</td>
+</tr>
+<tr>
+<td>T4, T5, T6</td>
+<td><code>Aula4 … DT</code>, <code>Aula5 … Ensembles</code>, <code>Aula6 … ANN</code></td>
+</tr>
+<tr>
+<td>T8, T9, T10</td>
+<td><code>Aula8 … Clustering</code>, <code>Aula9 … SVM</code>, <code>Aula10 … RL</code> (Reinforcement Learning)</td>
+</tr>
+<tr>
+<td>PL1–PL10b</td>
+<td><code>PPTX PLs/DAA_PL_*.pdf</code></td>
+</tr>
+<tr>
+<td>F1–F10b</td>
+<td><code>Fichas Praticas/DAA_Ficha_*.pdf</code></td>
+</tr>
+<tr>
+<td>X1</td>
+<td><code>Exames de Anos Anteriores/prova escrita 20212022 (final A).pdf</code> (17/12/2021)</td>
+</tr>
+<tr>
+<td>X2</td>
+<td><code>… 1 frequencia 20222023.pdf</code> (05/01/2023)</td>
+</tr>
+<tr>
+<td>X3</td>
+<td><code>… 1 frequencia 20232024 (A).pdf</code> (14/12/2023)</td>
+</tr>
+<tr>
+<td>X4</td>
+<td><code>… Teste_20242025.pdf</code> (12/12/2024)</td>
+</tr>
+<tr>
+<td>X5</td>
+<td><code>… 2_ExameRecurso_20242025.pdf</code> (16/01/2025)</td>
+</tr>
+<tr>
+<td>X6</td>
+<td><code>… Teste_A_2526.pdf</code> (17/12/2025)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition miss">
+<p class="admonition-title">❓ Em falta / não verificável · O que não encontrei</p>
+<ul>
+<li><strong>Não há diapositivos da Aula 1 nem da Aula 7.</strong> Pela PL7, a Aula 7 seria interpretabilidade, mas isso é uma inferência.</li>
+<li><strong>Não há soluções oficiais</strong> das provas. As resoluções em E são <strong>propostas minhas</strong>, justificadas com os diapositivos.</li>
+<li>As regras de avaliação (pesos teste/TP, mínimos) não constam dos PDFs analisados.</li>
+</ul>
+</div>
+<h2 id="a3-mapa-global">A3. Mapa global</h2>
+<figure>
+<svg width="720" height="270" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+<rect x="10" y="10" width="220" height="110" rx="10" fill="#eef4ff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="22" y="32" font-weight="bold" fill="#1f5fbf">1 · Processo e dados</text>
+<text x="22" y="52">CRISP-DM · SEMMA</text><text x="22" y="70">Limpeza · escala · encoding</text><text x="22" y="88">Binning · feature eng./selection</text><text x="22" y="106">T2a · T2b · PL1/3/5</text>
+<rect x="250" y="10" width="220" height="110" rx="10" fill="#ecf8f1" stroke="#1d7a46" stroke-width="2"/>
+<text x="262" y="32" font-weight="bold" fill="#1d7a46">2 · Supervisionado</text>
+<text x="262" y="52">Regressão linear/logística · GD</text><text x="262" y="70">Árvores · Ensembles</text><text x="262" y="88">RNA · SVM</text><text x="262" y="106">T3–T6, T9 · PL2/4/5/6/8/10a</text>
+<rect x="490" y="10" width="220" height="110" rx="10" fill="#fff3ea" stroke="#b5470b" stroke-width="2"/>
+<text x="502" y="32" font-weight="bold" fill="#b5470b">3 · Não supervisionado</text>
+<text x="502" y="52">K-means · K-medoids</text><text x="502" y="70">Hierárquico · DBSCAN</text><text x="502" y="88">PCA · anomalias · autoencoders</text><text x="502" y="106">T8 · PL9</text>
+<rect x="10" y="140" width="340" height="110" rx="10" fill="#f4efff" stroke="#6b3fb5" stroke-width="2"/>
+<text x="22" y="162" font-weight="bold" fill="#6b3fb5">4 · Avaliação e afinação (transversal)</text>
+<text x="22" y="182">Hold-out · k-fold · LOOCV · estratificação</text><text x="22" y="200">Matriz de confusão · precision/recall/F1 · MAE/MSE/RMSE</text><text x="22" y="218">Hiperparâmetros · GridSearch/RandomSearch · overfitting</text><text x="22" y="236">PL2 · PL5 · PL6 · PL7 (interpretabilidade)</text>
+<rect x="370" y="140" width="340" height="110" rx="10" fill="#fff9e0" stroke="#8a6d00" stroke-width="2"/>
+<text x="382" y="162" font-weight="bold" fill="#8a6d00">5 · Aprendizagem por reforço</text>
+<text x="382" y="182">Agente · estado · ação · recompensa · política</text><text x="382" y="200">V(s), Q(s,a) · γ · exploração vs exploração (ε-greedy)</text><text x="382" y="218">Q-learning (off-policy) vs SARSA (on-policy)</text><text x="382" y="236">T10 · PL10b · F10b</text>
+</svg>
+<figcaption>Os cinco blocos da matéria, segundo os diapositivos teóricos e as PL.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Prioridade</th>
+<th>Porquê (ver D)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código sklearn/pandas (G4)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>6 v em <strong>todas</strong> as provas desde 2022/23</td>
+</tr>
+<tr>
+<td>Ensembles (bagging, boosting, RF, XGBoost, voting)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Presente em X2–X6</td>
+</tr>
+<tr>
+<td>Preparação de dados (escala, encoding, binning, limpeza, FE)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Presente em X2, X3, X4, X5, X6</td>
+</tr>
+<tr>
+<td>Métricas e validação</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Presente em praticamente todas</td>
+</tr>
+<tr>
+<td>Reforço (Q-learning vs SARSA, off/on-policy, função valor)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>X2, X5 e o G2 inteiro de X6</td>
+</tr>
+<tr>
+<td>SVM (margem, kernel, classificação e regressão)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>X3, X4, X6</td>
+</tr>
+<tr>
+<td>Clustering (K-means, DBSCAN, elbow, hierárquico)</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>X2, X3, X5, X6</td>
+</tr>
+<tr>
+<td>Regressão linear/logística, GD, Lasso</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>X2, X5, X6</td>
+</tr>
+<tr>
+<td>Hiperparâmetros e tuning</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>X3 (G2 inteiro), X4, X5</td>
+</tr>
+<tr>
+<td>RNA (softmax, camadas, ativação)</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>X1, X5</td>
+</tr>
+<tr>
+<td>Interpretabilidade (SHAP, permutation, MDI)</td>
+<td><span class="tag p-c">COMPLEMENTAR</span></td>
+<td>Só nas PL7 e F7; nunca apareceu nas provas</td>
+</tr>
+<tr>
+<td>Áudio (librosa, STFT) da PL10a</td>
+<td><span class="tag p-c">COMPLEMENTAR</span></td>
+<td>Contexto da ficha; não é matéria de prova</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a4-como-estudar-hoje-16501800">A4. Como estudar hoje (16:50–18:00)</h2>
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Tarefa</th>
+<th>Saída concreta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16:50–17:00</td>
+<td>Ler A1, D1 e D2 (formato e frequências)</td>
+<td>Saber o que vale pontos</td>
+</tr>
+<tr>
+<td>17:00–17:25</td>
+<td>Fazer E1 (G4 de 2025/26) <strong>sem ajuda</strong>, depois corrigir com C2</td>
+<td>Lista dos teus erros de API</td>
+</tr>
+<tr>
+<td>17:25–17:45</td>
+<td>Fazer os V/F de E2 (G3 e G5 de 2025/26 e 2024/25)</td>
+<td>Taxa de acerto</td>
+</tr>
+<tr>
+<td>17:45–18:00</td>
+<td>Rever F1 (fórmulas) e anotar os 5 conceitos mais fracos</td>
+<td>Plano para amanhã</td>
+</tr>
+</tbody>
+</table>
+<h1 id="b-explicacao-por-tema">B. Explicação por tema</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Objetivos da parte B</p>
+<p>Definir cada conceito numa frase, conhecer o "porquê" (vantagens e limites) e ligar cada um ao código sklearn correspondente.</p>
+</div>
+<h2 id="b1-fundamentos-e-processo-essencial">B1. Fundamentos e processo <span class="tag p-e">ESSENCIAL</span></h2>
+<ul>
+<li><strong>ML vs Data Science</strong> [T2a]: o ML é o conjunto de algoritmos que aprendem padrões a partir de dados; a DS é o processo completo, da pergunta à decisão.</li>
+<li><strong>Paradigmas</strong> [T2a, p. 12–14]:<ul>
+<li><strong>supervisionado</strong>: há rótulo; classificação (rótulo discreto) ou regressão (contínuo);</li>
+<li><strong>não supervisionado</strong>: sem rótulo; clustering, redução de dimensionalidade, anomalias;</li>
+<li><strong>por reforço</strong>: um agente aprende por recompensas.</li>
+</ul>
+</li>
+<li><strong>Simbólico vs não simbólico</strong> [T2a]: modelos interpretáveis (árvores, regras) vs "caixas-pretas" (RNA, SVM com kernel).</li>
+</ul>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · CRISP-DM [T2a, p. 16, 18]</p>
+<p>Tem 6 fases, iterativas:</p>
+<ol>
+<li><strong>Business understanding</strong></li>
+<li><strong>Data understanding</strong></li>
+<li><strong>Data preparation</strong></li>
+<li><strong>Modeling</strong></li>
+<li><strong>Evaluation</strong></li>
+<li><strong>Deployment</strong></li>
+</ol>
+<p>A preparação de dados vem <strong>antes</strong> da modelação e é a fase mais demorada, porque os dados reais são <strong>incompletos, ruidosos e inconsistentes</strong>. Isto é a lacuna de X2, G1 Q1.</p>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · SEMMA [T2a, p. 17]</p>
+<p><strong>Sample, Explore, Modify, Model, Assess</strong>: metodologia da SAS, centrada na parte técnica (sem fase de negócio nem de deployment).</p>
+</div>
+<h2 id="b2-preparacao-e-exploracao-de-dados-essencial">B2. Preparação e exploração de dados <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b21-qualidade-dos-dados-t2b-p-26">B2.1 Qualidade dos dados [T2b, p. 2–6]</h3>
+<ul>
+<li><strong>Problemas</strong>: valores em falta, duplicados, ruído, <strong>outliers</strong> e inconsistências.</li>
+<li><strong>Exemplo de enviesamento</strong> (Wald, aviões da 2.ª Guerra) [T2b, p. 3]: só se observavam os aviões que voltavam. É o chamado <strong>viés de sobrevivência</strong>.</li>
+<li><strong>Limpeza</strong> (lacuna de X5, G1 Q1): tratar <strong>valores em falta</strong>, <strong>remover duplicados</strong>, <strong>corrigir ruído e inconsistências</strong> e tratar <strong>outliers</strong>.</li>
+</ul>
+<h3 id="b22-escalonamento-feature-scaling-t2b-p-1819-essencial">B2.2 Escalonamento (feature scaling) [T2b, p. 18–19] <span class="tag p-e">ESSENCIAL</span></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Normalização (min–max)</th>
+<th>Standardização (z-score)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fórmula</td>
+<td>x' = (x − min)/(max − min)</td>
+<td>z = (x − μ)/σ</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>Intervalo <strong>[0, 1]</strong></td>
+<td><strong>Média 0, desvio padrão 1</strong></td>
+</tr>
+<tr>
+<td>Quando</td>
+<td>Distribuição desconhecida ou não gaussiana; algoritmos baseados em distâncias e RNA</td>
+<td>Dados <strong>aproximadamente gaussianos</strong>; sensível a outliers em menor grau</td>
+</tr>
+<tr>
+<td>sklearn</td>
+<td><code>MinMaxScaler</code></td>
+<td><code>StandardScaler</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Armadilha (X6 G5 Q2)</p>
+<p>"A <strong>normalização</strong> é mais apropriada quando os dados seguem uma distribuição gaussiana" é <strong>falso</strong>: para isso usa-se a <strong>standardização</strong>. As lacunas de X6 G1 Q1 são <strong>normalização</strong> e <strong>standardização</strong>.</p>
+</div>
+<h3 id="b23-outliers-t2b-p-19">B2.3 Outliers [T2b, p. 19]</h3>
+<ul>
+<li><strong>Deteção</strong>:<ul>
+<li><strong>estatística</strong>: IQR (boxplot: abaixo de Q1 − 1,5·IQR ou acima de Q3 + 1,5·IQR) ou z-score;</li>
+<li><strong>por conhecimento do domínio</strong>;</li>
+<li><strong>por modelo</strong>: Isolation Forest, LOF [T8, p. 13].</li>
+</ul>
+</li>
+<li><strong>Tratamento</strong>: remover (<em>drop</em>) ou limitar (<em>capping</em>), com cuidado para não perder informação legítima.</li>
+</ul>
+<h3 id="b24-valores-em-falta-t2b-p-23">B2.4 Valores em falta [T2b, p. 23]</h3>
+<ul>
+<li>Remover linhas ou colunas, ou <strong>imputar</strong> (média, mediana, moda, ou com modelo).</li>
+<li>No pandas: <code>isna()</code>, <code>dropna()</code>, <code>fillna()</code>.</li>
+</ul>
+<h3 id="b25-variaveis-categoricas-encoding-t2b-p-24-pl5-essencial">B2.5 Variáveis categóricas (encoding) [T2b, p. 24; PL5] <span class="tag p-e">ESSENCIAL</span></h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Label encoding</strong></td>
+<td>Cada categoria passa a um inteiro</td>
+<td>Introduz uma <strong>ordem artificial</strong>. Só é adequado para ordinais ou para árvores</td>
+</tr>
+<tr>
+<td><strong>One-hot encoding</strong></td>
+<td>Uma coluna binária por categoria</td>
+<td><strong>Não</strong> preserva ordem. Muitas categorias dão muitas colunas</td>
+</tr>
+<tr>
+<td><strong>Binary encoding</strong></td>
+<td>O inteiro em bits, distribuído por colunas</td>
+<td>Compacto</td>
+</tr>
+<tr>
+<td><code>replace</code>, <code>factorize</code>, backward difference</td>
+<td>Variantes vistas na PL5</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Armadilha (X6 G5 Q2)</p>
+<p>"O one-hot transforma cada categoria num <strong>inteiro único, preservando a ordem</strong>" é <strong>falso</strong>: isso descreve o <em>label encoding</em>, e o one-hot não preserva a ordem.</p>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Variável categórica (X2 G5)</p>
+<p>Uma variável categórica <strong>não pode ser usada como número ou quantidade</strong>. Pode ser codificada com números e <strong>pode</strong> ser o alvo (é o caso da classificação).</p>
+</div>
+<h3 id="b26-binning-discretizacao-t2b-p-25-pl3-f3-importante">B2.6 Binning (discretização) [T2b, p. 25; PL3; F3] <span class="tag p-i">IMPORTANTE</span></h3>
+<ul>
+<li>Agrupa valores <strong>contínuos</strong> em intervalos. Há duas variantes:<ul>
+<li><strong>largura igual</strong> (<em>equal width</em>, <code>strategy='uniform'</code>);</li>
+<li><strong>frequência igual</strong> (<em>equal frequency</em>, <code>strategy='quantile'</code>).</li>
+</ul>
+</li>
+<li>Reduz o ruído e o número de valores distintos, mas <strong>perde informação</strong>. Por isso "o binning adiciona informação" é <strong>falso</strong> (X6 G5 Q2).</li>
+<li>sklearn: <code>KBinsDiscretizer(n_bins, encode='ordinal', strategy=...)</code>. Os limites dos intervalos ficam em <strong><code>bin_edges_</code></strong> (com letras minúsculas; em X3 e X5 o código usa <code>bin_Edges_</code>, que está errado).</li>
+</ul>
+<h3 id="b27-feature-engineering-e-feature-selection-t2b-p-2022-2528-essencial">B2.7 Feature engineering e feature selection [T2b, p. 20–22, 25–28] <span class="tag p-e">ESSENCIAL</span></h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Feature engineering</p>
+<p>Criar ou transformar atributos a partir dos dados disponíveis, para dar ao modelo representações <strong>mais informativas</strong> e melhorar as previsões. Exemplos:</p>
+<ul>
+<li>extrair dia da semana, mês ou hora de uma data;</li>
+<li>criar rácios e interações;</li>
+<li>binning;</li>
+<li>encoding;</li>
+<li>agregações.</li>
+</ul>
+<p>Isto é a lacuna de X2 G1 Q3 e o G2 de X4.</p>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Feature selection</p>
+<p>Escolher um subconjunto de atributos <strong>relevantes</strong>, removendo os redundantes ou irrelevantes. Reduz a dimensionalidade, o overfitting e o custo, e pode melhorar a exatidão (X6 G5 Q2: <strong>V</strong>). Há três famílias:</p>
+<ul>
+<li><strong>filtro</strong>: variância, correlação, χ²;</li>
+<li><strong>wrapper</strong>: SFS e SBS (seleção sequencial para a frente e para trás);</li>
+<li><strong>embedded</strong>: Lasso (L1), importância em árvores.</li>
+</ul>
+<p>A <strong>PCA</strong> (projeção) é redução de dimensionalidade por <strong>extração</strong>, e não por seleção [T2b, p. 22].</p>
+</div>
+<h3 id="b28-estatistica-descritiva-pl1-pl3">B2.8 Estatística descritiva [PL1; PL3]</h3>
+<ul>
+<li><strong>Média, mediana, moda.</strong></li>
+<li><strong>Variância</strong> σ² = Σ(x − μ)²/n e desvio padrão σ.<ul>
+<li>Exemplo do PL1 com (1, 4, 5, 4, 8): μ = 4,4; σ² = <strong>5,04</strong>; σ ≈ <strong>2,24</strong>.</li>
+</ul>
+</li>
+<li><strong>Percentis</strong>, <strong>IQR = Q3 − Q1</strong>, <strong>covariância</strong> e <strong>correlação</strong> (entre −1 e 1).</li>
+<li><strong>Assimetria</strong> (<code>skew()</code>): &gt; 0 tem a cauda à direita.</li>
+<li><strong>Curtose</strong> (<code>kurt()</code>): no pandas é a curtose em <strong>excesso</strong> (a da normal é 0) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+</ul>
+<h2 id="b3-avaliacao-de-modelos-essencial">B3. Avaliação de modelos <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b31-validacao-pl2-p-4148-t3">B3.1 Validação [PL2, p. 41–48; T3]</h3>
+<ul>
+<li><strong>Hold-out</strong>: divide os dados em <strong>treino</strong> e <strong>teste</strong> (ex.: 70/30). É uma técnica de <strong>partição</strong> de dados (lacuna de X3 G1 Q1). sklearn: <code>train_test_split(X, y, test_size=0.3, random_state=…)</code>.</li>
+<li><strong>k-fold cross-validation</strong>: divide em <strong>k</strong> partes; treina k vezes, de cada vez com uma parte como teste, e faz a média (lacuna de X4 G1 Q2). Valor típico k = 10 [PL2].</li>
+<li><strong>LOOCV</strong>: k = n.</li>
+<li><strong>Estratificação</strong>: <code>StratifiedKFold</code> e <code>StratifiedShuffleSplit</code> mantêm a proporção das classes em cada partição.</li>
+<li><strong>Treino / validação / teste</strong>: na PL8, 70/10/20.</li>
+</ul>
+<h3 id="b32-matriz-de-confusao-e-metricas-de-classificacao-pl2-p-1821-essencial">B3.2 Matriz de confusão e métricas de classificação [PL2, p. 18–21] <span class="tag p-e">ESSENCIAL</span></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Previsto +</th>
+<th>Previsto −</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real +</strong></td>
+<td>VP (TP)</td>
+<td>FN</td>
+</tr>
+<tr>
+<td><strong>Real −</strong></td>
+<td>FP</td>
+<td>VN (TN)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Fórmula</th>
+<th>Pergunta a que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>(VP+VN)/total</td>
+<td>Que fração acertei?</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>VP/(VP+FP)</td>
+<td>Dos que <strong>previ</strong> positivos, quantos o são?</td>
+</tr>
+<tr>
+<td><strong>Recall</strong> (sensibilidade)</td>
+<td>VP/(VP+FN)</td>
+<td>Dos <strong>realmente</strong> positivos, quantos apanhei?</td>
+</tr>
+<tr>
+<td>Especificidade</td>
+<td>VN/(VN+FP)</td>
+<td>Dos negativos, quantos acertei?</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>2·P·R/(P+R)</td>
+<td>Equilíbrio entre P e R</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Erro nos diapositivos PL2 [PL2, p. 21]</p>
+<p>O diapositivo associa <strong>precision → "Sensitivity"</strong> e <strong>recall → "Specificity"</strong>. Isso <strong>contradiz</strong> a definição padrão: <strong>recall = sensibilidade</strong>, e <strong>especificidade = VN/(VN+FP)</strong>. Usa a definição padrão, que é coerente com X6 G1 Q4 (precision = VP / previstos positivos; recall = VP / realmente positivos).</p>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Exatidão a partir da matriz (X1, G4)</p>
+<p>Matriz [[50, 10], [5, 100]], n = 165. Acertos = 50 + 100 = 150, logo <strong>accuracy = 150/165 ≈ 0,909</strong>. A afirmação da prova com "165/150" é falsa: o valor estaria invertido e seria maior do que 1.</p>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · A matriz de confusão não é métrica de RL (X2 G3 Q3)</p>
+<p>É uma ferramenta de avaliação de <strong>classificação supervisionada</strong>. Em reforço avalia-se a <strong>recompensa acumulada</strong> ou o retorno. A afirmação é <strong>F</strong>.</p>
+</div>
+<h3 id="b33-metricas-de-regressao-pl2-p-3338">B3.3 Métricas de regressão [PL2, p. 33–38]</h3>
+<ul>
+<li><strong>MAE</strong> = média de |erro|.</li>
+<li><strong>MSE</strong> = média de erro².</li>
+<li><strong>RMSE</strong> = √MSE, nas mesmas unidades que y.</li>
+<li>Exemplo PL2:<ul>
+<li>erros (1, −1, 3, 3): MAE 2, MSE 5, RMSE 2,24;</li>
+<li>erros (0, 0, 0, 10): MAE 2,5, MSE 25, RMSE 5.</li>
+<li>Moral: <strong>MSE e RMSE penalizam muito os erros grandes</strong>.</li>
+</ul>
+</li>
+<li>Também R² (coeficiente de determinação) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Métrica errada para o problema (padrão do G4)</p>
+<p><code>mean_absolute_error</code> e <code>MSE</code> aplicados a um <strong>classificador</strong> são erros que o G4 costuma incluir (X2, X4). Para classificação usa-se accuracy, a matriz de confusão e o <code>classification_report</code>.</p>
+</div>
+<h3 id="b34-overfitting-underfitting-e-curvas-t3-t6-p-2531">B3.4 Overfitting, underfitting e curvas [T3; T6, p. 25–31]</h3>
+<ul>
+<li><strong>Overfitting</strong>: o modelo decora o treino, com erro de treino baixo e de teste alto (variância alta).</li>
+<li><strong>Underfitting</strong>: o modelo é demasiado simples, com os dois erros altos (viés alto).</li>
+<li><strong>Diagnóstico por curvas de aprendizagem</strong>:<ul>
+<li>um fosso grande entre treino e validação indica overfitting;</li>
+<li>as duas curvas altas e juntas indicam underfitting.</li>
+</ul>
+</li>
+<li><strong>Remédios para overfitting</strong>:<ul>
+<li>mais dados;</li>
+<li>regularização;</li>
+<li>poda (árvores);</li>
+<li>dropout e early stopping (RNA);</li>
+<li>ensembles (bagging).</li>
+</ul>
+</li>
+</ul>
+<h2 id="b4-regressao-linear-e-logistica-descida-do-gradiente-t3-importante">B4. Regressão linear e logística, descida do gradiente [T3] <span class="tag p-i">IMPORTANTE</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Regressão linear [T3]</p>
+<ul>
+<li>Prevê um <strong>valor contínuo</strong> (variável <strong>dependente</strong>) a partir de variáveis <strong>independentes</strong>, com h(x) = θ₀ + Σθⱼxⱼ. Estas são as lacunas de X5 G1 Q2.</li>
+<li><strong>Custo</strong>: J(θ) = (1/2m)·Σ(h(xᵢ) − yᵢ)².</li>
+<li><strong>Solução fechada</strong> (equação normal): θ = (XᵀX)⁻¹Xᵀy.</li>
+</ul>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Descida do gradiente [T3, p. 15–19]</p>
+<ul>
+<li>Atualização: <strong>θⱼ := θⱼ − α·(1/m)·Σ(h(xᵢ) − yᵢ)·xⱼ⁽ⁱ⁾</strong>.</li>
+<li>O gradiente aponta para onde o custo <strong>cresce</strong> mais depressa, por isso dá-se um passo na <strong>direção oposta</strong>. É o que diz X6 G3 Q3, que é <strong>V</strong>.</li>
+<li><strong>Taxa de aprendizagem α</strong>: se for pequena, converge <strong>lentamente</strong>; se for grande, <strong>oscila ou diverge</strong>.</li>
+<li>Variantes: <strong>batch</strong> (todos os exemplos), <strong>estocástica</strong> (1 exemplo), <strong>mini-batch</strong>.</li>
+</ul>
+</div>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Porque é que a GD converge mal (X2 G2)</p>
+<ul>
+<li>α mal escolhido: demasiado alto diverge, demasiado baixo é lento.</li>
+<li>Atributos <strong>sem escalonamento</strong> (curvas de nível alongadas).</li>
+<li>Função <strong>não convexa</strong>, com mínimos locais ou planaltos (RNA).</li>
+<li>Poucas iterações ou gradientes que desaparecem ou explodem.</li>
+<li><strong>Exemplos de algoritmos que usam GD</strong>: regressão linear e logística, RNA (<em>backpropagation</em>), <strong>Gradient Boosting / XGBoost</strong> (descida do gradiente no espaço das funções, T5) e SVM linear (SGD).</li>
+</ul>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Regressão logística [T3, p. 9–10, 20]</p>
+<ul>
+<li>É <strong>classificação</strong>, apesar do nome. Usa a <strong>sigmoide</strong> σ(z) = 1/(1 + e⁻ᶻ), que dá uma <strong>probabilidade</strong>; o limiar é 0,5.</li>
+<li>O custo é o <strong>log-loss</strong>: penaliza muito uma previsão confiante e errada.</li>
+<li>Para multiclasse usa <strong>one-vs-rest</strong>.</li>
+<li>Solvers na PL4 e na F4: <code>liblinear</code> (l1/l2), <code>lbfgs</code>, <code>saga</code> (elasticnet).</li>
+</ul>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Armadilhas (X6 G3 Q4; X4 G3 Q2)</p>
+<ul>
+<li>"Para prever a <strong>sobrevivência</strong> (sim/não) o modelo mais adequado é a regressão <strong>linear</strong>, por a variável-alvo ser contínua" é <strong>F</strong>: o alvo é <strong>binário</strong>, por isso usa-se classificação (regressão logística).</li>
+<li>"A regressão logística prevê a probabilidade de uma classe e é usada em classificação binária" é <strong>V</strong>.</li>
+</ul>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Regularização [T3, p. 21; PL4]</p>
+<ul>
+<li>Junta ao custo uma penalização dos coeficientes, para reduzir o overfitting.</li>
+<li><strong>Lasso (L1)</strong>: λΣ|θⱼ|. Pode pôr coeficientes <strong>exatamente a 0</strong>, o que faz <strong>seleção de atributos</strong>.</li>
+<li><strong>Ridge (L2)</strong>: λΣθⱼ². <strong>Encolhe</strong> os coeficientes, mas não os anula.</li>
+<li><strong>Elastic net</strong>: combina as duas.</li>
+<li>X6 G3 Q2: com 100 colunas das quais só 5 importam, o Lasso é o mais adequado, por eliminar as irrelevantes. <strong>V</strong>.</li>
+</ul>
+</div>
+<h2 id="b5-arvores-de-decisao-t4-pl2-pl5-f2-f5-essencial">B5. Árvores de decisão [T4; PL2; PL5; F2; F5] <span class="tag p-e">ESSENCIAL</span></h2>
+<ul>
+<li><strong>Estrutura</strong>:<ul>
+<li>os nós internos fazem um teste a um atributo;</li>
+<li>os ramos são os resultados do teste;</li>
+<li>as folhas dão a classe (classificação) ou um valor (regressão, que minimiza o <strong>SSR</strong>).</li>
+</ul>
+</li>
+<li><strong>Servem para classificação E regressão</strong> (X4 G5: V, F, V, F).</li>
+<li><strong>Gini</strong> = 1 − Σpₖ². É a impureza de um nó, e escolhe-se a divisão com o <strong>menor Gini ponderado</strong> [T4, p. 5–8].</li>
+</ul>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Gini do diapositivo [T4, p. 5]</p>
+<ul>
+<li>Nó com 105 / 39: 1 − (105/144)² − (39/144)² = <strong>0,395</strong>.</li>
+<li>O outro nó dá 0,336. O Gini ponderado é <strong>0,364</strong>.</li>
+<li>Comparando os atributos: ChestPain 0,364; BloodCirc <strong>0,360</strong>; Blocked 0,381. Escolhe-se o menor, <strong>BloodCirc</strong>.</li>
+<li>Para <strong>atributos contínuos</strong>: ordenar, testar os <strong>pontos médios</strong> entre valores consecutivos e escolher o de menor Gini.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Algoritmos</strong> [T4, p. 18]: ID3 (entropia), C4.5/J48, <strong>CART</strong> (Gini, binária; é a base do sklearn) e CHAID.</li>
+<li><strong>Poda (pruning)</strong>:<ul>
+<li><strong>pré-poda</strong> (parar cedo): <code>max_depth</code>, <code>min_samples_split</code>, <code>min_samples_leaf</code>;</li>
+<li><strong>pós-poda</strong> (cost-complexity): Rα(T) = R(T) + α·|T|, que no sklearn é <code>ccp_alpha</code> [T4, p. 17; PL5; F5].</li>
+</ul>
+</li>
+<li><strong>Vantagens</strong>:<ul>
+<li>interpretáveis;</li>
+<li>pouca preparação de dados (não precisam de escalonamento);</li>
+<li>lidam com dados categóricos <strong>em teoria</strong>.</li>
+</ul>
+</li>
+<li><strong>Desvantagens</strong>:<ul>
+<li><strong>overfitting</strong> fácil;</li>
+<li>instáveis (pequenas mudanças nos dados dão uma árvore diferente).</li>
+</ul>
+</li>
+</ul>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Pré- ou pós-poda? [T4, p. 17] vs [PL5; F5]</p>
+<p>A Aula 4 lista <code>max_depth</code> em "Post-pruning", enquanto a PL5 e a Ficha 5 tratam <code>max_depth</code> como <strong>pré-poda</strong> e <code>ccp_alpha</code> como <strong>pós-poda</strong>. A classificação habitual é a da PL5 e da F5: <code>max_depth</code> limita o crescimento <strong>durante</strong> a construção. Num exame, <strong>explica o critério</strong> que estás a usar.</p>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Armadilhas</p>
+<ul>
+<li>"As árvores são incapazes de lidar com dados categóricos" (X5 G3 Q4) é <strong>F</strong>: conceptualmente dividem por categorias (ID3, C4.5). Nota: a implementação do sklearn exige codificação numérica <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>. Menciona isto na justificação.</li>
+<li>"Uma árvore costuma ter melhor desempenho que uma Random Forest e mitiga o overfitting" (X2 G3 Q1) é <strong>F</strong>: o RF, por bagging, <strong>reduz</strong> o overfitting de uma árvore única.</li>
+<li>"As árvores são menos propensas a overfitting do que as RNA" (X3 G3 Q3) é <strong>F</strong>, ou pelo menos discutível. As árvores <strong>sem poda</strong> são muito propensas a overfitting, e o diapositivo lista-o como fraqueza [T4]. Justifica com a poda e a profundidade.</li>
+</ul>
+</div>
+<h2 id="b6-ensembles-t5-pl6-f6-essencial">B6. Ensembles [T5; PL6; F6] <span class="tag p-e">ESSENCIAL</span></h2>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Ideia</th>
+<th>Treino</th>
+<th>Reduz sobretudo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Max voting</strong> (hard)</td>
+<td>Cada modelo vota numa classe e ganha a mais votada</td>
+<td>Paralelo</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Soft voting / averaging</strong></td>
+<td>Média das probabilidades (ou das previsões, em regressão)</td>
+<td>Paralelo</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Weighted average</strong></td>
+<td>Média com pesos por modelo</td>
+<td>Paralelo</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Bagging</strong></td>
+<td>Modelos iguais em <strong>amostras bootstrap</strong> e agregação por voto ou média</td>
+<td><strong>Paralelo, independente</strong></td>
+<td><strong>Variância</strong></td>
+</tr>
+<tr>
+<td><strong>Random Forest</strong></td>
+<td>Bagging de árvores com <strong>subconjunto aleatório de atributos</strong> em cada divisão (√n em classificação)</td>
+<td>Paralelo</td>
+<td>Variância</td>
+</tr>
+<tr>
+<td><strong>Boosting</strong> (AdaBoost, Gradient Boosting, XGBoost)</td>
+<td>Modelos <strong>sequenciais</strong>: cada um corrige os erros dos anteriores</td>
+<td><strong>Sequencial</strong></td>
+<td><strong>Viés</strong> (e variância)</td>
+</tr>
+<tr>
+<td><strong>Stacking</strong></td>
+<td>Um <strong>meta-modelo</strong> aprende a combinar as previsões dos modelos base</td>
+<td>Duas camadas</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Blending</strong></td>
+<td>Como o stacking, mas com um conjunto de validação <em>hold-out</em></td>
+<td>Duas camadas</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Hard vs soft voting [T5, p. 4]</p>
+<ul>
+<li>Três modelos dão P(A) = 99 %, 49 % e 49 %.</li>
+<li><strong>Hard voting</strong>: votos A, B, B, logo <strong>B</strong>.</li>
+<li><strong>Soft voting</strong>: média de P(A) = 65,67 %, logo <strong>A</strong>.</li>
+<li>Moral: os dois métodos podem discordar.</li>
+</ul>
+</div>
+<ul>
+<li><strong>OOB (out-of-bag)</strong> [T5, p. 7]: cada amostra bootstrap deixa de fora cerca de <strong>1/3</strong> dos exemplos, que servem para estimar o erro <strong>sem</strong> um conjunto de validação separado.</li>
+<li><strong>XGBoost</strong> [T5, p. 9–10]:<ul>
+<li>gradient boosting otimizado: usa <strong>descida do gradiente</strong> para minimizar a perda ao acrescentar árvores (lacuna de X4 G1 Q3: "Gradient Boosting / XGBoost … gradiente … estimadores/árvores");</li>
+<li><strong>regularização</strong>, paralelização e tratamento de valores em falta.</li>
+</ul>
+</li>
+<li><strong>Heterogeneidade</strong> [T5] (lacuna de X5 G1 Q3): combinar modelos <strong>semelhantes</strong> pouco acrescenta; combinar <strong>algoritmos diferentes</strong> (heterogéneos) melhora a generalização.</li>
+</ul>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Bagging vs boosting (X3 G3 Q4; X5 G2)</p>
+<ul>
+<li>"O bagging e o boosting seguem o mesmo princípio subjacente" é <strong>F</strong>.</li>
+<li><strong>Bagging</strong>: modelos <strong>independentes</strong> em paralelo, cada um treinado numa amostra bootstrap, com voto ou média. Reduz a <strong>variância</strong>.</li>
+<li><strong>Boosting</strong>: modelos <strong>sequenciais</strong>, que dão mais peso aos erros anteriores. Reduz o <strong>viés</strong>.</li>
+<li><strong>Exemplos de aplicação</strong>: deteção de fraude, diagnóstico médico, competições Kaggle (X5 G2 c) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+</ul>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Boosting (X2 G5): marcar só o certo</p>
+<p>O significado de boosting é <strong>"treinar modelos iterativamente de acordo com os erros de classificação"</strong>.</p>
+<ul>
+<li>"Fazer modelos votar" descreve voting ou bagging.</li>
+<li>"Dividir aleatoriamente os dados" descreve bagging.</li>
+</ul>
+</div>
+<p><strong>API sklearn</strong> [PL6]:</p>
+<ul>
+<li><code>RandomForestClassifier(n_estimators=…)</code>;</li>
+<li><code>BaggingClassifier(estimator=DecisionTreeClassifier(), n_estimators=…, bootstrap=True)</code>;</li>
+<li><code>GradientBoostingClassifier</code>, <code>xgboost.XGBClassifier</code>;</li>
+<li><code>VotingClassifier(estimators=[('lr', m1), …], voting='hard'|'soft')</code>;</li>
+<li><code>StackingClassifier(estimators=[…], final_estimator=…)</code>.</li>
+</ul>
+<h2 id="b7-redes-neuronais-artificiais-t6-pl8-f8-importante">B7. Redes neuronais artificiais [T6; PL8; F8] <span class="tag p-i">IMPORTANTE</span></h2>
+<ul>
+<li><strong>Neurónio</strong>: soma ponderada das entradas mais o <strong>bias</strong>, seguida de uma <strong>função de ativação</strong>:<ul>
+<li>sigmoide;</li>
+<li>tanh;</li>
+<li><strong>ReLU</strong> = max(0, x);</li>
+<li>linear;</li>
+<li>gaussiana [T6, p. 9].</li>
+</ul>
+</li>
+<li><strong>Exemplo AND</strong> [T6]: pesos −30 (bias), 20 e 20 com sigmoide. Só (1,1) dá z = 10, logo σ ≈ 1.</li>
+<li><strong>XNOR</strong> = (x₁ AND x₂) OR (NOT x₁ AND NOT x₂). Exige uma <strong>camada escondida</strong> [T6, p. 16].</li>
+<li><strong>Camadas e fronteiras</strong> [T6]:<ul>
+<li>1 camada: região linear;</li>
+<li>2 camadas: regiões convexas;</li>
+<li>3 camadas: regiões arbitrárias.</li>
+</ul>
+</li>
+<li><strong>Heurística</strong> [T6]: número de nós escondidos entre metade e o dobro do número de entradas.</li>
+<li><strong>Saídas multiclasse</strong>: one-hot e <strong>softmax</strong>, que dá uma distribuição de probabilidade sobre <strong>K &gt; 2 classes</strong> [T6, p. 17].<ul>
+<li>X5 G3 Q1, "o softmax é usado para classificação <strong>binária</strong>", é <strong>F</strong>: o softmax é para <strong>multiclasse</strong>, e no caso binário usa-se a sigmoide.</li>
+</ul>
+</li>
+<li><strong>Treino</strong>:<ul>
+<li><strong>backpropagation</strong> do erro, com descida do gradiente;</li>
+<li>hiperparâmetros: learning rate, <strong>épocas</strong> e <strong>batch size</strong> [T6, p. 18–21].</li>
+</ul>
+</li>
+<li><strong>Regularização</strong>: <strong>dropout</strong>, batch normalization, data augmentation, early stopping [T6, p. 27–31].</li>
+<li><strong>PyTorch</strong> [PL8; F8]:<ul>
+<li>camadas <code>nn.Linear</code>, <code>nn.ReLU</code>;</li>
+<li>perda <code>CrossEntropyLoss</code> (que já inclui o softmax);</li>
+<li>otimizadores <code>SGD</code> ou <code>Adam</code>;</li>
+<li>inicialização Xavier ou Kaiming;</li>
+<li>split 70/10/20 e normalização.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Escolha múltipla de RNA (X5 G5 Q2)</p>
+<table>
+<thead>
+<tr>
+<th>Afirmação</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Só podem ter duas camadas"</td>
+<td>F</td>
+</tr>
+<tr>
+<td>"A função de ativação é escolhida consoante o problema"</td>
+<td>V</td>
+</tr>
+<tr>
+<td>"Aplicam-se a imagens e vídeos"</td>
+<td>V</td>
+</tr>
+<tr>
+<td>"Requerem grandes volumes de dados para serem eficazes"</td>
+<td>V em geral, como fraqueza listada [T6]</td>
+</tr>
+</tbody>
+</table>
+<p>A última é discutível; se tiveres dúvida, deixa em branco (um erro anula um acerto).</p>
+</div>
+<h2 id="b8-aprendizagem-nao-supervisionada-t8-pl9-f9-importante">B8. Aprendizagem não supervisionada [T8; PL9; F9] <span class="tag p-i">IMPORTANTE</span></h2>
+<h3 id="b81-clustering">B8.1 Clustering</h3>
+<table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Ideia</th>
+<th>Precisa de k?</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K-means</strong></td>
+<td>Atribui cada ponto ao <strong>centróide</strong> (média) mais próximo e recalcula até estabilizar</td>
+<td><strong>Sim</strong></td>
+<td>Clusters esféricos; sensível à inicialização e aos outliers; exige escala</td>
+</tr>
+<tr>
+<td><strong>K-medoids (PAM)</strong></td>
+<td>Usa <strong>medóides</strong>, que são <strong>pontos reais</strong> do dataset</td>
+<td>Sim</td>
+<td>Mais robusto a outliers [PL9]</td>
+</tr>
+<tr>
+<td><strong>K-modes</strong></td>
+<td>Para dados categóricos</td>
+<td>Sim</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Hierárquico</strong></td>
+<td>Aglomerativo, construindo um <strong>dendrograma</strong>; o <em>linkage</em> pode ser single, complete, average, centroid ou <strong>Ward</strong></td>
+<td><strong>Não</strong> (corta-se o dendrograma)</td>
+<td>[T8, p. 21–22]</td>
+</tr>
+<tr>
+<td><strong>DBSCAN</strong></td>
+<td>Densidade: <code>eps</code> e <code>min_samples</code>; pontos core, border e ruído</td>
+<td><strong>Não</strong></td>
+<td>Encontra formas arbitrárias e <strong>marca anomalias</strong> (ruído) [T8, p. 26–28]</td>
+</tr>
+<tr>
+<td>Outros</td>
+<td>Spectral, affinity propagation, mean shift, BIRCH</td>
+<td>—</td>
+<td>[T8]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Escolher k</strong>:<ul>
+<li><strong>método do cotovelo</strong> (elbow): o ponto onde a redução da inércia <strong>deixa de ser significativa</strong> [T8, p. 18];</li>
+<li><strong>silhouette</strong>;</li>
+<li>heurística inicial k ≈ √n [T8].</li>
+</ul>
+</li>
+<li><strong>Avaliação com rótulos conhecidos</strong> [PL9]: homogeneity, completeness, V-measure, ARI, AMI. Sem rótulos usa-se a <strong>silhouette</strong>.</li>
+<li><strong>eps do DBSCAN</strong>: lê-se no "cotovelo" do gráfico das k-distâncias [PL9].</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Escolha múltipla de clustering (X6 G5 Q1)</p>
+<table>
+<thead>
+<tr>
+<th>Afirmação</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O DBSCAN não exige k e permite detetar anomalias</td>
+<td>V</td>
+</tr>
+<tr>
+<td>O K-means usa medóides</td>
+<td>F (usa centróides)</td>
+</tr>
+<tr>
+<td>No elbow, k é <em>sempre</em> onde a redução é máxima</td>
+<td>F</td>
+</tr>
+<tr>
+<td>O hierárquico exige k</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<p>Relacionadas:</p>
+<ul>
+<li>"Em <strong>todos</strong> os algoritmos de clustering é preciso justificar o número de clusters" (X2 G3 Q4) é <strong>F</strong>: o DBSCAN e o hierárquico não o exigem à partida.</li>
+<li>"É possível usar não supervisionado mesmo com rótulos" (X3 G3 Q1) é <strong>V</strong>: os rótulos são simplesmente ignorados, ou usados para <strong>avaliar</strong> os clusters.</li>
+</ul>
+</div>
+<h3 id="b82-reducao-de-dimensionalidade-e-anomalias-t8-p-613">B8.2 Redução de dimensionalidade e anomalias [T8, p. 6–13]</h3>
+<ul>
+<li><strong>PCA</strong>, em 5 passos:<ol>
+<li>standardizar;</li>
+<li>calcular a matriz de covariância;</li>
+<li>obter os vetores e valores próprios;</li>
+<li>ordenar e escolher os componentes;</li>
+<li>projetar.</li>
+</ol>
+</li>
+<li>Outras técnicas: LLE, Isomap, <strong>t-SNE</strong> (visualização) e <strong>autoencoders</strong> (redes que comprimem e reconstroem; F9, PL9).</li>
+<li><strong>Anomalias</strong>: IQR, <strong>Isolation Forest</strong>, One-class SVM, LOF, MCD.</li>
+</ul>
+<h2 id="b9-svm-t9-pl10a-f10a-essencial">B9. SVM [T9; PL10a; F10a] <span class="tag p-e">ESSENCIAL</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Ideia central [T9, p. 11–18]</p>
+<p>Encontrar o <strong>hiperplano</strong> que separa as classes com a <strong>margem máxima</strong>, isto é, a maior distância aos pontos mais próximos, que são os <strong>vetores de suporte</strong>. X6 G3 Q1 é <strong>V</strong>.</p>
+<ul>
+<li><strong>Margem dura</strong>: separação perfeita.</li>
+<li><strong>Margem suave</strong>: aceita erros, com a perda <strong>hinge</strong> = max(0, 1 − y·f(x)).</li>
+<li><strong>C</strong> (regularização):<ul>
+<li>C <strong>baixo</strong> dá uma <strong>margem maior</strong> e tolera mais erros;</li>
+<li>C alto aproxima-se da margem dura e arrisca overfitting.</li>
+</ul>
+</li>
+</ul>
+</div>
+<ul>
+<li><strong>Truque do kernel</strong> [T9, p. 19–26]: quando os dados não são linearmente separáveis, um <strong>kernel</strong> projeta-os implicitamente num espaço de <strong>dimensão superior</strong>, onde existe um <strong>hiperplano</strong> separador (lacunas de X6 G1 Q3). Kernels:<ul>
+<li>linear;</li>
+<li>polinomial;</li>
+<li><strong>RBF</strong> = exp(−γ‖x − x'‖²), com <strong>γ</strong> a controlar o alcance de cada ponto (γ alto dá uma fronteira mais "enrugada");</li>
+<li>sigmoide.</li>
+</ul>
+</li>
+<li><strong>Multiclasse</strong> [T9, p. 28]:<ul>
+<li><strong>OvR</strong> (one-vs-rest);</li>
+<li><strong>OvO</strong>, que treina n(n−1)/2 classificadores.</li>
+<li>O diapositivo indica OvR como predefinição. No sklearn o <code>SVC</code> treina internamente OvO (<code>decision_function_shape='ovr'</code> só muda a forma da saída) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+</ul>
+</li>
+<li><strong>SVR</strong>: a versão para <strong>regressão</strong> [T9, p. 30–31]. As SVM são um algoritmo <strong>supervisionado</strong> para <strong>classificação e regressão</strong> (lacunas de X3 G1 Q2).</li>
+<li><strong>Desequilíbrio de classes</strong>: <code>class_weight='balanced'</code> ou oversampling. Por isso "não lidam com dados desbalanceados mesmo com pesos" (X4 G5 Q2) é <strong>F</strong>.</li>
+</ul>
+<h2 id="b10-aprendizagem-por-reforco-t10-pl10b-f10b-essencial">B10. Aprendizagem por reforço [T10; PL10b; F10b] <span class="tag p-e">ESSENCIAL</span></h2>
+<ul>
+<li><strong>Termos</strong> [T10]:<ul>
+<li><strong>agente</strong>, <strong>ambiente</strong>, <strong>estado</strong> s, <strong>ação</strong> a, <strong>recompensa</strong> r;</li>
+<li><strong>política</strong> π (o que fazer em cada estado);</li>
+<li><strong>episódio</strong>.</li>
+</ul>
+</li>
+<li><strong>Retorno descontado</strong>: G = Σ γⁱ·rᵢ, com 0 ≤ γ ≤ 1. Um γ próximo de 1 valoriza o futuro.</li>
+<li><strong>Função valor</strong> (X6 G2 Q1):<ul>
+<li><strong>V(s)</strong> é o retorno <strong>esperado</strong> a partir de s, seguindo a política π;</li>
+<li><strong>Q(s,a)</strong> é o retorno esperado ao fazer a em s e depois seguir π.</li>
+<li>Medem quão "bom" é um estado (ou um par estado-ação) <strong>a longo prazo</strong>, e não só pela recompensa imediata.</li>
+</ul>
+</li>
+<li><strong>Model-free vs model-based</strong>: o Q-learning e o SARSA são <strong>model-free</strong>.</li>
+<li><strong>Exploração vs aproveitamento (exploitation)</strong>: com <strong>ε-greedy</strong>, com probabilidade ε escolhe-se uma ação aleatória e caso contrário a melhor conhecida [T10, p. 8–10].</li>
+</ul>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Q-learning vs SARSA [T10, p. 9–18]</p>
+<ul>
+<li><strong>Q-learning (off-policy)</strong>: Q(s,a) ← Q(s,a) + α·[r + γ·<strong>maxₐ' Q(s',a')</strong> − Q(s,a)]. Atualiza com a <strong>melhor ação futura</strong>, independentemente da ação que a política de comportamento (ε-greedy) vai de facto tomar. Assim aprende a política ótima (greedy) enquanto explora.</li>
+<li><strong>SARSA (on-policy)</strong>: Q(s,a) ← Q(s,a) + α·[r + γ·<strong>Q(s',a')</strong> − Q(s,a)], em que a' é a ação <strong>efetivamente escolhida</strong> pela política atual. O nome vem de (S, A, R, S', A'). É mais "prudente" durante a exploração.</li>
+<li>As lacunas de X5 G1 Q4 são <strong>Q-learning, off-policy, SARSA, on-policy</strong>.</li>
+</ul>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Off-policy (X2 G3 Q2)</p>
+<p>"O off-policy avalia e otimiza <strong>a mesma</strong> política usada para escolher as ações" é <strong>F</strong>: isso é <strong>on-policy</strong>. O off-policy aprende uma política (alvo, greedy) diferente da que gera o comportamento.</p>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Exemplo das salas [T10, p. 13–15]</p>
+<ul>
+<li>Versão simplificada sem α: Q(s,a) = R(s,a) + γ·max Q(s',a'), com γ = 0,8.</li>
+<li>Q(3,1) = 0 + 0,8·max(Q(1,3), Q(1,5)) = 0 + 0,8·max(0, 100) = <strong>80</strong>.</li>
+<li>Depois de convergir, normaliza-se (÷500) e segue-se o maior Q. A partir da sala 2, o caminho é 2 → 3 → 1 → 5.</li>
+</ul>
+</div>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Inconsistências nos diapositivos de RL</p>
+<ul>
+<li><strong>[T10, p. 13]</strong>: a fórmula aparece com "Alfa" num diapositivo e com "Gamma" noutro. A versão simplificada <strong>não tem taxa de aprendizagem α</strong>: é a equação com γ (desconto). Na fórmula geral existem <strong>α (aprendizagem)</strong> e <strong>γ (desconto)</strong>, com papéis diferentes.</li>
+<li><strong>[PL10b, p. 15]</strong>: "If rate = 1, nothing is added to current Q-value" está <strong>incorreto</strong> para α. Com α = 1 o valor antigo é <strong>totalmente substituído</strong> pelo alvo r + γ·max Q; é com <strong>α = 0</strong> que nada muda. Esta correção é <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span> e resulta diretamente da fórmula.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Aplicação do Q-learning</strong> (X6 G2 Q3): robótica e navegação (o agente aprende rotas por tentativa e erro), jogos, controlo de semáforos, gestão de energia. Justifica sempre: estados e ações discretos (ou discretizáveis), recompensa definível e sem modelo do ambiente <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+<li><strong>PL10b / F10b</strong>: CartPole-v1 (Gymnasium).<ul>
+<li>Ações: esquerda e direita.</li>
+<li>Recompensa: +1 por passo.</li>
+<li>Termina se o ângulo passar de ±12°, a posição de ±2,4, ou ao fim de 500 passos.</li>
+<li>Estado contínuo <strong>discretizado</strong> em 50 bins para usar uma tabela Q.</li>
+</ul>
+</li>
+</ul>
+<h2 id="b11-interpretabilidade-pl7-f7-complementar">B11. Interpretabilidade [PL7; F7] <span class="tag p-c">COMPLEMENTAR</span></h2>
+<ul>
+<li><strong>Global vs local</strong>: explica o modelo inteiro ou uma previsão concreta.</li>
+<li><strong>Model-agnostic vs model-specific.</strong></li>
+<li><strong>MDI</strong> (<em>mean decrease in impurity</em>): é o <code>feature_importances_</code> das árvores e do RF. Tem viés a favor de atributos com muitos valores.</li>
+<li><strong>Permutation importance</strong>: baralha uma coluna e mede a perda de desempenho. É agnóstica ao modelo.</li>
+<li><strong>SHAP</strong>: contributos por atributo, baseados nos valores de Shapley, locais e agregáveis.</li>
+<li><strong>PDP</strong>: efeito médio de um atributo na previsão.</li>
+</ul>
+<h2 id="b12-hiperparametros-e-tuning-pl5-f5-t6-importante">B12. Hiperparâmetros e tuning [PL5; F5; T6] <span class="tag p-i">IMPORTANTE</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Parâmetro vs hiperparâmetro [PL5]</p>
+<ul>
+<li><strong>Parâmetros</strong> são <strong>aprendidos</strong> a partir dos dados: pesos da regressão ou da RNA, divisões de uma árvore.</li>
+<li><strong>Hiperparâmetros</strong> são <strong>definidos antes</strong> do treino e controlam o processo: <code>max_depth</code>, <code>n_estimators</code>, <code>C</code>, <code>gamma</code>, learning rate, k.</li>
+<li>X5 G3 Q3 é <strong>V</strong>.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Tuning</strong> (X3 G2):<ul>
+<li><strong>GridSearchCV</strong> testa <strong>todas</strong> as combinações de uma grelha, com validação cruzada;</li>
+<li><strong>RandomizedSearchCV</strong> testa amostras aleatórias, o que é mais barato em espaços grandes;</li>
+<li>Bayesian optimization <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+<li>Com <code>refit=True</code> (predefinição), o <code>GridSearchCV</code> treina no fim o melhor modelo, disponível em <strong><code>best_estimator_</code></strong>. Também existem <code>best_params_</code> e <code>best_score_</code>.</li>
+</ul>
+</li>
+<li>"O tuning faz-se só uma vez" (X4 G3 Q4) é <strong>F</strong>: é iterativo e repete-se quando os dados ou o modelo mudam.</li>
+</ul>
+<h1 id="c-fichas-praticas-e-metodologia">C. Fichas práticas e metodologia</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Objetivos</p>
+<p>Saber que ficha treina que teoria, e ter um <strong>método fiável para o Grupo 4</strong>.</p>
+</div>
+<h2 id="c1-fichas-e-teoria">C1. Fichas e teoria</h2>
+<table>
+<thead>
+<tr>
+<th>Ficha</th>
+<th>Conteúdo</th>
+<th>Teoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Instalação do ambiente (conda/venv)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Churn: árvore de decisão, <strong>10-fold CV</strong>, <code>f1_macro</code>, matriz de confusão, <code>criterion</code> e <code>max_depth</code></td>
+<td>B3, B5</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Exploração: sentimentos (<code>age_binned</code> por <strong>frequência igual</strong>, <code>groupby</code>, moda); dataset EPL</td>
+<td>B2.6, B2.8</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Regressão linear (Ecommerce: MAE, MSE, RMSE) e logística (Advertising: 3 solvers)</td>
+<td>B3.3, B4</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Feature engineering, poda de árvores (<code>max_depth</code> pré-poda, <code>ccp_alpha</code> pós-poda), <strong>GridSearchCV</strong> no Titanic</td>
+<td>B2.7, B5, B12</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Ensembles: max voting, bagging, boosting, stacking; regressão de <code>Fare</code></td>
+<td>B6</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Interpretabilidade: importância no RF, MDI, permutation, SHAP, XGBoost</td>
+<td>B11</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>RNA MLP em PyTorch</td>
+<td>B7</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Clustering (K-means, K-medoids, DBSCAN no dataset College, 777×18) e autoencoders</td>
+<td>B8</td>
+</tr>
+<tr>
+<td>F10a</td>
+<td>SVM em áudio (GenAudio/GTZAN)</td>
+<td>B9</td>
+</tr>
+<tr>
+<td>F10b</td>
+<td>Q-learning vs SARSA no CartPole-v1</td>
+<td>B10</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Ligação ao teu projeto</p>
+<p>A pasta <code>ML Comp/</code> tem o teu trabalho prático (STUDY_GUIDE.md, EVALUATION.md, guião de apresentação) e o <code>Ensemble_Learning_Titanic_Study_Guide.md</code>. São úteis para rever ensembles e o pipeline com Titanic, mas são material <strong>teu</strong>, não da equipa docente.</p>
+</div>
+<h2 id="c2-metodo-para-o-grupo-4-corrigir-codigo-essencial">C2. Método para o Grupo 4 (corrigir código) <span class="tag p-e">ESSENCIAL</span></h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · Checklist linha a linha (vale 6 v)</p>
+<ol>
+<li><strong>Nomes de funções e métodos que não existem</strong>. Padrão típico do docente: inventar nomes parecidos.<ul>
+<li><code>df.remove</code> → <code>df.drop</code>;</li>
+<li><code>substitute</code> → <code>replace</code>;</li>
+<li><code>recolumn</code> → <code>rename</code>;</li>
+<li><code>dropping</code> → <code>drop</code>;</li>
+<li><code>histogram()</code> → <code>hist()</code>;</li>
+<li><code>aggregation</code> → <code>agg</code>;</li>
+<li><code>duplicateded</code> → <code>duplicated</code>;</li>
+<li><code>pre-processing</code> → <code>preprocessing</code>;</li>
+<li><code>train_test_</code> → <code>train_test_split</code>;</li>
+<li><code>DecisionTree</code> → <code>DecisionTreeClassifier</code>;</li>
+<li><code>LogistictRegression</code> → <code>LogisticRegression</code>;</li>
+<li><code>best_model_</code> → <code>best_estimator_</code>;</li>
+<li><code>bin_Edges_</code> → <code>bin_edges_</code>.</li>
+</ul>
+</li>
+<li><strong>Ordem das linhas</strong>: um objeto usado antes de ser criado. Exemplos: o <code>estimator</code> do KBinsDiscretizer, <code>strat_ss</code>, <code>best_bg_model</code>.</li>
+<li><strong>Argumentos trocados ou errados</strong>:<ul>
+<li><code>train_test_split(X, y, …)</code> e <strong>não</strong> <code>(y, X)</code>;</li>
+<li><code>fit(X_train, y_train)</code>, que precisa de <strong>X e y</strong>;</li>
+<li><code>predict(X_test)</code> e <strong>nunca</strong> <code>predict(y_test)</code>;</li>
+<li>métricas <code>(y_test, y_pred)</code> e <strong>nunca</strong> com X.</li>
+</ul>
+</li>
+<li><strong>Troca de fit / predict</strong>: <code>model.predict(X_train, y_train)</code> e <code>model.fit(X_test)</code> estão ao contrário (X2).</li>
+<li><strong>Alvo errado</strong>: <code>y = df['Cabin']</code> em vez de <code>df['Survived']</code> (X4). O alvo <strong>não</strong> pode ficar em X.</li>
+<li><strong>Parâmetros incompatíveis com o modelo</strong>:<ul>
+<li><code>LogisticRegression(criterion='gini')</code>: <code>criterion</code> é das árvores;</li>
+<li><code>BaggingClassifier(estimator=strat_ss)</code>: o estimator tem de ser um <strong>modelo</strong>;</li>
+<li><code>param_grid=estimator</code> em vez de <code>param_grid=parameters</code>.</li>
+</ul>
+</li>
+<li><strong>Valores impossíveis</strong>: <code>test_size=1</code> (X2) significa 1 amostra, ou teste com tudo se for 1.0. Usa 0.2–0.3.<ul>
+<li><code>test_size=20</code> (X6) significa <strong>20 amostras</strong>. Provavelmente queria-se <code>0.20</code>; indica a ambiguidade.</li>
+</ul>
+</li>
+<li><strong>Métrica inadequada</strong>: MAE ou MSE num classificador.</li>
+<li><strong><code>inplace</code></strong>: <code>df.drop_duplicates(inplace=False)</code> sem atribuição não altera o <code>df</code>. Corrige para <code>inplace=True</code> ou <code>df = df.drop_duplicates()</code>.</li>
+<li><strong>Variáveis não definidas</strong>: <code>df_group</code> usado sem ser criado (X3, X5); <code>df.hist()</code> usado como "matriz de correlação" em vez de <code>df.corr()</code> (X4).</li>
+<li>Na folha, escreve <strong>apenas a linha corrigida</strong>, com o número dela.</li>
+</ol>
+</div>
+<h2 id="c3-metodo-para-os-vf-justificados-g3">C3. Método para os V/F justificados (G3)</h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · 3 passos</p>
+<ol>
+<li>Encontra <strong>a palavra que torna a frase falsa</strong>. Costuma ser um absoluto ("sempre", "todos", "apenas", "incapazes") ou uma troca de conceito (normalização ↔ standardização, precision ↔ recall, linear ↔ logística, RF ↔ RNA, on ↔ off-policy).</li>
+<li>Escreve <strong>V/F + uma definição correta + um exemplo ou contra-exemplo</strong>.</li>
+<li>Mantém 2–4 linhas. Uma justificação sem definição costuma valer pouco <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+</ol>
+</div>
+<h1 id="d-analise-das-provas-anteriores">D. Análise das provas anteriores</h1>
+<h2 id="d1-evolucao-do-formato-explicito-nas-fontes">D1. Evolução do formato <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span></h2>
+<table>
+<thead>
+<tr>
+<th>Prova</th>
+<th>Data</th>
+<th>Estrutura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1 2021/22</td>
+<td>17/12/2021</td>
+<td>G1 paradigmas e CRISP-DM; G2 lacunas (SEMMA, SVM, boxplot); G3 código <strong>Keras</strong>, hiperparâmetros e desequilíbrio; G4 6 V/F (inclui a accuracy de uma matriz de confusão)</td>
+</tr>
+<tr>
+<td>X2 2022/23</td>
+<td>05/01/2023</td>
+<td>G1 lacunas (CRISP-DM, clustering, feature eng.); G2 descida do gradiente; G3 V/F (DT vs RF, off-policy, matriz de confusão em RL, n.º de clusters); G4 código breast_cancer (RF); G5 boosting e categórico</td>
+</tr>
+<tr>
+<td>X3 2023/24</td>
+<td>14/12/2023</td>
+<td><strong>Formato atual</strong>: G1 hold-out, SVM, RF; G2 <strong>hiperparâmetros</strong>; G3 não supervisionado com rótulos, precisão, DT vs RNA, bagging vs boosting; G4 <strong>wine</strong> (preparação de dados); G5 regressão, max voting</td>
+</tr>
+<tr>
+<td>X4 2024/25</td>
+<td>12/12/2024</td>
+<td>G1 binning, k-fold, gradient boosting, ensembles heterogéneos; G2 <strong>feature engineering</strong>; G3 feature scaling, logística, "RF imita o cérebro", tuning; G4 <strong>titanic</strong> (logística); G5 árvores, SVM</td>
+</tr>
+<tr>
+<td>X5 Recurso 2024/25</td>
+<td>16/01/2025</td>
+<td>G1 limpeza, regressão linear, combinação heterogénea, Q-learning/SARSA; G2 <strong>ensembles</strong>; G3 softmax, não supervisionado, parâmetros vs hiperparâmetros, árvores e categóricos; G4 <strong>iris</strong> (preparação de dados); G5 feature eng., RNA</td>
+</tr>
+<tr>
+<td>X6 2025/26</td>
+<td>17/12/2025</td>
+<td>G1 normalização/standardização, RF/bagging/boosting, kernel/hiperplano, precision/recall; G2 <strong>reforço</strong> (função valor, SARSA vs Q, aplicação); G3 SVM margem, Lasso, gradiente, regressão linear para sobrevivência; G4 <strong>titanic</strong> (Bagging + GridSearch + StratifiedShuffleSplit); G5 clustering, preparação de dados</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d2-frequencia-de-temas-202223-202526-padrao-observado">D2. Frequência de temas (2022/23 → 2025/26) <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>X2</th>
+<th>X3</th>
+<th>X4</th>
+<th>X5</th>
+<th>X6</th>
+<th>Total (de 5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código sklearn/pandas (G4)</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Ensembles</td>
+<td>✔ (boosting)</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Preparação de dados / FE</td>
+<td>✔</td>
+<td>✔ (G4)</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Métricas / validação</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>—</td>
+<td>✔</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Clustering / não supervisionado</td>
+<td>✔</td>
+<td>✔</td>
+<td>—</td>
+<td>✔</td>
+<td>✔</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Árvores de decisão</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>—</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Reforço</td>
+<td>✔</td>
+<td>—</td>
+<td>—</td>
+<td>✔</td>
+<td>✔ (G2)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>SVM</td>
+<td>—</td>
+<td>✔</td>
+<td>✔</td>
+<td>—</td>
+<td>✔</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Regressão / GD / Lasso</td>
+<td>✔ (G2)</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Hiperparâmetros</td>
+<td>—</td>
+<td>✔ (G2)</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔ (G4)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>RNA</td>
+<td>—</td>
+<td>✔ (V/F)</td>
+<td>—</td>
+<td>✔</td>
+<td>—</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Interpretabilidade (SHAP…)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Contagem feita por mim, pergunta a pergunta.</p>
+<h2 id="d3-padroes-observados-padrao-observado">D3. Padrões observados <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<ol>
+<li><strong>O G4 alterna</strong> entre "preparação de dados" (wine e iris: duplicados, rename, filtros, skew/kurt, groupby, KBinsDiscretizer) e "modelo e avaliação" (breast_cancer, titanic: split, fit/predict, métricas, GridSearch).<ul>
+<li>Em 4 de 5 provas o dataset é um dos usados nas aulas: titanic 2×, wine, iris, breast_cancer.</li>
+</ul>
+</li>
+<li><strong>O G2 é sempre um tema "grande"</strong> com 3 alíneas: definição, comparação ou importância, exemplo prático. Já saíram descida do gradiente, hiperparâmetros, feature engineering, ensembles e reforço.</li>
+<li><strong>O G3 testa confusões de conceitos</strong>: normalização/standardização, RF/RNA, linear/logística, on/off-policy, softmax binário/multiclasse.</li>
+<li><strong>O G5 tem 4 opções</strong>, muitas vezes duas V e duas F.</li>
+<li>Os enunciados mantêm os termos em inglês em itálico.</li>
+</ol>
+<div class="admonition inf">
+<p class="admonition-title">🔮 Inferência (não é certeza) · O que pode sair em 2026 (hipóteses)</p>
+<ul>
+<li><strong>G2</strong>: os temas grandes que <strong>ainda não</strong> saíram no G2 são <strong>SVM</strong>, <strong>clustering</strong>, <strong>RNA</strong>, <strong>árvores e poda</strong>, <strong>CRISP-DM e preparação de dados</strong>. Os que saíram recentemente (reforço em 2025, ensembles e FE em 2024) são talvez menos prováveis, mas <strong>não podes excluí-los</strong> <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li><strong>G4</strong>: muito provavelmente um dataset das aulas (titanic, wine, iris, breast_cancer, ou outros das fichas: churn, College, Advertising). Treina as duas variantes <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li><strong>Interpretabilidade</strong> (PL7) nunca saiu. Pode estar na matéria de 26/27 por haver uma PL nova, mas isso é incerto <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+</ul>
+</div>
+<h1 id="e-preparacao-ativa">E. Preparação ativa</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Como usar</p>
+<p>Faz cada bloco <strong>sem ver</strong> as soluções (E5). Todas as perguntas de E1–E4 são <strong>reais</strong>, das provas indicadas. Os exercícios E4.4–E4.6 são <strong>[treino]</strong>: foram criados com números dos diapositivos.</p>
+</div>
+<h2 id="e1-grupo-4-real-corrigir-codigo-x6-202526">E1. Grupo 4 real: corrigir código (X6, 2025/26)</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1 · titanic: Bagging + GridSearch (X6 G4)</p>
+<p><code>python
+[1]  df = pandas.read_csv("titanic_dataset.csv")
+[2]  X = df.remove(['Survived', 'PassengerID', 'Name', 'Sex', 'Age',
+                    'Ticket', 'Cabin', 'Embarked'], axis=1)
+[3]  y = df['Survived']
+[4]  X_train, X_test, y_train, y_test = sklearn.model_selection.train_test_(X, y,
+                    test_size=0.30, random_state=2022)
+[5]  dt_model = sklearn.tree.DecisionTree(max_depth=2, random_state=2022)
+[6]  bg_model = sklearn.ensemble.BaggingClassifier(estimator = strat_ss, bootstrap=True)
+[7]  strat_ss = sklearn.model_selection.StratifiedShuffleSplit(n_splits=10, test_size=20,
+                    random_state=2022)
+[8]  parameters = {'n_estimators':[10, 40, 60, 80, 100, 160]}
+[9]  grid_bg = sklearn.model_selection.GridSearchCV(estimator=bg_model,
+                    param_grid=estimator, cv=strat_ss)
+[10] grid_bg.fit(X_train, y_train)
+[11] best_bg_model.fit(X_train, y_train)
+[12] best_bg_model = grid_bg.best_model_
+[13] best_bg_score = best_bg_model.score(X_test, y_test)
+[14] best_bg_predictions = best_bg_model.predict(y_test)
+[15] print(sklearn.metrics.classification_report(y_test, X_test))</code></p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1b · titanic: regressão logística (X4 G4)</p>
+<p><code>python
+[1]  df = pd.read_csv('titanic_dataset.csv')
+[2]  print(df.isna().any())
+[3]  corr_matrix = df.hist(numeric_only=True)
+[4]  x = df.drop(['Survived', 'Age', 'PassId', 'Name', 'Ticket', 'Cabin', 'Embarked', 'Sex'], axis=1)
+[5]  y = df['Cabin'].to_frame()
+[6]  x_train, x_test, y_train, y_test = train_test_split(y, x, test_size=0.25)
+[7]  model = LogistictRegression(criterion='gini')
+[8]  model.fit(x_train)
+[9]  print(model.intercept_)
+[10] inferences = model.predict(y_test)
+[11] print(confusion_matrix(x_test, inferences))
+[12] print(accuracy_score(y_test, inferences))
+[13] print(mean_absolute_error(x_train, y_train))</code></p>
+</div>
+<h2 id="e2-grupos-3-e-5-reais-vf">E2. Grupos 3 e 5 reais (V/F)</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E2.1 · X6 G3: V/F justificado</p>
+<ol>
+<li>O objetivo de um SVM (setosa vs versicolor) é o hiperplano que <strong>maximiza a margem</strong> entre os pontos mais próximos das duas classes.</li>
+<li>Com 100 colunas, das quais só 5 afetam o preço, o <strong>Lasso (L1)</strong> é o mais adequado, porque elimina os coeficientes das 95 irrelevantes.</li>
+<li>O gradiente indica a direção em que o erro <strong>cresce</strong> mais depressa, e os pesos atualizam-se na direção oposta.</li>
+<li>Para prever a sobrevivência a partir da idade e da tarifa, o mais adequado é a <strong>regressão linear</strong>, por o alvo ser contínuo.</li>
+</ol>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E2.2 · X4 G3 e X5 G3: V/F justificado</p>
+<ol>
+<li>O feature scaling normaliza a gama das variáveis independentes. (X4)</li>
+<li>A Random Forest imita o funcionamento do cérebro. (X4)</li>
+<li>O tuning de hiperparâmetros é feito apenas uma vez. (X4)</li>
+<li>O softmax é usado para classificação binária. (X5)</li>
+<li>As árvores de decisão são incapazes de lidar com dados categóricos. (X5)</li>
+<li>Os hiperparâmetros controlam o treino; os parâmetros são aprendidos a partir dos dados. (X5)</li>
+</ol>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E2.3 · X6 G5: escolha V/F (um erro anula um acerto)</p>
+<p><strong>Q1, clustering</strong>:</p>
+<ul>
+<li>(a) O DBSCAN não exige k e permite detetar anomalias.</li>
+<li>(b) O K-means usa medóides.</li>
+<li>(c) No elbow, k é sempre o ponto de redução máxima.</li>
+<li>(d) O hierárquico exige k.</li>
+</ul>
+<p><strong>Q2, preparação de dados</strong>:</p>
+<ul>
+<li>(a) O one-hot dá a cada categoria um inteiro único e preserva a ordem.</li>
+<li>(b) O binning adiciona informação.</li>
+<li>(c) A normalização é melhor para dados gaussianos.</li>
+<li>(d) A feature selection reduz a dimensionalidade e pode reduzir o overfitting.</li>
+</ul>
+</div>
+<h2 id="e3-grupos-1-e-2-reais">E3. Grupos 1 e 2 reais</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.1 · Lacunas X6 G1</p>
+<ol>
+<li>"Transformar valores num intervalo, geralmente [0,1]: ______; média 0 e desvio 1: ______."</li>
+<li>"O algoritmo ______ recorre a ______ para treinar árvores independentes, enquanto o XGBoost usa ______."</li>
+<li>"Nas SVM, com dados não separáveis, recorre-se a um ______ para projetar os dados num espaço de dimensão superior e encontrar um ______."</li>
+<li>"Um modelo de ______ avalia-se com a matriz de confusão; VP/previstos positivos = ______; VP/realmente positivos = ______."</li>
+</ol>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.2 · Lacunas X4 G1 e X5 G1</p>
+<ol>
+<li>"A ______ de dados recorre à discretização para reduzir os valores de um atributo ______, dividindo-o em intervalos de igual ______." (X4)</li>
+<li>"A ______ é uma técnica que ______ o conjunto de dados em ______ subconjuntos para treinar e testar várias vezes." (X4)</li>
+<li>"Na RL (reforço), o ______ segue uma aprendizagem ______ (atualiza com a melhor ação futura); o ______ segue uma aprendizagem ______." (X5)</li>
+</ol>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.3 · G2 de desenvolvimento (escolhe um e escreve em 15 min)</p>
+<ul>
+<li><strong>X6</strong>: (1) função valor; (2) SARSA vs Q-learning (on/off-policy); (3) uma aplicação real do Q-learning.</li>
+<li><strong>X5</strong>: Ensemble learning: (a) definição e motivação; (b) bagging vs boosting; (c) caso prático.</li>
+<li><strong>X3</strong>: Hiperparâmetros: (a) conceito; (b) importância do tuning; (c) dois métodos.</li>
+<li><strong>X2</strong>: Descida do gradiente: (a) porque converge lentamente ou não converge; (b) 2 algoritmos que a usam.</li>
+</ul>
+</div>
+<h2 id="e4-calculos">E4. Cálculos</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.1 · Matriz de confusão (X1)</p>
+<p>Matriz [[50, 10], [5, 100]] (linhas = real; a 1.ª classe é a positiva). Calcula a accuracy, a precision, o recall e o F1 da classe positiva.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.2 · Gini [T4]</p>
+<p>Confirma 1 − (105/144)² − (39/144)² e explica como se obtém o Gini ponderado de um atributo.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.3 · Métricas de regressão [PL2]</p>
+<p>Erros (2, −2, 0, 4). Calcula MAE, MSE e RMSE.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.4 · Voting [treino]</p>
+<ul>
+<li>Três classificadores dão P(A) = 0,9, 0,4 e 0,45.</li>
+<li>Qual é a decisão por hard voting? E por soft voting?</li>
+</ul>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.5 · Q-learning [treino]</p>
+<ul>
+<li>Q(s,a) = 2, r = 1, γ = 0,9, maxₐ' Q(s',a') = 5.</li>
+<li>Calcula o novo Q com α = 0,1, com α = 1 e com α = 0.</li>
+</ul>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E4.6 · Normalização [treino]</p>
+<p>Valores (10, 20, 30, 40, 50). Calcula a normalização min-max de 40 e o z-score de 40 (com σ populacional).</p>
+</div>
+<h2 id="e5-solucoes-propostas-nao-oficiais">E5. Soluções (propostas, não oficiais)</h2>
+<details class="sol">
+<summary>Solução E1 (X6 G4)</summary>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[2]</td>
+<td><code>df.drop([...], axis=1)</code>. Não existe <code>remove</code> em DataFrames. A coluna do dataset Titanic chama-se normalmente <code>PassengerId</code>; confirma no CSV da aula</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td><code>sklearn.model_selection.train_test_split(X, y, test_size=0.30, random_state=2022)</code></td>
+</tr>
+<tr>
+<td>[5]</td>
+<td><code>sklearn.tree.DecisionTreeClassifier(max_depth=2, random_state=2022)</code></td>
+</tr>
+<tr>
+<td>[6]</td>
+<td><code>BaggingClassifier(estimator=dt_model, bootstrap=True)</code>: o estimator tem de ser o modelo base, e não o splitter</td>
+</tr>
+<tr>
+<td>[7]</td>
+<td><code>test_size=0.20</code> (com <code>20</code> seriam 20 amostras); e define <code>strat_ss</code> <strong>antes</strong> de o usar em [9]</td>
+</tr>
+<tr>
+<td>[9]</td>
+<td><code>GridSearchCV(estimator=bg_model, param_grid=parameters, cv=strat_ss)</code></td>
+</tr>
+<tr>
+<td>[11]/[12]</td>
+<td>Trocar a ordem e usar <code>best_bg_model = grid_bg.best_estimator_</code>. Com <code>refit=True</code> já está treinado, por isso o <code>fit</code> em [11] é redundante</td>
+</tr>
+<tr>
+<td>[14]</td>
+<td><code>best_bg_model.predict(X_test)</code></td>
+</tr>
+<tr>
+<td>[15]</td>
+<td><code>classification_report(y_test, best_bg_predictions)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nota: remover <code>Sex</code> e <code>Age</code> não é erro sintático. Retirar atributos úteis é uma escolha de modelação, e a correção dela depende do enunciado.</p>
+</details>
+<details class="sol">
+<summary>Solução E1b (X4 G4)</summary>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[3]</td>
+<td><code>corr_matrix = df.corr(numeric_only=True)</code>. O <code>hist</code> desenha histogramas e não calcula correlações</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td><code>'PassId'</code> → <code>'PassengerId'</code>, o nome usual da coluna</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td><code>y = df['Survived']</code>: o alvo é a sobrevivência</td>
+</tr>
+<tr>
+<td>[6]</td>
+<td><code>train_test_split(x, y, test_size=0.25)</code> (a ordem é X, y)</td>
+</tr>
+<tr>
+<td>[7]</td>
+<td><code>LogisticRegression()</code>. O nome tinha um erro, e <code>criterion='gini'</code> não existe neste modelo (é das árvores)</td>
+</tr>
+<tr>
+<td>[8]</td>
+<td><code>model.fit(x_train, y_train)</code></td>
+</tr>
+<tr>
+<td>[10]</td>
+<td><code>model.predict(x_test)</code></td>
+</tr>
+<tr>
+<td>[11]</td>
+<td><code>confusion_matrix(y_test, inferences)</code></td>
+</tr>
+<tr>
+<td>[13]</td>
+<td>Remover a linha, ou usar uma métrica de classificação. O MAE é de regressão, e <code>(x_train, y_train)</code> não são (y_true, y_pred)</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sol">
+<summary>Solução E2.1–E2.3</summary>
+<p><strong>E2.1</strong></p>
+<ol>
+<li><strong>V</strong>: os vetores de suporte definem a margem máxima [T9].</li>
+<li><strong>V</strong>: o L1 pode anular coeficientes, o que é seleção de atributos [T3, p. 21]. Ressalva: não há garantia de que anule exatamente aquelas 95.</li>
+<li><strong>V</strong>: é a regra de atualização θ := θ − α∇J [T3].</li>
+<li><strong>F</strong>: o alvo é binário, por isso é classificação (regressão logística, árvores…).</li>
+</ol>
+<p><strong>E2.2</strong></p>
+<ol>
+<li><strong>V</strong>: o feature scaling põe as variáveis em escalas comparáveis (normalização ou standardização) [T2b, p. 18].</li>
+<li><strong>F</strong>: isso descreve as RNA; o RF é um ensemble de árvores com bagging [T5].</li>
+<li><strong>F</strong>: o tuning é iterativo e repete-se quando os dados ou o modelo mudam.</li>
+<li><strong>F</strong>: o softmax é para multiclasse; no caso binário usa-se a sigmoide [T6, p. 17].</li>
+<li><strong>F</strong>: as árvores dividem por categorias (ID3, C4.5). O sklearn exige encoding.</li>
+<li><strong>V</strong> [PL5].</li>
+</ol>
+<p><strong>E2.3</strong></p>
+<ul>
+<li>Q1: (a) <strong>V</strong>, (b) <strong>F</strong>, (c) <strong>F</strong>, (d) <strong>F</strong>.</li>
+<li>Q2: (a) <strong>F</strong>, (b) <strong>F</strong>, (c) <strong>F</strong>, (d) <strong>V</strong>.</li>
+</ul>
+</details>
+<details class="sol">
+<summary>Solução E3 (lacunas e tópicos do G2)</summary>
+<p><strong>E3.1</strong></p>
+<ol>
+<li>Normalização (min-max); standardização (z-score).</li>
+<li>Random Forest; bagging; boosting.</li>
+<li>Kernel (truque do kernel); hiperplano.</li>
+<li>Classificação; precision; recall (sensibilidade).</li>
+</ol>
+<p><strong>E3.2</strong></p>
+<ol>
+<li>Binning (discretização); contínuo; largura (ou frequência, conforme a estratégia).</li>
+<li>Validação cruzada (k-fold); divide (particiona); k.</li>
+<li>Q-learning; off-policy; SARSA; on-policy.</li>
+</ol>
+<p><strong>E3.3</strong>: tópicos de resposta.</p>
+<ul>
+<li><strong>X6</strong>:<ul>
+<li>V(s) e Q(s,a) são o retorno esperado descontado;</li>
+<li>o SARSA usa a ação efetivamente tomada (on-policy), o Q-learning usa o max (off-policy);</li>
+<li>aplicação: navegação de robôs ou jogos, com justificação.</li>
+</ul>
+</li>
+<li><strong>X5</strong>:<ul>
+<li>um ensemble combina vários modelos para reduzir a variância e/ou o viés e generalizar melhor;</li>
+<li>bagging: paralelo, bootstrap, voto ou média, reduz a variância (RF); boosting: sequencial, corrige erros, reduz o viés (AdaBoost, XGBoost);</li>
+<li>exemplos: fraude, crédito, diagnóstico.</li>
+</ul>
+</li>
+<li><strong>X3</strong>:<ul>
+<li>os hiperparâmetros são definidos antes do treino;</li>
+<li>o tuning evita underfitting e overfitting e melhora a generalização;</li>
+<li>métodos: GridSearchCV (exaustivo) e RandomizedSearchCV (amostragem aleatória), sempre com validação cruzada.</li>
+</ul>
+</li>
+<li><strong>X2</strong>: ver a caixa "Porque é que a GD converge mal" em B4. Algoritmos que a usam: regressão linear e logística, RNA.</li>
+</ul>
+<p>Respostas propostas por mim.</p>
+</details>
+<details class="sol">
+<summary>Solução E4</summary>
+<ul>
+<li><strong>E4.1.</strong><ul>
+<li>Accuracy = 150/165 = <strong>0,909</strong>.</li>
+<li>Precision = 50/(50+5) = <strong>0,909</strong>. A coluna "previsto +" tem 50 VP e 5 FP.</li>
+<li>Recall = 50/(50+10) = <strong>0,833</strong>.</li>
+<li>F1 = 2·0,909·0,833/(0,909+0,833) = <strong>0,870</strong>.</li>
+</ul>
+</li>
+<li><strong>E4.2.</strong> 105/144 = 0,729 e 0,729² = 0,532; 39/144 = 0,271 e 0,271² = 0,073; 1 − 0,605 = <strong>0,395</strong>.<ul>
+<li>O Gini ponderado é Σ (nₖ/n)·Giniₖ sobre os nós filhos.</li>
+</ul>
+</li>
+<li><strong>E4.3.</strong> MAE = (2+2+0+4)/4 = <strong>2</strong>; MSE = (4+4+0+16)/4 = <strong>6</strong>; RMSE = √6 ≈ <strong>2,45</strong>.</li>
+<li><strong>E4.4.</strong><ul>
+<li>Hard: votos A, B, B, logo <strong>B</strong>.</li>
+<li>Soft: média de P(A) = (0,9+0,4+0,45)/3 = 0,583, logo <strong>A</strong>.</li>
+</ul>
+</li>
+<li><strong>E4.5.</strong> O alvo é 1 + 0,9·5 = 5,5.<ul>
+<li>α = 0,1: 2 + 0,1·(5,5 − 2) = <strong>2,35</strong>.</li>
+<li>α = 1: <strong>5,5</strong> (o valor antigo é substituído).</li>
+<li>α = 0: <strong>2</strong> (não muda).</li>
+</ul>
+</li>
+<li><strong>E4.6.</strong><ul>
+<li>Min-max: (40 − 10)/(50 − 10) = <strong>0,75</strong>.</li>
+<li>μ = 30; σ² = (400+100+0+100+400)/5 = 200, logo σ = 14,14; z = (40 − 30)/14,14 = <strong>0,71</strong>.</li>
+</ul>
+</li>
+</ul>
+</details>
+<h1 id="f-revisao-rapida">F. Revisão rápida</h1>
+<h2 id="f1-formulas-e-definicoes-numa-pagina">F1. Fórmulas e definições numa página</h2>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Fórmula / definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Min-max</td>
+<td>(x − min)/(max − min), em [0,1]</td>
+</tr>
+<tr>
+<td>Z-score</td>
+<td>(x − μ)/σ, com μ = 0 e σ = 1</td>
+</tr>
+<tr>
+<td>Accuracy / Precision / Recall</td>
+<td>(VP+VN)/N · VP/(VP+FP) · VP/(VP+FN)</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>2PR/(P+R)</td>
+</tr>
+<tr>
+<td>Especificidade</td>
+<td>VN/(VN+FP)</td>
+</tr>
+<tr>
+<td>MAE / MSE / RMSE</td>
+<td>média de |e| · média de e² · √MSE</td>
+</tr>
+<tr>
+<td>Regressão linear</td>
+<td>h = θ₀ + Σθⱼxⱼ; J = (1/2m)Σ(h − y)²</td>
+</tr>
+<tr>
+<td>Descida do gradiente</td>
+<td>θ := θ − α·∇J (α pequeno = lento; α grande = diverge)</td>
+</tr>
+<tr>
+<td>Sigmoide</td>
+<td>1/(1 + e⁻ᶻ), com limiar 0,5</td>
+</tr>
+<tr>
+<td>Lasso / Ridge</td>
+<td>+λΣ|θ| (anula coeficientes) · +λΣθ² (encolhe)</td>
+</tr>
+<tr>
+<td>Gini</td>
+<td>1 − Σpₖ² (escolhe-se o menor ponderado)</td>
+</tr>
+<tr>
+<td>Cost-complexity</td>
+<td>Rα(T) = R(T) + α|T| (<code>ccp_alpha</code>)</td>
+</tr>
+<tr>
+<td>SVM</td>
+<td>margem máxima; hinge max(0, 1 − y·f(x)); RBF exp(−γ‖x − x'‖²)</td>
+</tr>
+<tr>
+<td>OvO</td>
+<td>n(n−1)/2 classificadores</td>
+</tr>
+<tr>
+<td>Retorno</td>
+<td>G = Σγⁱrᵢ</td>
+</tr>
+<tr>
+<td>Q-learning</td>
+<td>Q ← Q + α[r + γ·max Q(s',·) − Q] (off-policy)</td>
+</tr>
+<tr>
+<td>SARSA</td>
+<td>Q ← Q + α[r + γ·Q(s',a') − Q] (on-policy)</td>
+</tr>
+<tr>
+<td>OOB</td>
+<td>cerca de 1/3 dos exemplos fica fora de cada bootstrap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f2-pares-que-o-exame-confunde">F2. Pares que o exame confunde</h2>
+<table>
+<thead>
+<tr>
+<th>Par</th>
+<th>Diferença</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalização vs standardização</td>
+<td>[0,1] vs μ = 0, σ = 1 (gaussiana)</td>
+</tr>
+<tr>
+<td>Label vs one-hot</td>
+<td>Inteiro com ordem vs colunas binárias sem ordem</td>
+</tr>
+<tr>
+<td>Precision vs recall</td>
+<td>Dos previstos vs dos reais</td>
+</tr>
+<tr>
+<td>Classificação vs regressão</td>
+<td>Alvo discreto vs contínuo (linear ≠ logística)</td>
+</tr>
+<tr>
+<td>Parâmetro vs hiperparâmetro</td>
+<td>Aprendido vs definido antes</td>
+</tr>
+<tr>
+<td>Pré-poda vs pós-poda</td>
+<td><code>max_depth</code>, <code>min_samples_*</code> vs <code>ccp_alpha</code></td>
+</tr>
+<tr>
+<td>Bagging vs boosting</td>
+<td>Paralelo, variância vs sequencial, viés</td>
+</tr>
+<tr>
+<td>Hard vs soft voting</td>
+<td>Votos vs média de probabilidades</td>
+</tr>
+<tr>
+<td>RF vs RNA</td>
+<td>Ensemble de árvores vs inspirada no cérebro</td>
+</tr>
+<tr>
+<td>K-means vs K-medoids</td>
+<td>Centróide (média) vs medóide (ponto real)</td>
+</tr>
+<tr>
+<td>K-means vs DBSCAN</td>
+<td>Exige k, esférico vs densidade, sem k, deteta ruído</td>
+</tr>
+<tr>
+<td>Sigmoide vs softmax</td>
+<td>Binária vs multiclasse</td>
+</tr>
+<tr>
+<td>Q-learning vs SARSA</td>
+<td>Off-policy (max) vs on-policy (ação real)</td>
+</tr>
+<tr>
+<td>Lasso vs Ridge</td>
+<td>Zera coeficientes vs encolhe-os</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f3-api-sklearnpandas-a-forma-correta">F3. API sklearn/pandas: a forma correta</h2>
+<pre><code class="language-python">df = pd.read_csv('x.csv'); df.isna().sum(); df.duplicated().sum()
+df = df.drop_duplicates()                     # ou inplace=True
+df = df.rename(columns={'a': 'b'})
+df = df.drop(['col1', 'col2'], axis=1)
+df['c'] = df['c'].replace(['B', 'M'], [0, 1])
+df.corr(numeric_only=True); df['x'].hist(); df['x'].skew(); df['x'].kurt()
+df.groupby('Class').mean(); df.groupby('A').agg(pd.Series.mode)
+est = KBinsDiscretizer(n_bins=3, encode='ordinal', strategy='quantile')   # 'uniform' = largura igual
+df['x_bin'] = est.fit_transform(df[['x']]); est.bin_edges_[0]
+X = df.drop('y', axis=1); y = df['y']
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)
+m = DecisionTreeClassifier(max_depth=3).fit(X_tr, y_tr); y_pred = m.predict(X_te)
+accuracy_score(y_te, y_pred); confusion_matrix(y_te, y_pred); classification_report(y_te, y_pred)
+cv = StratifiedShuffleSplit(n_splits=10, test_size=0.2, random_state=42)
+bg = BaggingClassifier(estimator=DecisionTreeClassifier(), bootstrap=True)
+gs = GridSearchCV(estimator=bg, param_grid={'n_estimators': [10, 50]}, cv=cv).fit(X_tr, y_tr)
+best = gs.best_estimator_; gs.best_params_; gs.best_score_
+cross_val_score(m, X, y, cv=10, scoring='f1_macro')
+</code></pre>
+<h2 id="f4-lista-de-verificacao-antes-do-exame">F4. Lista de verificação antes do exame</h2>
+<ul>
+<li>[ ] Sei corrigir o G4 de X6 e de X4 sem olhar.</li>
+<li>[ ] Sei definir com exemplo: feature engineering, hiperparâmetro, ensemble, função valor.</li>
+<li>[ ] Sei distinguir os 14 pares de F2.</li>
+<li>[ ] Sei calcular as métricas a partir de uma matriz 2×2.</li>
+<li>[ ] Sei escrever as fórmulas do Q-learning e do SARSA e explicar on/off-policy.</li>
+<li>[ ] No G5, deixo em branco o que não sei (um erro anula um acerto).</li>
+</ul></main></div></div></body></html>

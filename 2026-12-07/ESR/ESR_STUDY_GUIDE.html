@@ -1,0 +1,1975 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESR — Guia de Estudo</title><style>/* Estilo comum aos dossiers — pensado para leitura com PHDA/autismo:
+   blocos curtos, cores com significado fixo, muito espaço em branco. */
+:root{
+  --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fb;
+  --def:#1f5fbf;  --def-bg:#eef4ff;
+  --ex:#1d7a46;   --ex-bg:#ecf8f1;
+  --warn:#b5470b; --warn-bg:#fff3ea;
+  --exer:#6b3fb5; --exer-bg:#f4efff;
+  --sol:#3d5a40;  --sol-bg:#f1f6ef;
+  --obj:#0b6e79;  --obj-bg:#e9f7f8;
+  --src:#555f6e;  --src-bg:#f3f4f6;
+  --conf:#b0182d; --conf-bg:#fff0f2;
+  --key:#8a6d00;  --key-bg:#fff9e0;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:50rem;margin:0 auto;padding:1.5rem 1.5rem 6rem}
+h1,h2,h3,h4{line-height:1.25;font-weight:650}
+h1{font-size:1.75rem;margin:3rem 0 1rem;padding-bottom:.4rem;border-bottom:3px solid var(--ink)}
+h2{font-size:1.3rem;margin:2.2rem 0 .8rem;padding:.35rem .6rem;background:var(--paper);border-left:5px solid var(--ink);border-radius:4px}
+h3{font-size:1.08rem;margin:1.6rem 0 .5rem;color:#24324a}
+h4{font-size:1rem;margin:1.2rem 0 .4rem}
+p{margin:.5rem 0}
+ul,ol{margin:.4rem 0 .6rem;padding-left:1.4rem}
+li{margin:.18rem 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:#f1f3f7;padding:.05rem .3rem;border-radius:3px}
+pre{background:#f6f7fa;border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;overflow-x:auto;font-size:.85rem;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;vertical-align:top;text-align:left}
+th{background:#eef1f6;font-weight:600}
+tr:nth-child(even) td{background:#fafbfd}
+hr{border:none;border-top:1px dashed var(--line);margin:1.5rem 0}
+blockquote{margin:.6rem 0;padding:.3rem .9rem;border-left:4px solid var(--line);color:var(--muted)}
+.cover{padding:2rem 0 1rem;border-bottom:3px solid var(--ink);margin-bottom:1rem}
+.cover .k{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cover .t{font-size:2.1rem;font-weight:700;margin:.2rem 0}
+.cover .s{color:var(--muted)}
+
+/* Etiquetas de prioridade e de tipo de evidência */
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.05rem .4rem;border-radius:3px;vertical-align:middle;margin:0 .15rem;border:1px solid transparent;white-space:nowrap}
+.p-e{background:#c8102e;color:#fff}
+.p-i{background:#e8a317;color:#1d2433}
+.p-c{background:#dfe4ec;color:#3b4456}
+.ev-exp{background:#fff;border-color:#1f5fbf;color:#1f5fbf}
+.ev-pad{background:#fff;border-color:#6b3fb5;color:#6b3fb5}
+.ev-inf{background:#fff;border-color:#b5470b;color:#b5470b}
+.ev-comp{background:#fff;border-color:#555f6e;color:#555f6e}
+.time{background:#0b6e79;color:#fff}
+
+/* Caixas (admonitions) */
+.admonition{border:1px solid var(--line);border-left:6px solid var(--src);border-radius:6px;padding:.55rem .85rem .6rem;margin:.9rem 0;background:var(--src-bg);break-inside:avoid}
+.admonition>.admonition-title{font-weight:700;margin:0 0 .3rem;font-size:.95rem}
+.admonition p:last-child{margin-bottom:0}
+.admonition.def{border-left-color:var(--def);background:var(--def-bg)}
+.admonition.def>.admonition-title{color:var(--def)}
+.admonition.ex{border-left-color:var(--ex);background:var(--ex-bg)}
+.admonition.ex>.admonition-title{color:var(--ex)}
+.admonition.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.admonition.warn>.admonition-title{color:var(--warn)}
+.admonition.exer{border-left-color:var(--exer);background:var(--exer-bg)}
+.admonition.exer>.admonition-title{color:var(--exer)}
+.admonition.obj{border-left-color:var(--obj);background:var(--obj-bg)}
+.admonition.obj>.admonition-title{color:var(--obj)}
+.admonition.src{border-left-color:var(--src);background:var(--src-bg)}
+.admonition.src>.admonition-title{color:var(--src)}
+.admonition.conf{border-left-color:var(--conf);background:var(--conf-bg)}
+.admonition.conf>.admonition-title{color:var(--conf)}
+.admonition.key{border-left-color:var(--key);background:var(--key-bg)}
+.admonition.key>.admonition-title{color:var(--key)}
+.admonition.method{border-left-color:var(--obj);background:#fff}
+.admonition.method>.admonition-title{color:var(--obj)}
+.admonition.inf{border-left-color:var(--warn);background:#fff}
+.admonition.inf>.admonition-title{color:var(--warn)}
+.admonition.miss{border-left-color:#888;background:#fafafa;border-style:dashed}
+.admonition.miss>.admonition-title{color:#555}
+
+/* Soluções escondidas */
+details.sol{border:1px solid #c9d8c5;border-radius:6px;background:var(--sol-bg);margin:.5rem 0 1rem;padding:.2rem .8rem}
+details.sol>summary{cursor:pointer;font-weight:650;color:var(--sol);padding:.3rem 0}
+details.sol[open]>summary{border-bottom:1px dashed #c9d8c5;margin-bottom:.4rem}
+
+/* Diagramas */
+figure{margin:1rem 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* Navegação HTML */
+.layout{display:flex}
+nav.toc{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:18rem;flex:none;border-right:1px solid var(--line);background:var(--paper);padding:1rem .8rem;font-size:.86rem}
+nav.toc ul{list-style:none;padding-left:.7rem;margin:.1rem 0}
+nav.toc>ul{padding-left:0}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.12rem .3rem;border-radius:3px}
+nav.toc a:hover{background:#e6eaf2}
+nav.toc .tools{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+nav.toc button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.2rem .45rem;cursor:pointer}
+.content{flex:1;min-width:0}
+section.collapsible>h2{cursor:pointer}
+section.collapsible>h2::after{content:" ▾";color:var(--muted);font-weight:400}
+section.collapsible.closed>h2::after{content:" ▸"}
+section.collapsible.closed>*:not(h2){display:none}
+.legend{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;margin:1rem 0;background:#fff}
+@media (max-width:900px){nav.toc{display:none}}
+
+/* Impressão / PDF */
+@media print{
+  html{font-size:10.5pt}
+  main{max-width:none;padding:0}
+  nav.toc,.noprint{display:none!important}
+  h1{break-before:page;margin-top:0}
+  h1.first,.cover+h1{break-before:auto}
+  h2,h3{break-after:avoid}
+  table,pre,.admonition,figure{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  details.sol>summary{display:none}
+}
+</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.querySelector('main'); let sec=null;
+  for(const el of [...m.children]){
+    if(el.tagName==='H1'||el.classList.contains('cover')){sec=null;continue}
+    if(el.tagName==='H2'){sec=document.createElement('section');sec.className='collapsible';el.before(sec);sec.append(el);
+      el.title='Clique para recolher/expandir';el.addEventListener('click',e=>e.currentTarget.parentElement.classList.toggle('closed'));continue}
+    if(sec) sec.append(el);
+  }
+  const all=(f)=>document.querySelectorAll('section.collapsible').forEach(f);
+  document.getElementById('b-exp').onclick=()=>all(s=>s.classList.remove('closed'));
+  document.getElementById('b-col').onclick=()=>all(s=>s.classList.add('closed'));
+  document.getElementById('b-sol').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=true);
+  document.getElementById('b-hid').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=false);
+  const reveal=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(t){let p=t.closest('section.collapsible');if(p)p.classList.remove('closed');
+      if(t.tagName==='H2'&&t.parentElement.classList.contains('collapsible'))t.parentElement.classList.remove('closed');t.scrollIntoView();}};
+  window.addEventListener('hashchange',reveal); reveal();
+});
+</script></head><body><div class="layout"><nav class="toc"><div class="tools noprint"><button id="b-exp">Expandir tudo</button><button id="b-col">Recolher tudo</button><button id="b-sol">Mostrar soluções</button><button id="b-hid">Esconder soluções</button></div><b>Índice</b><ul><li><a href="#a-orientacao">A. Orientação</a><ul><li><a href="#a1-informacao-da-prova">A1. Informação da prova</a></li><li><a href="#a2-codigos-das-fontes-usados-nas-citacoes">A2. Códigos das fontes (usados nas citações)</a></li><li><a href="#a3-mapa-global-ve-isto-primeiro">A3. Mapa global (vê isto primeiro)</a></li><li><a href="#a4-como-estudar-hoje-15001630">A4. Como estudar hoje (15:00–16:30)</a></li></ul></li><li><a href="#b-explicacao-por-tema">B. Explicação por tema</a><ul><li><a href="#b1-paradigmas-de-aplicacoes-em-rede-essencial">B1. Paradigmas de aplicações em rede ESSENCIAL</a></li><li><a href="#b2-servicos-multimedia-essencial">B2. Serviços multimédia ESSENCIAL</a></li><li><a href="#b3-protocolos-de-tempo-real-e-sinalizacao-essencial">B3. Protocolos de tempo real e sinalização ESSENCIAL</a></li><li><a href="#b4-alternativas-ao-tcpudp-sctp-e-quic-essencial">B4. Alternativas ao TCP/UDP: SCTP e QUIC ESSENCIAL</a></li><li><a href="#b5-comunicacao-em-grupo-multicast-ip-essencial">B5. Comunicação em grupo: multicast IP ESSENCIAL</a></li></ul></li><li><a href="#c-trabalhos-praticos-e-exercicios-metodologia">C. Trabalhos práticos e exercícios: metodologia</a><ul><li><a href="#c1-ligacao-dos-tps-a-teoria">C1. Ligação dos TPs à teoria</a></li><li><a href="#c2-metodo-para-as-contas-cs-vs-p2p">C2. Método para as contas C/S vs P2P</a></li><li><a href="#c3-metodo-para-a-pergunta-de-esquemas-de-multicast">C3. Método para a pergunta de esquemas de multicast</a></li></ul></li><li><a href="#d-analise-de-provas-anteriores">D. Análise de provas anteriores</a><ul><li><a href="#d1-fontes-de-evidencia">D1. Fontes de evidência</a></li><li><a href="#d2-estrutura-da-prova-segundo-o-relato-t1-padrao-observado">D2. Estrutura da prova segundo o relato [T1] PADRÃO OBSERVADO</a></li><li><a href="#d3-correspondencia-entre-temas-e-fichas-oficiais-explicito-nas-fontes">D3. Correspondência entre temas e fichas oficiais EXPLÍCITO NAS FONTES</a></li><li><a href="#d4-armadilhas-recorrentes-padrao-observado">D4. Armadilhas recorrentes PADRÃO OBSERVADO</a></li></ul></li><li><a href="#e-preparacao-ativa">E. Preparação ativa</a><ul><li><a href="#e1-exercicios-das-fichas-com-calculo">E1. Exercícios das fichas (com cálculo)</a></li><li><a href="#e2-verdadeirofalso-estilo-do-relato-t1">E2. Verdadeiro/Falso (estilo do relato [T1])</a></li><li><a href="#e3-perguntas-de-desenvolvimento-das-fichas">E3. Perguntas de desenvolvimento (das fichas)</a></li><li><a href="#e4-solucoes-so-depois-de-tentares">E4. Soluções (só depois de tentares)</a></li></ul></li><li><a href="#f-revisao-rapida">F. Revisão rápida</a><ul><li><a href="#f1-formulas-e-numeros-1-pagina">F1. Fórmulas e números (1 página)</a></li><li><a href="#f2-comparacoes-em-tabela">F2. Comparações em tabela</a></li><li><a href="#f3-lista-de-verificacao-antes-do-exame">F3. Lista de verificação antes do exame</a></li></ul></li></ul></nav><div class="content"><main><div class="cover"><div class="k">MEI · Dossier de estudo · gerado a 07/12/2026</div><div class="t">ESR — Guia de Estudo</div><div class="s">Engenharia de Serviços em Rede · Exame: segunda-feira, 14/12/2026, 17:00–20:00</div></div><div class="legend"><b>Legenda.</b> Prioridade: <span class="tag p-e">ESSENCIAL</span> <span class="tag p-i">IMPORTANTE</span> <span class="tag p-c">COMPLEMENTAR</span> · Origem da afirmação: <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> <span class="tag ev-pad">PADRÃO OBSERVADO</span> <span class="tag ev-inf">INFERÊNCIA</span> <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span> · Caixas: 📘 definição · 🧪 exemplo · ⚠️ armadilha · ✏️ exercício · 🔑 a reter · ⚖️ discrepância · ❓ em falta.</div><h1 id="a-orientacao">A. Orientação</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · O que este dossier te dá</p>
+<ul>
+<li>Um <strong>mapa único</strong> da matéria de ESR (4 blocos), ligado às fontes da tua pasta <code>ESR/</code>.</li>
+<li>A explicação de cada tema em <strong>unidades curtas</strong>, com o que é <span class="tag p-e">ESSENCIAL</span>, <span class="tag p-i">IMPORTANTE</span> ou <span class="tag p-c">COMPLEMENTAR</span>.</li>
+<li>O padrão das provas que encontrei e exercícios resolvidos. As soluções estão separadas das perguntas.</li>
+<li>Fichas de revisão de 1 página por bloco (parte F).</li>
+</ul>
+</div>
+<h2 id="a1-informacao-da-prova">A1. Informação da prova</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td><strong>Segunda-feira, 14/12/2026, 17:00–20:00</strong> (3 h)</td>
+<td>Indicada por ti</td>
+</tr>
+<tr>
+<td>Peso</td>
+<td>Teórica (T) <strong>50 %</strong>, com nota mínima <strong>8,0</strong>; TP <strong>50 %</strong>, com nota mínima <strong>10</strong> (TP1 20 %, TP2 80 %)</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [S0, p. 10]</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>V/F com desconto (cada resposta errada desconta meia certa), uma pergunta de esquemas de multicast, uma de contas C/S vs P2P em V/F e uma de desenvolvimento</td>
+<td><span class="tag ev-pad">PADRÃO OBSERVADO</span>, com base num único relato de aluno [T1]</td>
+</tr>
+<tr>
+<td>Material permitido</td>
+<td>Não encontrado nas fontes</td>
+<td>❓</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Até onde vai o que sabemos sobre o formato</p>
+<p>O formato acima vem de <strong>um único relato informal</strong> de um aluno ("não me lembro bem das perguntas") [T1]. Nenhuma prova oficial de ESR foi encontrada na pasta. As fichas de autoavaliação [AA1–AA4] são o material de treino oficial. Por isso, trata a parte D como uma <strong>hipótese de trabalho</strong>: não é uma garantia.</p>
+</div>
+<h2 id="a2-codigos-das-fontes-usados-nas-citacoes">A2. Códigos das fontes (usados nas citações)</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Ficheiro (pasta <code>ESR/</code>)</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td><code>0-ESR-26-27-Course-Presentation.pdf</code></td>
+<td>Programa, avaliação, bibliografia</td>
+</tr>
+<tr>
+<td>S1</td>
+<td><code>1-ESR-Chapter_2_V7_02-.pdf</code> (62 p.)</td>
+<td>Camada de aplicação (Kurose cap. 2): C/S vs P2P, BitTorrent, vídeo, DASH, CDN, sockets</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>2-ESR-Multicast-26-27.pdf</code> (30 p.)</td>
+<td>IGMP/MLD, árvores, RPF, PIM-SM, PIM-DM</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><code>3-ESR-Chapter_9_V7.0.pdf</code> (62 p.)</td>
+<td>Multimédia (Kurose cap. 9): áudio/vídeo, streaming, VoIP, RTP/RTCP, SIP</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><code>4-ESR-SIP-RTP-SCTP-QUIC.pdf</code> (78 p.)</td>
+<td>SIP em detalhe, RTP/RTCP, SCTP, QUIC, HTTP/3</td>
+</tr>
+<tr>
+<td>AA1–AA4</td>
+<td><code>Testes de Estudo/ESR-Auto-Assessment{1..4}-25-26.pdf</code></td>
+<td>Fichas de autoavaliação 25/26 (as versões 22/23 estão em <code>Teste/</code>)</td>
+</tr>
+<tr>
+<td>T1</td>
+<td><code>Teste/Teste redes.pdf</code></td>
+<td>Relato de um aluno sobre um teste anterior (não oficial)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><code>Teste/image.png</code></td>
+<td>Pergunta de quiz Kurose 2.7-5 (sockets)</td>
+</tr>
+<tr>
+<td>R1, R2</td>
+<td><code>Teste/ESR.pdf</code>, <code>Teste/ResumosTesteV2.pdf</code></td>
+<td>Resumos de terceiros (secundários)</td>
+</tr>
+<tr>
+<td>TP1, TP2</td>
+<td><code>TP1/ESR-TP1-26-27-PT.pdf</code>, <code>TP2/ESR-TP2-26-27.pdf</code></td>
+<td>Enunciados práticos</td>
+</tr>
+</tbody>
+</table>
+<p>Nota: os números de página referem-se à <strong>página do PDF</strong>, que nem sempre coincide com o número impresso no diapositivo.</p>
+<h2 id="a3-mapa-global-ve-isto-primeiro">A3. Mapa global (vê isto primeiro)</h2>
+<figure>
+<svg width="720" height="300" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+<rect x="10" y="10" width="340" height="130" rx="10" fill="#eef4ff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="25" y="35" font-weight="bold" font-size="14" fill="#1f5fbf">1 · Paradigmas aplicacionais [S1]</text>
+<text x="25" y="58">• Cliente-servidor vs P2P · sockets</text>
+<text x="25" y="78">• Requisitos de transporte · TCP vs UDP</text>
+<text x="25" y="98">• Distribuição de ficheiros (contas!) · BitTorrent</text>
+<text x="25" y="118">• Vídeo, DASH, CDN (enter deep / bring home)</text>
+<rect x="370" y="10" width="340" height="130" rx="10" fill="#ecf8f1" stroke="#1d7a46" stroke-width="2"/>
+<text x="385" y="35" font-weight="bold" font-size="14" fill="#1d7a46">2 · Serviços multimédia [S3]</text>
+<text x="385" y="58">• Digitalização de áudio · compressão de vídeo</text>
+<text x="385" y="78">• 3 categorias de aplicações</text>
+<text x="385" y="98">• Streaming: buffering, UDP vs HTTP, DASH</text>
+<text x="385" y="118">• VoIP: playout, FEC, interleaving · Skype</text>
+<rect x="10" y="160" width="340" height="130" rx="10" fill="#f4efff" stroke="#6b3fb5" stroke-width="2"/>
+<text x="25" y="185" font-weight="bold" font-size="14" fill="#6b3fb5">3 · Transporte e sinalização [S3, S4]</text>
+<text x="25" y="208">• RTP / RTCP (cabeçalho, timestamps, 5 %)</text>
+<text x="25" y="228">• SIP (entidades, métodos, códigos) · H.323</text>
+<text x="25" y="248">• SCTP (multistreaming, multihoming, cookie)</text>
+<text x="25" y="268">• QUIC · HTTP/1.1 vs 2 vs 3</text>
+<rect x="370" y="160" width="340" height="130" rx="10" fill="#fff3ea" stroke="#b5470b" stroke-width="2"/>
+<text x="385" y="185" font-weight="bold" font-size="14" fill="#b5470b">4 · Comunicação em grupo [S2]</text>
+<text x="385" y="208">• IGMP (v1/v2/v3) · MLD · ASM vs SSM</text>
+<text x="385" y="228">• Árvores por fonte (S,G) vs partilhadas (*,G)</text>
+<text x="385" y="248">• RPF · opt-in vs opt-out</text>
+<text x="385" y="268">• PIM-SM (RP) vs PIM-DM (flood &amp; prune)</text>
+</svg>
+<figcaption>Os 4 blocos coincidem com os 4 pontos do programa [S0, p. 8] e com as 4 fichas de autoavaliação.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Ficha</th>
+<th>Prioridade</th>
+<th>Porquê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Paradigmas + distribuição de ficheiros</td>
+<td>AA1</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>O relato [T1] tem uma pergunta inteira de contas C/S vs P2P, e a AA1 também tem</td>
+</tr>
+<tr>
+<td>4. Multicast (árvores, PIM)</td>
+<td>AA2</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>O relato [T1] tem uma pergunta de <strong>esquemas</strong> com 3 alíneas, que vale muito tempo</td>
+</tr>
+<tr>
+<td>3. RTP/RTCP, SIP, SCTP, QUIC</td>
+<td>AA4 (e AA3 para SIP)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Muitos V/F no relato [T1] e uma pergunta de desenvolvimento sobre QUIC/SCTP</td>
+</tr>
+<tr>
+<td>2. Streaming, VoIP, FEC</td>
+<td>AA3</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>V/F sobre FEC, interleaving e DASH [T1]</td>
+</tr>
+<tr>
+<td>Programação de sockets</td>
+<td>(T2)</td>
+<td><span class="tag p-c">COMPLEMENTAR</span></td>
+<td>Só aparece um item de quiz [T2]</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition miss">
+<p class="admonition-title">❓ Em falta / não verificável · O que não encontrei</p>
+<ul>
+<li>Prova oficial ou enunciado oficial de exame de ESR (há apenas o relato T1).</li>
+<li>Soluções oficiais das fichas AA1–AA4. As resoluções deste dossier são <strong>propostas minhas</strong>, feitas a partir dos diapositivos.</li>
+<li>Os diapositivos 25–26 de multicast (detalhe de PIM-SM: Register e mudança para SPT) não tinham texto extraível. Esse detalhe vem do conhecimento padrão e está marcado com <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+<li>Regras sobre material permitido no exame.</li>
+</ul>
+</div>
+<h2 id="a4-como-estudar-hoje-15001630">A4. Como estudar hoje (15:00–16:30)</h2>
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Tarefa</th>
+<th>Saída concreta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15:00–15:10</td>
+<td>Ler A3 (mapa) e D1 (formato)</td>
+<td>Saber o que cai</td>
+</tr>
+<tr>
+<td>15:10–15:35</td>
+<td>B1.4 (fórmulas de distribuição) e exercício E1.1</td>
+<td>Tabela C/S vs P2P preenchida</td>
+</tr>
+<tr>
+<td>15:35–16:05</td>
+<td>B5 (multicast) e o método C3</td>
+<td>Saber desenhar PIM-SM vs PIM-DM</td>
+</tr>
+<tr>
+<td>16:05–16:25</td>
+<td>Os 12 V/F de E2.1, sem ver as soluções; depois corrigir</td>
+<td>Lista de erros</td>
+</tr>
+<tr>
+<td>16:25–16:30</td>
+<td>Anotar 3 dúvidas para a próxima sessão</td>
+<td>Lista curta</td>
+</tr>
+</tbody>
+</table>
+<h1 id="b-explicacao-por-tema">B. Explicação por tema</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Objetivos da parte B</p>
+<p>No fim deves conseguir explicar cada conceito por palavras tuas, fazer as contas de distribuição e de débitos, e desenhar árvores multicast.</p>
+</div>
+<h2 id="b1-paradigmas-de-aplicacoes-em-rede-essencial">B1. Paradigmas de aplicações em rede <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b11-cliente-servidor-vs-peer-to-peer">B1.1 Cliente-servidor vs peer-to-peer</h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Cliente-servidor (C/S)</p>
+<p>O <strong>servidor</strong> é um host sempre ligado, com endereço IP permanente, e normalmente fica num centro de dados para escalar. Os <strong>clientes</strong> comunicam com o servidor, podem ter IP dinâmico e <strong>não comunicam diretamente entre si</strong> [S1, p. 6].</p>
+</div>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Peer-to-peer (P2P)</p>
+<p>Não há servidor sempre ligado. Sistemas terminais arbitrários comunicam diretamente, e cada peer pede serviço a outros peers e presta-lhes serviço. Daí a <strong>autoescalabilidade</strong>: novos peers trazem nova capacidade e também nova procura. Os peers ligam-se de forma intermitente e mudam de IP, por isso a gestão é complexa [S1, p. 6].</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cliente-servidor</th>
+<th>P2P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escalabilidade</td>
+<td>Limitada pelo servidor (upload <code>u_s</code>)</td>
+<td>Cresce com o número de peers</td>
+</tr>
+<tr>
+<td>Gestão / controlo</td>
+<td>Simples e centralizada</td>
+<td>Complexa; peers voláteis</td>
+</tr>
+<tr>
+<td>Ponto único de falha</td>
+<td>Sim</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Segurança / confiança</td>
+<td>Mais fácil de controlar</td>
+<td>Mais difícil (peers não confiáveis)</td>
+</tr>
+<tr>
+<td>Exemplos</td>
+<td>Web, e-mail, streaming via CDN</td>
+<td>BitTorrent, Skype original (híbrido)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b12-sockets-e-enderecamento-de-processos">B1.2 Sockets e endereçamento de processos</h3>
+<ul>
+<li>Um <strong>socket</strong> é a "porta" entre o processo e a camada de transporte [S1, p. 11].</li>
+<li>Um processo é identificado por <strong>IP + porta</strong> [S1].</li>
+<li><strong>TCP</strong>: o servidor faz <code>listen()</code> e <code>accept()</code>, e <code>accept()</code> cria um <strong>novo socket</strong> dedicado a cada cliente. O cliente faz <code>connect()</code> [S1, p. 53].</li>
+<li><strong>UDP</strong>: não há ligação; usa-se <code>sendto()</code> / <code>recvfrom()</code>, e o endereço de destino vai em cada datagrama [S1, p. 48].</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Armadilha clássica (V/F do relato [T1])</p>
+<p>"Dois processos podem usar a mesma porta se um usar UDP e o outro TCP": <strong>verdadeiro</strong>. Os espaços de portas TCP e UDP são independentes, porque o <em>socket</em> é identificado também pelo protocolo. Exemplo: o DNS usa a porta 53 tanto em UDP como em TCP. <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span></p>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Quiz Kurose 2.7-5 [T2]</p>
+<p>O que faz <code>connect()</code> num cliente TCP? A resposta marcada foi: <em>cria um novo socket no cliente e liga-o ao servidor</em>.</p>
+</div>
+<h3 id="b13-requisitos-das-aplicacoes-face-ao-transporte-essencial">B1.3 Requisitos das aplicações face ao transporte <span class="tag p-e">ESSENCIAL</span></h3>
+<p>Esta tabela é a base da pergunta 2 da AA1. Os valores vêm de [S1, p. 15] (Kurose, Fig. 2.4).</p>
+<table>
+<thead>
+<tr>
+<th>Aplicação</th>
+<th>Perda de dados</th>
+<th>Débito</th>
+<th>Sensível ao tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transferência de ficheiros, e-mail, Web</td>
+<td>Sem perdas</td>
+<td>Elástico</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Áudio/vídeo em tempo real (VoIP, videoconferência)</td>
+<td>Tolerante</td>
+<td>Áudio 5 kbps–1 Mbps; vídeo 10 kbps–5 Mbps</td>
+<td>Sim, ~100 ms</td>
+</tr>
+<tr>
+<td>Áudio/vídeo armazenado (streaming)</td>
+<td>Tolerante</td>
+<td>Idem</td>
+<td>Sim, alguns segundos</td>
+</tr>
+<tr>
+<td>Jogos interativos</td>
+<td>Tolerante</td>
+<td>Alguns kbps ou mais</td>
+<td>Sim, ~100 ms</td>
+</tr>
+<tr>
+<td>Mensagens de texto</td>
+<td>Sem perdas</td>
+<td>Elástico</td>
+<td>Sim e não</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · TCP vs UDP em 4 linhas</p>
+<ul>
+<li><strong>TCP</strong>: fiável, entrega ordenada, controlo de fluxo e de congestionamento, orientado à ligação. <strong>Não</strong> garante atraso, débito mínimo nem segurança [S1].</li>
+<li><strong>UDP</strong>: não fiável, sem ligação, sem controlo de congestionamento, sem garantias de tempo [S1].</li>
+<li>A segurança vem do <strong>TLS</strong>, que corre por cima do TCP [S1].</li>
+<li>O UDP é usado por multimédia porque <em>não atrasa</em> com retransmissões e controlo de congestionamento, e a aplicação decide o que fazer com as perdas.</li>
+</ul>
+</div>
+<h3 id="b14-distribuicao-de-ficheiros-cs-vs-p2p-essencial">B1.4 Distribuição de ficheiros: C/S vs P2P <span class="tag p-e">ESSENCIAL</span></h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Fórmulas (Kurose) [S1, p. 22–23]</p>
+<ul>
+<li>Notação: <code>F</code> é o tamanho do ficheiro, <code>N</code> o número de clientes, <code>u_s</code> o upload do servidor, <code>u_i</code> o upload do peer i, <code>d_i</code> o download do peer i e <code>d_min = min(d_i)</code>.</li>
+<li><strong>Cliente-servidor</strong>: <strong>D_cs ≥ max{ N·F / u_s , F / d_min }</strong></li>
+<li><strong>P2P</strong>: <strong>D_P2P ≥ max{ F / u_s , F / d_min , N·F / (u_s + Σu_i) }</strong></li>
+</ul>
+</div>
+<p>Leitura de cada termo:</p>
+<ul>
+<li><strong>N·F/u_s</strong>: o servidor tem de enviar N cópias e é o estrangulamento. Cresce <strong>linearmente</strong> com N.</li>
+<li><strong>F/d_min</strong>: o cliente mais lento tem de descarregar o ficheiro inteiro.</li>
+<li><strong>F/u_s</strong> (só P2P): o servidor tem de enviar <strong>pelo menos uma</strong> cópia para "semear".</li>
+<li><strong>N·F/(u_s+Σu_i)</strong>: no total há N·F bits para entregar, e a capacidade total de upload é a do servidor somada à de todos os peers.</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Unidades (a AA1 avisa explicitamente)</p>
+<ul>
+<li>"1 kbit de dados = <strong>1024 bits</strong>; um débito de 1 kbps = <strong>1000 bits/s</strong>" [AA1].</li>
+<li>Assim, F = 4 Gbits = 4 × 1024³ = <strong>4 294 967 296 bits</strong>, mas u_s = 2 Gbps = <strong>2 × 10⁹ bit/s</strong>.</li>
+<li>Num V/F, confirma sempre qual é o termo dominante (o máximo).</li>
+</ul>
+</div>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Conclusões que o professor espera</p>
+<ul>
+<li>Em <strong>C/S</strong>, o upload dos clientes <strong>não</strong> influencia o tempo. Isto é um V/F do relato [T1].</li>
+<li>Em P2P, o tempo cresce <strong>muito mais devagar</strong> com N. Para N pequeno, os dois modelos podem dar o mesmo valor, porque F/d_min domina.</li>
+<li>"P2P é sempre <strong>estritamente</strong> mais rápido" é <strong>falso</strong>: para N pequeno o limite pode coincidir. Repara que a fórmula usa ≥, ou seja, é um <strong>limite inferior</strong>.</li>
+</ul>
+</div>
+<h3 id="b15-bittorrent-importante">B1.5 BitTorrent <span class="tag p-i">IMPORTANTE</span></h3>
+<ul>
+<li><strong>Torrent</strong>: o <em>grupo de peers</em> que troca <em>chunks</em> de um ficheiro. <strong>Tracker</strong>: o servidor que regista os peers participantes [S1, p. 26–27].</li>
+<li><strong>Chunks</strong> de 256 kb [S1].</li>
+<li>Quem chega pede ao tracker uma lista de peers e liga-se a um subconjunto, os "vizinhos" [S1].</li>
+<li><strong>Pedir chunks</strong>: primeiro os <strong>mais raros</strong> (<em>rarest first</em>) [S1, p. 28].</li>
+<li><strong>Enviar chunks (tit-for-tat)</strong> [S1, p. 28–29]:<ul>
+<li>envia aos <strong>4 peers</strong> que lhe enviam a maior taxa, com reavaliação a cada <strong>10 s</strong>;</li>
+<li>a cada <strong>30 s</strong> escolhe um peer aleatório (<em>optimistic unchoke</em>).</li>
+</ul>
+</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · V/F do relato [T1]</p>
+<p>"A um conjunto de PCs chama-se <em>trackers</em>" é <strong>falso</strong>: o conjunto de peers é o <strong>torrent</strong>, e o tracker é o servidor que o regista.</p>
+</div>
+<h3 id="b16-video-dash-e-cdn-essencial">B1.6 Vídeo, DASH e CDN <span class="tag p-e">ESSENCIAL</span></h3>
+<ul>
+<li><strong>Vídeo</strong> é uma sequência de imagens (por exemplo 24 ou 30 por segundo) [S1, p. 32–33]. A codificação explora dois tipos de redundância:<ul>
+<li><strong>espacial</strong>, dentro da imagem;</li>
+<li><strong>temporal</strong>, entre imagens consecutivas.</li>
+</ul>
+</li>
+<li><strong>CBR vs VBR</strong>: a taxa de codificação é fixa (CBR) ou varia com a quantidade de mudança (VBR). Exemplos de taxas: MPEG-1 ~1,5 Mbps, MPEG-2 3–6 Mbps, MPEG-4 64 kbps–12 Mbps [S1].</li>
+<li><strong>DASH</strong> (<em>Dynamic Adaptive Streaming over HTTP</em>) [S1, p. 35–36]:<ul>
+<li>o servidor divide o vídeo em <strong>chunks</strong>, cada um codificado a <strong>várias taxas</strong>, e descreve-os num <strong>manifest</strong> (URLs por taxa);</li>
+<li>o <strong>cliente</strong> mede a largura de banda e escolhe, chunk a chunk, a taxa máxima sustentável. A "inteligência" está no cliente: decide <em>quando</em> pedir, <em>que taxa</em> e <em>a que servidor</em>.</li>
+</ul>
+</li>
+<li><strong>CDN</strong>: guarda cópias do conteúdo em muitos locais geográficos [S1, p. 38]. Há duas filosofias:<ul>
+<li><strong>Enter deep</strong> (ex. Akamai): muitos clusters pequenos <strong>dentro das redes de acesso</strong> dos ISP. O utilizador fica mais próximo, com menos atraso e mais débito, mas a gestão e a manutenção são mais difíceis.</li>
+<li><strong>Bring home</strong> (ex. Limelight): poucos clusters grandes em <strong>IXP / POPs</strong>. A gestão é mais simples, mas o utilizador fica mais longe.</li>
+</ul>
+</li>
+<li><strong>Redirecionamento por DNS (KingCDN)</strong>: o DNS do fornecedor devolve um nome da CDN, e o DNS autoritativo da CDN escolhe o cluster [S1, p. 41]. O caso Netflix aparece em [S1, p. 42].</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · V/F do relato [T1]</p>
+<p>"<em>Enter deep</em> é a melhor forma de escalar vídeo": como afirmação absoluta é <strong>falso</strong>, porque é um <strong>compromisso</strong>. Ganha em proximidade e desempenho e perde em gestão e manutenção. <span class="tag ev-inf">INFERÊNCIA</span> sobre a formulação exata da pergunta, que o relato não reproduz.</p>
+</div>
+<h2 id="b2-servicos-multimedia-essencial">B2. Serviços multimédia <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b21-audio-e-video-digital">B2.1 Áudio e vídeo digital</h3>
+<ul>
+<li><strong>Áudio</strong> [S3, p. 3–4]:<ul>
+<li>amostragem a uma taxa constante, com <strong>quantização</strong> de cada amostra em 2ⁿ níveis;</li>
+<li><strong>débito = amostras/s × bits/amostra</strong>;</li>
+<li>exemplos: 8000 amostras/s × 8 bits = <strong>64 kbps</strong> (telefone); CD 44 100 amostras/s × 16 bits × 2 canais ≈ <strong>1,411 Mbps</strong>; MP3 96/128/160 kbps; G.711 64 kbps; G.723.1 5,3 kbps [S3].</li>
+</ul>
+</li>
+<li>Com <strong>1024 níveis</strong> são precisos log₂1024 = <strong>10 bits</strong> por amostra (AA3).</li>
+</ul>
+<h3 id="b22-tres-categorias-de-aplicacoes-multimedia-s3-p-8-essencial">B2.2 Três categorias de aplicações multimédia [S3, p. 8] <span class="tag p-e">ESSENCIAL</span></h3>
+<ol>
+<li><strong>Streaming de áudio/vídeo armazenado</strong>. Exemplos: Netflix, YouTube.<ul>
+<li>A reprodução começa antes do download completo.</li>
+<li>Há interatividade (pausa, avanço).</li>
+<li>É preciso reprodução contínua.</li>
+</ul>
+</li>
+<li><strong>Voz/vídeo conversacional sobre IP</strong>. Exemplos: VoIP, Teams, Zoom.<ul>
+<li>É muito sensível ao atraso: menos de 150 ms é bom, mais de 400 ms é mau.</li>
+<li>Tolera alguma perda.</li>
+</ul>
+</li>
+<li><strong>Streaming de áudio/vídeo em direto</strong>. Exemplos: desporto em direto, Twitch.<ul>
+<li>Pode haver muitos recetores, por isso usa-se CDN ou multicast.</li>
+<li>O atraso tolerado é de alguns segundos (até cerca de 10 s).</li>
+</ul>
+</li>
+</ol>
+<h3 id="b23-streaming-de-video-armazenado-essencial">B2.3 Streaming de vídeo armazenado <span class="tag p-e">ESSENCIAL</span></h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Buffering do lado do cliente [S3, p. 11–14]</p>
+<p>O cliente acumula vídeo num buffer antes de começar a reproduzir, para absorver o <strong>jitter</strong> (a variação do atraso). Seja <code>Q</code> o limiar de arranque, <code>x</code> a taxa média de chegada e <code>r</code> a taxa de reprodução:</p>
+<ul>
+<li>se <strong>x &lt; r</strong>, o buffer acaba por esvaziar e há congelamentos;</li>
+<li>se <strong>x &gt; r</strong>, o buffer não esvazia, desde que o atraso inicial absorva a variação;</li>
+<li>atraso inicial maior significa menos congelamentos, mas mais espera.</li>
+</ul>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Cálculo do atraso inicial (AA3)</p>
+<p>O servidor envia a taxa constante de 2 Mbps e a reprodução começa após 8 Mbits. Atraso inicial = 8 Mbit ÷ 2 Mbps = <strong>4 s</strong>, assumindo que a rede entrega à mesma taxa.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Streaming sobre UDP</th>
+<th>Streaming sobre HTTP/TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taxa de envio</td>
+<td>Igual à taxa de consumo, sem controlo de congestionamento</td>
+<td>Ditada pelo TCP (varia; precisa de buffer maior)</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>Pequeno (2–5 s)</td>
+<td>Maior</td>
+</tr>
+<tr>
+<td>Problemas</td>
+<td>Precisa de servidor de controlo (RTSP); <strong>firewalls bloqueiam UDP</strong>; sem adaptação à largura de banda; perdas sem recuperação</td>
+<td>Retransmissões e oscilações do TCP; mais atraso inicial</td>
+</tr>
+<tr>
+<td>Vantagens</td>
+<td>Baixo atraso</td>
+<td>Atravessa firewalls e NAT, reutiliza servidores e caches HTTP, CDN; base do DASH</td>
+</tr>
+</tbody>
+</table>
+<p>Fontes: [S3, p. 15–21]. Os inconvenientes do UDP respondem diretamente à AA3 (Streaming, Q2).</p>
+<h3 id="b24-voip-essencial">B2.4 VoIP <span class="tag p-e">ESSENCIAL</span></h3>
+<ul>
+<li><strong>Limites de atraso</strong> [S3, p. 24–25]: &lt; 150 ms é bom; &gt; 400 ms é mau. Contam todos os atrasos: rede, processamento e playout.</li>
+<li><strong>Pacotização típica</strong>: blocos (chunks) de <strong>20 ms</strong>. A 64 kbps são <strong>160 bytes</strong> por bloco, mais o cabeçalho [S3].</li>
+<li><strong>Tipos de perda</strong>:<ul>
+<li>perda na rede (<em>network loss</em>);</li>
+<li>perda por atraso: o pacote chega depois do instante de reprodução (<em>delay loss</em>).</li>
+</ul>
+</li>
+<li><strong>Tolerância</strong>: perdas de 1–10 % ainda podem ser escondidas [S3, p. 25].</li>
+</ul>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Atraso de reprodução (playout) [S3, p. 28–32]</p>
+<ul>
+<li><strong>Fixo</strong>: o bloco com timestamp t é reproduzido em <strong>t + q</strong>. Se q for grande há menos perdas e mais atraso; se for pequeno, o contrário.</li>
+<li><strong>Adaptativo</strong>: estima-se o atraso médio e a sua variação, com médias móveis exponenciais:<ul>
+<li>dᵢ = (1−α)·dᵢ₋₁ + α·(rᵢ − tᵢ)</li>
+<li>vᵢ = (1−β)·vᵢ₋₁ + β·|rᵢ − tᵢ − dᵢ|</li>
+</ul>
+</li>
+<li>O <strong>primeiro pacote de cada <em>talk spurt</em></strong> é reproduzido em <strong>pᵢ = tᵢ + dᵢ + K·vᵢ</strong>. Os seguintes mantêm o espaçamento do emissor.</li>
+<li>O ajuste é feito nos <strong>silêncios</strong>, que se detetam pelos timestamps e pelos números de sequência.</li>
+</ul>
+</div>
+<p><strong>Recuperação de perdas</strong> [S3, p. 33–35]. Esta é a pergunta 2 de VoIP na AA3.</p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FEC simples (XOR)</strong></td>
+<td>Por cada n blocos envia 1 bloco redundante (o XOR dos n)</td>
+<td>Débito sobe <strong>1/n</strong>. Recupera <strong>1</strong> perda em cada n+1 blocos. Aumenta o atraso de playout</td>
+</tr>
+<tr>
+<td><strong>FEC "piggyback"</strong></td>
+<td>Cada pacote leva o bloco n em qualidade nominal e o bloco n−1 em <strong>baixa qualidade</strong> (ex.: PCM 64k + GSM 13k)</td>
+<td>Pouco débito extra. Cobre perdas <strong>não consecutivas</strong>. Generaliza-se juntando os blocos n−1 e n−2</td>
+</tr>
+<tr>
+<td><strong>Interleaving</strong></td>
+<td>Cada bloco de 20 ms é dividido em unidades de 5 ms, e cada pacote leva unidades de blocos diferentes</td>
+<td><strong>Sem redundância (sem overhead de débito)</strong>, mas <strong>aumenta a latência</strong></td>
+</tr>
+<tr>
+<td>Retransmissão (ACK/NAK)</td>
+<td>—</td>
+<td>Custa cerca de 1 RTT; normalmente demasiado lento</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · V/F do relato [T1] sobre FEC e interleaving</p>
+<ul>
+<li>"Com interleaving não existe overhead": <strong>verdadeiro quanto ao débito</strong>, porque não há redundância [S3, p. 35]. O custo é a <strong>latência</strong>. Lê com cuidado se a pergunta fala de <em>overhead</em> ou de <em>atraso</em>.</li>
+<li>"Piggyback de grau N recupera até N−1 pacotes anteriores": o relato não é claro sobre a formulação. Pelos diapositivos, juntar os blocos n−1 e n−2 permite esconder perdas de até 2 pacotes consecutivos <span class="tag ev-inf">INFERÊNCIA</span>. Lê a definição exata de "grau" no enunciado.</li>
+</ul>
+</div>
+<h3 id="b25-skype-importante">B2.5 Skype <span class="tag p-i">IMPORTANTE</span></h3>
+<ul>
+<li>Protocolo <strong>proprietário</strong> e cifrado, com uma <strong>arquitetura P2P hierárquica</strong> [S3, p. 36–38]:<ul>
+<li><strong>clientes</strong>;</li>
+<li><strong>supernós (SN)</strong>, que formam uma overlay e fazem o mapeamento nome → IP;</li>
+<li>um <strong>servidor de login</strong>.</li>
+</ul>
+</li>
+<li><strong>Travessia de NAT</strong>: quando os dois peers estão atrás de NAT, um SN (ou um peer como <em>relay</em>) faz de intermediário.</li>
+<li>V/F [T1], "as entidades do Skype são supernós e clientes": <strong>incompleto</strong>, porque falta o servidor de login. A resposta depende de a frase dizer "apenas". <span class="tag ev-inf">INFERÊNCIA</span></li>
+</ul>
+<h2 id="b3-protocolos-de-tempo-real-e-sinalizacao-essencial">B3. Protocolos de tempo real e sinalização <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b31-rtp">B3.1 RTP</h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · RTP (RFC 3550) [S4, p. 26–31; S3, p. 42–46]</p>
+<p>Define uma <strong>estrutura de pacote</strong> para dados de áudio e vídeo. Fornece:</p>
+<ul>
+<li><strong>tipo de payload</strong>;</li>
+<li><strong>número de sequência</strong>;</li>
+<li><strong>timestamp</strong>;</li>
+<li><strong>identificador de fonte</strong>.</li>
+</ul>
+<p>Corre normalmente <strong>sobre UDP</strong> (e também DCCP); <strong>não</strong> corre diretamente sobre IP. Os routers não veem o RTP: só os sistemas terminais o interpretam.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tamanho</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payload type</td>
+<td>7 bits</td>
+<td>Codificação usada. Exemplos: 0 PCMµ, 3 GSM, 7 LPC, 26 Motion JPEG, 31 H.261, 33 MPEG-2 [S3, p. 45]</td>
+</tr>
+<tr>
+<td>Sequence number</td>
+<td>16 bits</td>
+<td>+1 por pacote; permite <strong>detetar perdas</strong> e reordenar</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>32 bits</td>
+<td><strong>Instante de amostragem do 1.º byte</strong> do pacote. Exemplo: áudio a 8 kHz em blocos de 20 ms dá +160 por pacote</td>
+</tr>
+<tr>
+<td>SSRC</td>
+<td>32 bits</td>
+<td>Identifica a fonte (o stream) na sessão</td>
+</tr>
+<tr>
+<td>CSRC</td>
+<td>0–15 × 32 bits</td>
+<td>Fontes que contribuem, quando um <strong>mixer</strong> junta streams [S4, p. 36]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Cabeçalho fixo de <strong>12 bytes</strong> [S4].</li>
+<li>Um frame de vídeo partido em vários pacotes tem <strong>o mesmo timestamp</strong> em todos eles [S4].</li>
+<li><strong>Sessão RTP = canal de dados (RTP) + canal de controlo (RTCP)</strong>. O RTCP usa a porta <strong>RTP + 1</strong> [S4, p. 28].</li>
+<li>Com vários media, "cada um é transmitido numa <strong>sessão separada</strong> ou <strong>misturado numa só sessão</strong>, consoante os codecs (ex.: MPEG mistura áudio e vídeo)" [S4, p. 28].</li>
+<li>O RTP <strong>não</strong> dá garantias de QoS nem de entrega a tempo [S4, p. 29].</li>
+<li>Porquê "tempo real"? Porque fornece o que é preciso para <strong>reconstruir a temporização</strong>, detetar perdas e identificar o conteúdo [S4, p. 30]. Isto responde à AA4, alínea 1b.</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · V/F do relato [T1]</p>
+<ul>
+<li>"O timestamp RTP relaciona-se com o instante em que o pacote é <em>enviado</em>": <strong>falso</strong>. Relaciona-se com o <strong>instante de amostragem</strong> (ou de captura) do conteúdo.</li>
+<li>"Uma desvantagem do RTP é que cada stream multimédia exige uma sessão RTP": <strong>falso como 'desvantagem obrigatória'</strong>. Os diapositivos dizem que os media podem ir em sessões separadas <strong>ou</strong> misturados numa só [S4, p. 28]. <span class="tag ev-inf">INFERÊNCIA</span></li>
+<li>"RTP/SIP funcionam diretamente sobre IP": <strong>falso</strong> nos dois casos. O RTP corre sobre UDP; o SIP corre sobre UDP, TCP ou TLS, na porta 5060.</li>
+</ul>
+</div>
+<h3 id="b32-rtcp">B3.2 RTCP</h3>
+<ul>
+<li>Pacotes de controlo enviados periodicamente por <strong>todos os participantes</strong> [S3, p. 47–50]. Tipos de relatório:<ul>
+<li><strong>SR</strong> (<em>Sender Report</em>): timestamp NTP/RTP e contagens de pacotes e de bytes, que permitem a <strong>sincronização</strong> entre media (<em>lip-sync</em>);</li>
+<li><strong>RR</strong> (<em>Receiver Report</em>): fração perdida, pacotes perdidos, número de sequência mais alto e <strong>jitter</strong>;</li>
+<li><strong>SDES</strong>: descrição da fonte (CNAME, e-mail…);</li>
+<li><strong>BYE</strong> e <strong>APP</strong>.</li>
+</ul>
+</li>
+<li><strong>Para que serve</strong>: feedback de QoS (permite ao emissor adaptar a taxa), sincronização e identificação dos participantes.</li>
+<li><strong>Escala da largura de banda</strong> [S3, p. 51]: o RTCP limita-se a <strong>5 %</strong> da largura de banda da sessão; <strong>75 %</strong> desse valor vai para os recetores e <strong>25 %</strong> para o emissor.<ul>
+<li>Exemplo: com vídeo a 2 Mbps, o RTCP fica em 100 kbps. Com R recetores, cada recetor envia a <strong>75/R kbps</strong> e o emissor a 25 kbps.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · V/F do relato [T1]</p>
+<p>"Quantos mais clientes RTP, mais tráfego RTCP gera cada um": <strong>falso</strong>. O total fica limitado a 5 %, por isso <strong>cada participante envia <em>menos</em></strong> à medida que o número de participantes cresce (75/R).</p>
+</div>
+<h3 id="b33-sip">B3.3 SIP</h3>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · SIP (RFC 3261) [S4, p. 1–23; S3, p. 52–60]</p>
+<p>Protocolo de <strong>sinalização</strong> da camada de aplicação para <strong>criar, modificar e terminar sessões</strong> com um ou mais participantes. É textual, parecido com o HTTP (pedidos e respostas), e usa a porta <strong>5060</strong>.</p>
+<p>Funções:</p>
+<ol>
+<li><strong>localização</strong> do utilizador;</li>
+<li><strong>disponibilidade</strong>;</li>
+<li><strong>capacidades</strong> (media e codecs, negociados em <strong>SDP</strong>);</li>
+<li><strong>estabelecimento</strong> da sessão;</li>
+<li><strong>gestão</strong> da sessão (transferir, colocar em espera, alterar parâmetros).</li>
+</ol>
+</div>
+<table>
+<thead>
+<tr>
+<th>Entidade</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User Agent</strong></td>
+<td><strong>UAC</strong> (inicia pedidos) e <strong>UAS</strong> (responde); um UA tem os dois papéis</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>Encaminha pedidos em nome do UA, de forma <strong>recursiva</strong> (o pedido segue por ele)</td>
+</tr>
+<tr>
+<td><strong>Redirect server</strong></td>
+<td>Devolve uma resposta 3xx com o novo endereço, de forma <strong>iterativa</strong> (o UA volta a tentar)</td>
+</tr>
+<tr>
+<td><strong>Registrar</strong></td>
+<td>Recebe os <code>REGISTER</code> e atualiza o <strong>serviço de localização</strong></td>
+</tr>
+<tr>
+<td><strong>Location service</strong></td>
+<td>Base de dados que associa o URI SIP aos contactos atuais</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Métodos</strong>: <code>REGISTER</code>, <code>INVITE</code>, <code>ACK</code>, <code>CANCEL</code>, <code>BYE</code>, <code>OPTIONS</code> [S4].</li>
+<li><strong>Respostas</strong>:<ul>
+<li>1xx provisória (100 Trying, 180 Ringing);</li>
+<li>2xx sucesso (200 OK);</li>
+<li>3xx redireção;</li>
+<li>4xx erro do cliente;</li>
+<li>5xx erro do servidor;</li>
+<li>6xx falha global (ex.: 606 Not Acceptable) [S4, p. 13].</li>
+</ul>
+</li>
+<li><strong>Estabelecimento</strong>: <code>INVITE</code> → (100/180) → <code>200 OK</code> → <code>ACK</code>, em <em>three-way</em>. Depois os media seguem <strong>diretamente</strong> entre os UA por RTP [S3, p. 53–54].</li>
+</ul>
+<figure>
+<svg width="680" height="230" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+<rect x="20" y="150" width="120" height="44" rx="8" fill="#eef4ff" stroke="#1f5fbf"/><text x="45" y="177">UA Alice</text>
+<rect x="540" y="150" width="120" height="44" rx="8" fill="#eef4ff" stroke="#1f5fbf"/><text x="572" y="177">UA Bob</text>
+<rect x="150" y="30" width="150" height="44" rx="8" fill="#f4efff" stroke="#6b3fb5"/><text x="162" y="57">Proxy domínio A</text>
+<rect x="380" y="30" width="150" height="44" rx="8" fill="#f4efff" stroke="#6b3fb5"/><text x="392" y="57">Proxy domínio B</text>
+<rect x="395" y="100" width="120" height="30" rx="6" fill="#fff9e0" stroke="#8a6d00"/><text x="405" y="120">Registrar/Location</text>
+<line x1="90" y1="150" x2="200" y2="74" stroke="#6b3fb5" stroke-width="2"/><text x="95" y="105">1 INVITE</text>
+<line x1="300" y1="52" x2="380" y2="52" stroke="#6b3fb5" stroke-width="2"/><text x="300" y="45">2 INVITE (DNS)</text>
+<line x1="480" y1="74" x2="590" y2="150" stroke="#6b3fb5" stroke-width="2"/><text x="545" y="105">3 INVITE</text>
+<line x1="455" y1="74" x2="455" y2="100" stroke="#8a6d00" stroke-dasharray="4"/>
+<line x1="140" y1="185" x2="540" y2="185" stroke="#1d7a46" stroke-width="3"/><text x="230" y="205" fill="#1d7a46">Media RTP/RTCP diretos (depois de 200 OK / ACK)</text>
+</svg>
+<figcaption>"Trapézio SIP" para domínios diferentes. No mesmo domínio há só um proxy, que consulta o location service. A resposta é proposta para a AA3 (SIP, Q3), com base em [S3, p. 56–59; S4]. Os detalhes de DNS são <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</figcaption>
+</figure>
+
+<ul>
+<li><strong>SIP vs H.323</strong> [S3, p. 61]:<ul>
+<li><strong>H.323</strong> é uma <em>suite</em> completa e vertical da ITU (sinalização, registo, controlo de admissão, transporte e codecs), complexa;</li>
+<li><strong>SIP</strong> é do IETF, um componente único, e trabalha com RTP mas não o obriga. Filosofia "KISS", semelhante ao HTTP.</li>
+</ul>
+</li>
+</ul>
+<h2 id="b4-alternativas-ao-tcpudp-sctp-e-quic-essencial">B4. Alternativas ao TCP/UDP: SCTP e QUIC <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b41-motivacao-pergunta-da-aa4-e-de-desenvolvimento-em-t1">B4.1 Motivação (pergunta da AA4 e de desenvolvimento em [T1])</h3>
+<ul>
+<li>O TCP entrega um <strong>fluxo de bytes ordenado</strong>. Uma perda bloqueia todos os dados seguintes, mesmo que não tenham relação com ela (<strong>head-of-line blocking</strong>) [S4, p. 48–49].</li>
+<li>O TCP também <strong>não</strong> tem:<ul>
+<li>fronteiras de mensagem;</li>
+<li>multihoming;</li>
+<li>proteção contra SYN flooding.</li>
+</ul>
+</li>
+<li>E a ligação TCP + TLS custa vários RTT.</li>
+<li>O <strong>SCTP</strong> nasceu para transportar <strong>sinalização telefónica sobre IP</strong> (SIGTRAN) [S4, p. 47–50].</li>
+<li>O <strong>QUIC</strong> resolve os mesmos problemas para a Web: elimina o HOL blocking, multiplexa streams, aumenta a segurança e acelera o estabelecimento [S4, p. 69].</li>
+</ul>
+<h3 id="b42-sctp-rfc-4960">B4.2 SCTP (RFC 4960)</h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Explicação [S4]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Associação</strong></td>
+<td>É o nome da "ligação" SCTP, entre dois <em>endpoints</em> que podem ter vários IP cada</td>
+</tr>
+<tr>
+<td><strong>Orientado a mensagens</strong></td>
+<td>Preserva as fronteiras das mensagens (<em>framing</em>)</td>
+</tr>
+<tr>
+<td><strong>Multistreaming</strong></td>
+<td>Até ~64k <em>streams</em> independentes numa associação; uma perda só bloqueia o seu stream (<strong>sem HOL entre streams</strong>)</td>
+</tr>
+<tr>
+<td><strong>Multihoming</strong></td>
+<td>Vários IP por endpoint. Um é o <strong>caminho primário</strong>; os outros servem de <strong>redundância</strong> (<em>failover</em>), com <em>heartbeats</em>. <strong>Não</strong> serve para balanceamento de carga</td>
+</tr>
+<tr>
+<td><strong>Handshake de 4 vias</strong></td>
+<td><code>INIT</code> → <code>INIT-ACK</code> (com <strong>cookie</strong>) → <code>COOKIE-ECHO</code> → <code>COOKIE-ACK</code>. O servidor não guarda estado até receber o cookie de volta, o que <strong>protege contra SYN flooding</strong> [S4, p. 57–60]</td>
+</tr>
+<tr>
+<td>Entrega ordenada <strong>ou</strong> não ordenada</td>
+<td>Por mensagem</td>
+</tr>
+<tr>
+<td>SACK obrigatório</td>
+<td>ACKs seletivos</td>
+</tr>
+<tr>
+<td>Chunks</td>
+<td>O pacote tem um cabeçalho comum e vários <em>chunks</em> (DATA, INIT, SACK, HEARTBEAT…)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparação SCTP / TCP / UDP</strong> [S4, p. 66]. Esta é a pergunta 2 da AA4.</p>
+<table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>SCTP</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transferência fiável</td>
+<td>sim</td>
+<td>sim</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Entrega não ordenada</td>
+<td>sim</td>
+<td>não</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>ACK seletivos</td>
+<td>sim</td>
+<td>opcional</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Preserva fronteiras de mensagem</td>
+<td>sim</td>
+<td>não</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>Multistreaming</td>
+<td>sim</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Multihoming</td>
+<td>sim</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Proteção contra SYN flooding</td>
+<td>sim</td>
+<td>não</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Orientado à ligação</td>
+<td>sim</td>
+<td>sim</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Controlo de congestionamento</td>
+<td>sim</td>
+<td>sim</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Half-closed</td>
+<td>não</td>
+<td>sim</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Tabela mal extraída</p>
+<p>No PDF [S4, p. 66] o texto da tabela sai <strong>desalinhado</strong>, por exemplo "Connection-oriented yes yes yes" e "Unordered data delivery yes no no". A tabela acima segue a comparação habitual da literatura do SCTP <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>, que é coerente com o resto dos diapositivos. <strong>Confirma visualmente o diapositivo original</strong> antes do exame.</p>
+</div>
+<p><strong>Exemplos de aplicações</strong>:</p>
+<ul>
+<li><strong>SCTP</strong>: sinalização telefónica (SIGTRAN, Diameter), WebRTC <em>data channels</em> (SCTP sobre DTLS) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>;</li>
+<li><strong>TCP</strong>: Web, e-mail, transferência de ficheiros;</li>
+<li><strong>UDP</strong>: DNS, VoIP/RTP, jogos.</li>
+</ul>
+<h3 id="b43-quic-rfc-9000-e-http3-rfc-9114">B4.3 QUIC (RFC 9000) e HTTP/3 (RFC 9114)</h3>
+<ul>
+<li>Corre <strong>sobre UDP</strong>, em espaço de utilizador, e foi proposto pela Google em 2012 [S4, p. 69].</li>
+<li><strong>TLS 1.3 integrado</strong> no handshake: combina numa só troca a negociação criptográfica e a de transporte [S4, p. 74].</li>
+<li><strong>Streams</strong> independentes, bidirecionais ou unidirecionais: uma perda só afeta o seu stream, <strong>sem HOL blocking</strong> entre streams.</li>
+<li><strong>Migração de ligação</strong>: a ligação é identificada por um <em>Connection ID</em> e não pelo tuplo IP/porta, por isso sobrevive a uma mudança de rede (Wi-Fi → 4G) [S4, p. 73, 75].</li>
+<li>Controlo de fluxo por créditos, por stream e por ligação [S4].</li>
+</ul>
+<p><strong>Tempo até poder enviar dados, numa ligação nova</strong> (AA4, Q3) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Pilha</th>
+<th>Handshake</th>
+<th>RTT antes dos dados da aplicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>SYN, SYN-ACK, ACK</td>
+<td><strong>1 RTT</strong></td>
+</tr>
+<tr>
+<td>TCP + TLS 1.2</td>
+<td>TCP (1) + TLS (2)</td>
+<td><strong>3 RTT</strong></td>
+</tr>
+<tr>
+<td>TCP + TLS 1.3</td>
+<td>TCP (1) + TLS (1)</td>
+<td><strong>2 RTT</strong></td>
+</tr>
+<tr>
+<td>QUIC (nova)</td>
+<td>Transporte e cripto juntos</td>
+<td><strong>1 RTT</strong></td>
+</tr>
+<tr>
+<td>QUIC (retoma)</td>
+<td>Com chave anterior</td>
+<td><strong>0 RTT</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>HTTP/1.1 vs HTTP/2 vs HTTP/3</strong> (AA4, Q4) <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>, articulado com [S4, p. 72]:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+<th>HTTP/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transporte</td>
+<td>TCP (várias ligações em paralelo)</td>
+<td>TCP (1 ligação)</td>
+<td><strong>QUIC sobre UDP</strong></td>
+</tr>
+<tr>
+<td>Multiplexagem</td>
+<td>Não (pipelining pouco usado)</td>
+<td>Streams binários sobre 1 TCP</td>
+<td>Streams QUIC independentes</td>
+</tr>
+<tr>
+<td>HOL blocking</td>
+<td>Ao nível do HTTP e do TCP</td>
+<td><strong>Persiste no TCP</strong></td>
+<td>Eliminado entre streams</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>TLS opcional</td>
+<td>TLS na prática obrigatório nos browsers</td>
+<td><strong>TLS 1.3 obrigatório e integrado</strong></td>
+</tr>
+<tr>
+<td>Cabeçalhos</td>
+<td>Texto</td>
+<td>HPACK (comprimidos)</td>
+<td>QPACK</td>
+</tr>
+<tr>
+<td>Desvantagens</td>
+<td>Muitas ligações; latência</td>
+<td>Uma perda TCP bloqueia tudo</td>
+<td>UDP bloqueado ou limitado por alguns firewalls; mais CPU; ferramentas menos maduras</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b5-comunicacao-em-grupo-multicast-ip-essencial">B5. Comunicação em grupo: multicast IP <span class="tag p-e">ESSENCIAL</span></h2>
+<h3 id="b51-porque-multicast-e-o-modelo-de-servico">B5.1 Porquê multicast e o modelo de serviço</h3>
+<ul>
+<li><strong>Motivação</strong>: com unicast, a fonte envia N cópias; com broadcast, envia para todos. O multicast envia <strong>uma cópia por ligação</strong> apenas para quem tem interesse [S2, p. 2–4].</li>
+<li><strong>Endereço de grupo</strong> de classe D (224.0.0.0/4). A fonte não precisa de conhecer os membros [S2].</li>
+<li><strong>ASM</strong> (<em>Any-Source Multicast</em>): os recetores juntam-se a <strong>(*,G)</strong> e recebem de qualquer fonte.</li>
+<li><strong>SSM</strong> (<em>Source-Specific Multicast</em>): os recetores juntam-se a <strong>(S,G)</strong>. Exige IGMPv3 ou MLDv2 [S2, p. 9, 16].</li>
+</ul>
+<h3 id="b52-igmp-mld-host-router-de-acesso-s2-p-58-24-essencial">B5.2 IGMP / MLD (host ↔ router de acesso) [S2, p. 5–8, 24] <span class="tag p-e">ESSENCIAL</span></h3>
+<table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Novidades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IGMPv1</strong></td>
+<td><code>Membership Query</code>, periódico e do router; <code>Membership Report</code> do host. Saída por <em>timeout</em></td>
+</tr>
+<tr>
+<td><strong>IGMPv2</strong></td>
+<td><code>Leave Group</code> explícito; <strong>group-specific query</strong>; eleição do <strong>querier</strong> (o router de IP mais baixo)</td>
+</tr>
+<tr>
+<td><strong>IGMPv3</strong></td>
+<td><strong>Filtragem por fonte</strong> (INCLUDE/EXCLUDE), base do SSM</td>
+</tr>
+<tr>
+<td><strong>MLD</strong></td>
+<td>O equivalente para IPv6: MLDv1 ≈ IGMPv2; MLDv2 ≈ IGMPv3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Supressão de reports</strong>: os hosts esperam um tempo <strong>aleatório</strong> antes de responder a um Query. Se outro host do mesmo grupo responder primeiro, não enviam [S2, p. 6–7].</li>
+<li>O IGMP funciona <strong>só na LAN</strong>. Entre routers, o encaminhamento multicast é feito pelo <strong>PIM</strong> (ou DVMRP / MOSPF) [S2, p. 11].</li>
+</ul>
+<h3 id="b53-arvores-de-distribuicao-essencial">B5.3 Árvores de distribuição <span class="tag p-e">ESSENCIAL</span></h3>
+<figure>
+<svg width="700" height="250" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+<text x="20" y="20" font-weight="bold" fill="#1f5fbf">(a) Árvore por fonte — (S,G) · SPT</text>
+<circle cx="60" cy="60" r="16" fill="#1f5fbf"/><text x="54" y="64" fill="#fff">S1</text>
+<circle cx="160" cy="60" r="16" fill="#1f5fbf"/><text x="154" y="64" fill="#fff">S2</text>
+<circle cx="60" cy="130" r="14" fill="#fff" stroke="#333"/><text x="54" y="134">R1</text>
+<circle cx="160" cy="130" r="14" fill="#fff" stroke="#333"/><text x="154" y="134">R2</text>
+<circle cx="110" cy="200" r="14" fill="#fff" stroke="#333"/><text x="104" y="204">R3</text>
+<rect x="250" y="190" width="40" height="22" fill="#ecf8f1" stroke="#1d7a46"/><text x="256" y="205">Rcv</text>
+<line x1="60" y1="76" x2="60" y2="116" stroke="#1f5fbf" stroke-width="3"/>
+<line x1="60" y1="144" x2="104" y2="188" stroke="#1f5fbf" stroke-width="3"/>
+<line x1="160" y1="76" x2="160" y2="116" stroke="#b5470b" stroke-width="3"/>
+<line x1="160" y1="144" x2="116" y2="188" stroke="#b5470b" stroke-width="3"/>
+<line x1="124" y1="200" x2="250" y2="200" stroke="#555" stroke-width="3"/>
+<text x="20" y="240">Uma árvore por fonte · caminhos ótimos · mais estado nos routers</text>
+<text x="370" y="20" font-weight="bold" fill="#6b3fb5">(b) Árvore partilhada — (*,G) · RPT, com raiz no RP</text>
+<circle cx="400" cy="60" r="16" fill="#1f5fbf"/><text x="394" y="64" fill="#fff">S1</text>
+<circle cx="640" cy="60" r="16" fill="#1f5fbf"/><text x="634" y="64" fill="#fff">S2</text>
+<circle cx="520" cy="90" r="18" fill="#6b3fb5"/><text x="511" y="94" fill="#fff">RP</text>
+<circle cx="470" cy="170" r="14" fill="#fff" stroke="#333"/><text x="464" y="174">R4</text>
+<circle cx="580" cy="170" r="14" fill="#fff" stroke="#333"/><text x="574" y="174">R5</text>
+<rect x="450" y="205" width="40" height="22" fill="#ecf8f1" stroke="#1d7a46"/><text x="456" y="220">Rcv</text>
+<rect x="560" y="205" width="40" height="22" fill="#ecf8f1" stroke="#1d7a46"/><text x="566" y="220">Rcv</text>
+<line x1="414" y1="66" x2="502" y2="86" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="6 3"/>
+<line x1="626" y1="66" x2="538" y2="86" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="6 3"/>
+<line x1="512" y1="106" x2="476" y2="157" stroke="#6b3fb5" stroke-width="3"/>
+<line x1="528" y1="106" x2="574" y2="157" stroke="#6b3fb5" stroke-width="3"/>
+<line x1="470" y1="184" x2="470" y2="205" stroke="#6b3fb5" stroke-width="3"/>
+<line x1="580" y1="184" x2="580" y2="205" stroke="#6b3fb5" stroke-width="3"/>
+<text x="370" y="245">Fontes → RP em unicast (Register/encapsulamento) · RP → recetores pela RPT</text>
+</svg>
+<figcaption>As árvores por fonte (S,G) e partilhadas (*,G) estão descritas em [S2, p. 10–20]. Desenho meu.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Árvore por fonte (S,G)</th>
+<th>Árvore partilhada (*,G)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raiz</td>
+<td>A <strong>fonte</strong>, ou o router adjacente a ela</td>
+<td>O <strong>RP</strong> (<em>rendezvous point</em>) ou core</td>
+</tr>
+<tr>
+<td>Estado nos routers</td>
+<td>Por fonte e por grupo: <strong>muito</strong></td>
+<td>Por grupo: <strong>pouco</strong></td>
+</tr>
+<tr>
+<td>Caminhos</td>
+<td>Os <strong>mais curtos</strong> (menor atraso)</td>
+<td>Podem ser <strong>ineficientes</strong> (passam pelo RP)</td>
+</tr>
+<tr>
+<td>Bom para</td>
+<td>Poucas fontes, fontes de alto débito</td>
+<td><strong>Muitas fontes</strong>, baixo débito [S2, p. 19]</td>
+</tr>
+<tr>
+<td>Exige</td>
+<td>—</td>
+<td>Mecanismo de escolha do RP; encaminhar as fontes até ao RP (encapsulamento em PIM-SM)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Opt-out</strong> (<em>flood &amp; prune</em>): por defeito todos recebem, e quem não quer envia <strong>Prune</strong>. Exemplos: PIM-DM, DVMRP [S2, p. 10–14].</li>
+<li><strong>Opt-in</strong> (<em>explicit join</em>): só recebe quem envia <strong>Join</strong>. Exemplos: PIM-SM, CBT, MOSPF (este com <em>membership</em> via LSA) [S2, p. 10–13].</li>
+</ul>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · RPF: Reverse Path Forwarding [S2, p. 21]</p>
+<p>O router determina a <strong>interface upstream</strong>, isto é, a que usaria para enviar unicast <strong>para a fonte</strong> (ou para o RP). Essa interface serve para duas coisas:</p>
+<ul>
+<li>é a <strong>saída</strong> das mensagens de controlo (Join, Prune, Graft);</li>
+<li>é a <strong>única entrada aceite</strong> para dados multicast. Um pacote que chegue por outra interface é <strong>descartado</strong>, o que evita duplicados e ciclos.</li>
+</ul>
+<p>O PIM faz a consulta RPF na <strong>MRIB</strong> (<em>Multicast Routing Information Base</em>), semelhante a uma tabela unicast. Por isso o PIM é "<em>Protocol Independent</em>": usa a tabela de qualquer protocolo unicast.</p>
+</div>
+<h3 id="b54-pim-dm-dense-mode-s2-p-2628-essencial">B5.4 PIM-DM (Dense Mode) [S2, p. 26–28] <span class="tag p-e">ESSENCIAL</span></h3>
+<ol>
+<li>A fonte começa a enviar. Os dados são <strong>inundados</strong> (<em>flood</em>) para toda a rede, com verificação <strong>RPF</strong> em cada router.</li>
+<li>Um router sem recetores interessados (nem routers a jusante que queiram) envia <strong>Prune (S,G)</strong> upstream, e o upstream deixa de enviar por essa interface.</li>
+<li>O estado de prune <strong>expira</strong> (<em>time-out</em>). Os dados voltam a inundar a zona podada, e ela volta a podar ou aceita, se houver interesse.</li>
+<li>Se aparecer um recetor numa zona podada, o router envia <strong>Graft (S,G)</strong> upstream. O Graft é <strong>confirmado por um ACK explícito</strong>, o único caso de confirmação explícita no PIM.</li>
+</ol>
+<ul>
+<li><strong>Vantagens</strong>:<ul>
+<li>eficiente quando os recetores são <strong>densos</strong>;</li>
+<li>não precisa de configurar um RP.</li>
+</ul>
+</li>
+<li><strong>Desvantagens</strong>:<ul>
+<li><strong>estado (S,G) em todos os routers</strong>, para todas as fontes;</li>
+<li>não escala quando há poucos interessados.</li>
+</ul>
+</li>
+</ul>
+<h3 id="b55-pim-sm-sparse-mode-s2-p-2325-essencial">B5.5 PIM-SM (Sparse Mode) [S2, p. 23–25] <span class="tag p-e">ESSENCIAL</span></h3>
+<ol>
+<li>Os hosts anunciam interesse por <strong>IGMP/MLD</strong>. Na LAN é eleito um <strong>DR</strong> (<em>Designated Router</em>).</li>
+<li>O DR envia <strong>Join (*,G)</strong> hop-by-hop em direção ao <strong>RP</strong>. Os routers do caminho criam estado, e assim forma-se a <strong>RPT</strong> (<em>RP Tree</em>, a árvore partilhada).</li>
+<li>O DR da fonte <strong>encapsula</strong> os dados em mensagens <em>Register</em>, enviadas por <strong>unicast ao RP</strong>. O RP desencapsula e envia pela RPT. <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>: este passo é descrito em [S2, p. 19] e o nome <em>Register</em> é da RFC 7761.</li>
+<li><strong>Otimizações</strong> <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>, porque os diapositivos 25–26 não têm texto extraível:<ul>
+<li>o RP pode enviar Join (S,G) em direção à fonte, para receber <strong>sem encapsulamento</strong>, e depois envia <em>Register-Stop</em>;</li>
+<li>os DR dos recetores podem mudar para a <strong>SPT</strong> com Join (S,G) e podar a fonte da RPT.</li>
+</ul>
+</li>
+<li>É um protocolo de <strong>soft state</strong>: os Joins são <strong>reenviados periodicamente</strong> e o estado expira se não forem refrescados [S2, p. 23].</li>
+</ol>
+<ul>
+<li><strong>Vantagens</strong> [S2, p. 25]:<ul>
+<li>independente do protocolo unicast;</li>
+<li><strong>escala bem</strong>;</li>
+<li>suporta ASM e <strong>SSM</strong>;</li>
+<li>árvores partilhadas, sem estado por fonte, <strong>e</strong> árvores por fonte, com caminhos eficientes.</li>
+</ul>
+</li>
+<li><strong>Desvantagens</strong>:<ul>
+<li>nas árvores partilhadas é preciso <strong>encapsular e desencapsular</strong> entre a fonte e o RP;</li>
+<li>é preciso um mecanismo fonte → RP e a configuração do RP.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Pergunta da AA2 (Q3): o PIM-SM usa uma rede <em>overlay</em>?</p>
+<p><strong>Não.</strong> O PIM-SM é encaminhamento multicast <strong>ao nível de rede</strong>: o estado está nos routers e a árvore é construída por Joins hop-by-hop. O que existe é <strong>encapsulamento em túnel unicast</strong> (Register) entre o DR da fonte e o RP, que <em>não</em> é uma overlay aplicacional. A afirmação "usa árvore partilhada" é verdadeira; "usa uma overlay" é falsa. Resposta proposta <span class="tag ev-inf">INFERÊNCIA</span>, coerente com [S2, p. 19, 23–24].</p>
+</div>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Quando usar cada modo (AA2, Q2)</p>
+<ul>
+<li><strong>PIM-DM</strong>: domínio <strong>pequeno e denso</strong>, onde quase todas as sub-redes querem o tráfego. Exemplos: LAN de um campus com IPTV para todos, ou uma sala de <em>trading</em>.</li>
+<li><strong>PIM-SM</strong>: recetores <strong>esparsos e dispersos</strong>, e domínios grandes ou WAN. Exemplos: webinars na Internet, distribuição de conteúdos por ISP, IPTV de operador com SSM.</li>
+<li>Os exemplos são <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>; o critério (densidade) é [S2, p. 26–28].</li>
+</ul>
+</div>
+<h1 id="c-trabalhos-praticos-e-exercicios-metodologia">C. Trabalhos práticos e exercícios: metodologia</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Objetivos</p>
+<p>Ligar os TPs à teoria e ter um <strong>método passo a passo</strong> para as perguntas de cálculo e de esquema.</p>
+</div>
+<h2 id="c1-ligacao-dos-tps-a-teoria">C1. Ligação dos TPs à teoria</h2>
+<table>
+<thead>
+<tr>
+<th>TP</th>
+<th>O que fizeste ou terás feito</th>
+<th>Teoria que treina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TP1</strong> [TP1]</td>
+<td>Emulação em <strong>CORE</strong>, captura em <strong>Wireshark</strong>, <strong>FFmpeg</strong>: streaming HTTP simples, <strong>MPEG-DASH</strong>, <strong>HTTP/3/QUIC</strong>, <strong>RTP/RTCP</strong> em unicast e multicast (com SAP), com perfis de rede diferentes</td>
+<td>B2.3 (buffering, DASH), B3.1–B3.2 (RTP/RTCP, jitter, perdas), B4.3 (QUIC), B5 (multicast)</td>
+</tr>
+<tr>
+<td><strong>TP2</strong> [TP2]</td>
+<td>Serviço de streaming <strong>OTT</strong> numa <strong>rede overlay</strong> sobre uma underlay: bootstrap, construção da overlay, encaminhamento, monitorização e recuperação</td>
+<td>B1.1 (P2P/overlay), B5.3 (árvores de distribuição a nível aplicacional), B2.3</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Dados reais que tens na pasta</p>
+<p>O ficheiro <code>ESR_CSV Casting.odt</code> tem estatísticas de streams RTP (perdas e jitter) de testes do TP1. Servem para ilustrar as fórmulas do RTCP RR (perdas e jitter). Não os reproduzi aqui.</p>
+</div>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · Ficheiros fora de sítio na pasta ESR</p>
+<p><code>TP1/TP2_Redes_Fixas_figuras_boas.pdf</code> é um relatório de <strong>RFM / MPLS</strong> e não pertence a ESR. <code>do-spaces-latency-braga.pdf</code> é uma medição de RTT da DigitalOcean. Ignora os dois para o exame.</p>
+</div>
+<h2 id="c2-metodo-para-as-contas-cs-vs-p2p">C2. Método para as contas C/S vs P2P</h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · 5 passos</p>
+<ol>
+<li><strong>Converter unidades</strong>: F em bits (1 kbit = 1024 bits, se o enunciado o disser) e os débitos em bit/s (1 kbps = 1000).</li>
+<li>Calcular os termos fixos: <strong>F/u_s</strong> e <strong>F/d_min</strong>.</li>
+<li>Calcular os termos que dependem de N: <strong>N·F/u_s</strong> (C/S) e <strong>N·F/(u_s + N·u)</strong> (P2P, com u_i iguais).</li>
+<li>Tirar o <strong>máximo</strong> de cada fórmula e <strong>dizer qual o termo dominante</strong> (é isso que os V/F testam).</li>
+<li>Concluir: C/S cresce de forma linear em N; P2P é sublinear e satura em F·N/(N·u) = F/u quando N·u ≫ u_s.</li>
+</ol>
+</div>
+<h2 id="c3-metodo-para-a-pergunta-de-esquemas-de-multicast">C3. Método para a pergunta de esquemas de multicast</h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · Desenhar trocas de mensagens e árvores (pergunta tipo de [T1])</p>
+<ol>
+<li><strong>Descobre o modo</strong> pelas pistas do enunciado:<ul>
+<li>"os routers só reencaminham depois de pedido" ou "há um RP" → <strong>opt-in / PIM-SM</strong>;</li>
+<li>"o tráfego chega a todos e quem não quer corta" → <strong>opt-out / PIM-DM</strong>.</li>
+</ul>
+</li>
+<li><strong>Identifica o tipo de árvore e a notação</strong>:<ul>
+<li>duas fontes para o mesmo grupo: árvores (S1,G) e (S2,G) <strong>separadas</strong> em DM ou SPT;</li>
+<li><strong>uma</strong> árvore (*,G) com raiz no RP em SM.</li>
+</ul>
+</li>
+<li>Para cada evento (C1 junta-se, C5 junta-se, C1 sai):<ul>
+<li>(a) <strong>IGMP</strong> Report ou Leave na LAN;</li>
+<li>(b) a mensagem PIM do DR (Join, Graft ou Prune), com a <strong>direção</strong> (upstream, por RPF);</li>
+<li>(c) que routers criam ou removem estado;</li>
+<li>(d) a árvore final, com uma cor por fonte.</li>
+</ul>
+</li>
+<li><strong>Cuidados que o relato menciona</strong>:<ul>
+<li>a árvore começa no <strong>router adjacente à fonte</strong>; a ligação fonte–router é rede de acesso;</li>
+<li>se já existe um ramo até ao router de um novo recetor, <strong>não é preciso alterar a árvore</strong>: o conteúdo já lá chega;</li>
+<li>"o tempo até ao cliente é igual em qualquer árvore" é normalmente <strong>falso</strong>, porque a RPT passa pelo RP e o caminho pode ser mais longo.</li>
+</ul>
+</li>
+<li>Leva <strong>canetas de cores</strong> (dica do relato [T1]).</li>
+</ol>
+</div>
+<h1 id="d-analise-de-provas-anteriores">D. Análise de provas anteriores</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Objetivos</p>
+<p>Saber o que já saiu, com que formato, e o que é provável. A probabilidade fica marcada como inferência.</p>
+</div>
+<h2 id="d1-fontes-de-evidencia">D1. Fontes de evidência</h2>
+<table>
+<thead>
+<tr>
+<th>Fonte</th>
+<th>Natureza</th>
+<th>Fiabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[T1] <code>Teste/Teste redes.pdf</code></td>
+<td>Relato <strong>de memória</strong> de um aluno: "não me lembro bem das perguntas"</td>
+<td>Baixa a média. Ano não indicado</td>
+</tr>
+<tr>
+<td>AA1–AA4 (22/23 e 25/26)</td>
+<td>Fichas oficiais de autoavaliação do docente</td>
+<td>Alta quanto à matéria; <strong>não</strong> são exames</td>
+</tr>
+<tr>
+<td>[T2] <code>Teste/image.png</code></td>
+<td>Uma pergunta de quiz do Kurose</td>
+<td>Baixa relevância</td>
+</tr>
+<tr>
+<td>R1, R2</td>
+<td>Resumos de terceiros (2024 e 2022)</td>
+<td>Secundários: úteis para rever, mas não são autoridade</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d2-estrutura-da-prova-segundo-o-relato-t1-padrao-observado">D2. Estrutura da prova segundo o relato [T1] <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Formato</th>
+<th>Temas mencionados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>V/F</strong>, em que cada resposta errada desconta <strong>meia certa</strong></td>
+<td>Portas TCP/UDP; Skype; tracker do BitTorrent; enter deep; UAC/UAS do SIP; FEC piggyback; interleaving; timestamp RTP; sessão RTP por stream; tráfego RTCP por cliente; RTP/SIP sobre IP; SCTP multihoming/multistreaming</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Esquemas de multicast</strong>: identificar opt-in/opt-out, duas fontes, 3 alíneas (C1 junta-se, C5 junta-se, C1 sai), mais V/F sobre atrasos e árvores</td>
+<td>B5 inteiro</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Contas C/S vs P2P</strong> em V/F ("no mínimo X s"; "o upload dos clientes afeta o tempo em C/S"; "P2P é sempre menor")</td>
+<td>B1.4</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Desenvolvimento</strong>, uma de duas: DASH vs HTTP simples; motivação do QUIC e do SCTP</td>
+<td>B2.3, B1.6, B4.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d3-correspondencia-entre-temas-e-fichas-oficiais-explicito-nas-fontes">D3. Correspondência entre temas e fichas oficiais <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span></h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>AA (25/26)</th>
+<th>No relato [T1]?</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C/S vs P2P, requisitos, distribuição de ficheiros</td>
+<td>AA1 Q1–Q3</td>
+<td>Sim (parte 3)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>Árvores por fonte e partilhadas, PIM-SM vs PIM-DM, overlay?</td>
+<td>AA2 Q1–Q3</td>
+<td>Sim (parte 2)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>Débitos de áudio/vídeo, redundância, PCM, 3 categorias</td>
+<td>AA3 (Áudio/Vídeo)</td>
+<td>Indireto</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+</tr>
+<tr>
+<td>HTTP streaming / DASH, UDP, buffering</td>
+<td>AA3 (Streaming)</td>
+<td>Sim (parte 4)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>VoIP: qualidade, recuperação de perdas</td>
+<td>AA3 (VoIP)</td>
+<td>Sim (V/F FEC)</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+</tr>
+<tr>
+<td>SIP: objetivos, entidades, mesmo domínio vs domínios diferentes</td>
+<td>AA3 (SIP)</td>
+<td>Sim (V/F UAC/UAS)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>RTP/RTCP</td>
+<td>AA4 Q1</td>
+<td>Sim (vários V/F)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>SCTP/QUIC: motivação e características</td>
+<td>AA4 (Novas opções) Q1</td>
+<td>Sim (parte 4)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+</tr>
+<tr>
+<td>SCTP vs TCP vs UDP; tempos de handshake; HTTP/1.1, 2, 3</td>
+<td>AA4 Q2–Q4 (<strong>novas em 25/26</strong>)</td>
+<td>Não</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition inf">
+<p class="admonition-title">🔮 Inferência (não é certeza) · O que é provável (hipóteses, não certezas)</p>
+<ul>
+<li>As AA de 25/26 acrescentam perguntas que não estavam nas de 22/23: AA2 Q3 (overlay), AA4 Q2–Q4 (comparação SCTP/TCP/UDP, handshakes, HTTP/1.1/2/3). Isso sugere que o docente atual dá <strong>mais peso a QUIC/HTTP/3 e a comparações de transporte</strong> <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li>A estrutura "V/F + esquema de multicast + contas + desenvolvimento" vem de <strong>um único teste</strong> recordado. Pode ter mudado com o novo docente (o programa e os diapositivos 26/27 são do Prof. Flávio Silva) <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li>O que é <strong>muito provável</strong>, por ser coerente em todas as fontes: contas de distribuição, multicast (árvores e PIM), RTP/RTCP, SIP e SCTP/QUIC <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+</ul>
+</div>
+<h2 id="d4-armadilhas-recorrentes-padrao-observado">D4. Armadilhas recorrentes <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<table>
+<thead>
+<tr>
+<th>Afirmação típica</th>
+<th>Resposta</th>
+<th>Porquê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP e UDP não podem usar o mesmo número de porta</td>
+<td>Falso</td>
+<td>Espaços de portas independentes</td>
+</tr>
+<tr>
+<td>O tracker é o conjunto de peers</td>
+<td>Falso</td>
+<td>Isso é o <em>torrent</em></td>
+</tr>
+<tr>
+<td>O timestamp RTP é o instante de envio</td>
+<td>Falso</td>
+<td>É o instante de amostragem</td>
+</tr>
+<tr>
+<td>Mais participantes → mais RTCP por participante</td>
+<td>Falso</td>
+<td>O total está limitado a 5 % (75/R)</td>
+</tr>
+<tr>
+<td>RTP ou SIP correm diretamente sobre IP</td>
+<td>Falso</td>
+<td>Ambos sobre UDP (o SIP também sobre TCP)</td>
+</tr>
+<tr>
+<td>Interleaving acrescenta bits redundantes</td>
+<td>Falso</td>
+<td>Sem redundância; acrescenta latência</td>
+</tr>
+<tr>
+<td>O multihoming do SCTP faz balanceamento de carga</td>
+<td>Falso</td>
+<td>Serve de redundância, com caminho primário</td>
+</tr>
+<tr>
+<td>Em C/S o upload dos clientes reduz o tempo</td>
+<td>Falso</td>
+<td>Só u_s e d_min contam</td>
+</tr>
+<tr>
+<td>P2P é sempre estritamente mais rápido</td>
+<td>Falso</td>
+<td>Para N pequeno o limite pode ser igual</td>
+</tr>
+<tr>
+<td>O PIM-SM usa uma overlay</td>
+<td>Falso</td>
+<td>É nível de rede; há só túnel de Register até ao RP</td>
+</tr>
+<tr>
+<td>No PIM-DM nada é confirmado</td>
+<td>Falso</td>
+<td>O Graft tem ACK explícito</td>
+</tr>
+</tbody>
+</table>
+<h1 id="e-preparacao-ativa">E. Preparação ativa</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Como usar</p>
+<p>Responde <strong>por escrito e sem ver nada</strong>. Só depois abres as soluções em E3 e E4. As perguntas marcadas "[AA]" ou "[T1]" vêm das fontes. As marcadas "<strong>[treino]</strong>" foram <strong>criadas para este dossier</strong> a partir dos diapositivos e <strong>não</strong> são de provas reais.</p>
+</div>
+<h2 id="e1-exercicios-das-fichas-com-calculo">E1. Exercícios das fichas (com cálculo)</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.1 · AA1 Q3 (25/26)</p>
+<ul>
+<li>Ficheiro F = 4 Gbits; u_s = 2 Gbps; d_i = 200 Mbps.</li>
+<li>Calcula o tempo mínimo de distribuição para N = 10, 100 e 1000 e para u_i = 2, 10 e 20 Mbps, em <strong>C/S</strong> e <strong>P2P</strong>.</li>
+<li>Apresenta uma tabela e tira conclusões. (1 kbit = 1024 bits; 1 kbps = 1000 bit/s.)</li>
+</ul>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.2 · AA3 Áudio/Vídeo Q1</p>
+<ul>
+<li>O Monstro vê vídeo a 4 Mbps e a Bela ouve áudio a 200 kbps, ambos durante 1 h.</li>
+<li>Compara o volume (em MB) e a sensibilidade a atrasos e perdas.</li>
+</ul>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.3 · AA3 Áudio/Vídeo Q3</p>
+<p>Amostragem a 16 000 amostras/s com 1024 níveis. Qual é o débito PCM?</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.4 · AA3 Streaming Q3</p>
+<p>Servidor a 2 Mbps; a reprodução começa aos 8 Mbits. Qual é o atraso inicial?</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.5 · RTCP [treino]</p>
+<ul>
+<li>Sessão com um emissor de vídeo a 4 Mbps e 50 recetores.</li>
+<li>Quanto pode enviar de RTCP o emissor? E cada recetor?</li>
+</ul>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E1.6 · Áudio em RTP [treino]</p>
+<ul>
+<li>Áudio a 8 kHz, PCM de 8 bits, pacotes de 20 ms.</li>
+<li>Quantos bytes de payload tem cada pacote? Quanto aumenta o timestamp por pacote?</li>
+<li>Qual é o débito com os cabeçalhos RTP (12 B), UDP (8 B) e IPv4 (20 B)?</li>
+</ul>
+</div>
+<h2 id="e2-verdadeirofalso-estilo-do-relato-t1">E2. Verdadeiro/Falso (estilo do relato [T1])</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E2.1 · Responde V ou F e justifica numa linha</p>
+<ol>
+<li>Dois processos no mesmo host podem usar a porta 5000, um em TCP e outro em UDP. [T1]</li>
+<li>No BitTorrent, chama-se <em>tracker</em> ao conjunto de peers que trocam um ficheiro. [T1]</li>
+<li>Na distribuição C/S, aumentar o upload dos clientes reduz o tempo mínimo de distribuição. [T1]</li>
+<li>Na distribuição P2P, o tempo mínimo é sempre estritamente menor que em C/S. [T1]</li>
+<li>O timestamp RTP indica o instante em que o pacote foi enviado. [T1]</li>
+<li>Quantos mais recetores houver numa sessão RTP, mais tráfego RTCP gera cada recetor. [T1]</li>
+<li>O SIP corre diretamente sobre IP. [T1]</li>
+<li>O interleaving não acrescenta redundância, mas aumenta a latência. [T1]</li>
+<li>O multihoming do SCTP permite distribuir o tráfego por vários caminhos em simultâneo (balanceamento). [T1]</li>
+<li>No PIM-DM, as mensagens de Graft são confirmadas explicitamente. <strong>[treino]</strong></li>
+<li>Uma árvore partilhada exige menos estado nos routers do que árvores por fonte. <strong>[treino]</strong></li>
+<li>O handshake do SCTP usa um cookie para proteger contra SYN flooding. <strong>[treino]</strong></li>
+<li>No DASH, é o servidor que decide a taxa de codificação de cada chunk. <strong>[treino]</strong></li>
+<li>Um <em>redirect server</em> SIP reencaminha o INVITE até ao destino. <strong>[treino]</strong></li>
+<li>O IGMPv3 permite ao host indicar de que fontes quer receber. <strong>[treino]</strong></li>
+<li>O QUIC elimina o HOL blocking entre streams porque corre sobre UDP e gere os streams de forma independente. <strong>[treino]</strong></li>
+</ol>
+</div>
+<h2 id="e3-perguntas-de-desenvolvimento-das-fichas">E3. Perguntas de desenvolvimento (das fichas)</h2>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.1 · AA2 Q1</p>
+<p>Diferença entre árvores por fonte e partilhadas: entidades, construção, vantagens e desvantagens.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.2 · AA2 Q3</p>
+<p>"O PIM-SM geralmente utiliza uma árvore partilhada e para isso utiliza uma rede overlay." É verdade?</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.3 · AA3 Streaming Q1</p>
+<p>Duas soluções de streaming sobre HTTP e a sua comparação de desempenho.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.4 · AA3 SIP Q3</p>
+<p>Ilustra o estabelecimento de uma sessão SIP (i) no mesmo domínio e (ii) em domínios diferentes.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.5 · AA4 Q1a/b (Novas opções)</p>
+<p>Motivação do SCTP e do QUIC; características do SCTP e aplicações que beneficiam dele.</p>
+</div>
+<div class="admonition exer">
+<p class="admonition-title">✏️ Exercício · E3.6 · Esquema de multicast <strong>[treino, no formato do relato T1]</strong></p>
+<ul>
+<li><strong>Topologia</strong>: a fonte S liga-se a R1; R1–R2, R1–R3, R2–R4, R3–R4, R4–R5. Os clientes C1 estão em R2 e C5 em R5. O RP é R4 (se aplicável).</li>
+<li><strong>Enunciado</strong>: "os routers só encaminham tráfego multicast para interfaces onde foi recebido um pedido explícito".</li>
+<li>Pede-se:<ul>
+<li>(a) que modo é este? Que notação de árvore?</li>
+<li>(b) mensagens e árvore quando C1 se junta;</li>
+<li>(c) quando C5 se junta;</li>
+<li>(d) quando C1 sai.</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="e4-solucoes-so-depois-de-tentares">E4. Soluções (só depois de tentares)</h2>
+<details class="sol">
+<summary>Solução E1.1 (AA1 Q3)</summary>
+<p>F = 4 × 1024³ = 4 294 967 296 bits. Termos fixos: F/u_s = 2,147 s; F/d_min = 21,47 s.</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>C/S (qualquer u_i)</th>
+<th>P2P u=2 Mbps</th>
+<th>P2P u=10 Mbps</th>
+<th>P2P u=20 Mbps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><strong>21,47 s</strong> (N·F/u_s = 21,47 = F/d)</td>
+<td>21,47 s (domina F/d; N·F/(u_s+Nu) = 21,26)</td>
+<td>21,47 s (20,45)</td>
+<td>21,47 s (19,52)</td>
+</tr>
+<tr>
+<td>100</td>
+<td><strong>214,75 s</strong></td>
+<td><strong>195,23 s</strong></td>
+<td><strong>143,17 s</strong></td>
+<td><strong>107,37 s</strong></td>
+</tr>
+<tr>
+<td>1000</td>
+<td><strong>2147,48 s</strong></td>
+<td><strong>1073,74 s</strong></td>
+<td><strong>357,91 s</strong></td>
+<td><strong>195,23 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Conclusões:</p>
+<ul>
+<li>C/S cresce <strong>de forma linear</strong> com N e não depende de u_i.</li>
+<li>P2P cresce muito menos e melhora com u_i.</li>
+<li>Para N = 10 os dois são iguais, porque domina o download do cliente (F/d_min).</li>
+<li>A versão 22/23 (u_s = 1 Gbps, d = 100 Mbps, u_i = 1/5/10 Mbps) dá <strong>exatamente o dobro</strong> de cada valor, porque todos os débitos são metade.</li>
+</ul>
+<p>Valores calculados por mim; não há solução oficial.</p>
+</details>
+<details class="sol">
+<summary>Solução E1.2 – E1.6</summary>
+<ul>
+<li><strong>E1.2.</strong><ul>
+<li>Vídeo: 4 Mbps × 3600 s = 14 400 Mbit = <strong>1800 MB</strong>. Áudio: 200 kbps × 3600 = 720 Mbit = <strong>90 MB</strong>, ou seja 20× menos.</li>
+<li>Se ambos forem <em>streaming</em> de conteúdo armazenado, toleram alguns segundos de atraso inicial, graças ao buffer, e alguma perda.</li>
+<li>O vídeo comprimido é mais sensível a perdas, porque os erros se propagam por causa da redundância temporal. O áudio sofre mais com congelamentos percetíveis. Esta parte é <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span>.</li>
+</ul>
+</li>
+<li><strong>E1.3.</strong> log₂1024 = 10 bits por amostra; 16 000 × 10 = <strong>160 kbps</strong>.</li>
+<li><strong>E1.4.</strong> 8 Mbit ÷ 2 Mbps = <strong>4 s</strong>.</li>
+<li><strong>E1.5.</strong> RTCP = 5 % × 4 Mbps = 200 kbps. O emissor fica com 25 % = <strong>50 kbps</strong>. Os recetores ficam com 75 % = 150 kbps, ou seja <strong>3 kbps cada</strong> (150/50). Regra de [S3, p. 51].</li>
+<li><strong>E1.6.</strong><ul>
+<li>8000 × 0,02 = 160 amostras × 1 B = <strong>160 B</strong> de payload por pacote. O timestamp aumenta <strong>+160</strong> por pacote.</li>
+<li>Pacote completo: 160 + 12 + 8 + 20 = 200 B. A 50 pacotes/s isso dá 200 × 8 × 50 = <strong>80 kbps</strong> (contra 64 kbps sem cabeçalhos).</li>
+</ul>
+</li>
+</ul>
+</details>
+<details class="sol">
+<summary>Solução E2.1 (V/F)</summary>
+<ol>
+<li><strong>V</strong>: os espaços de portas TCP e UDP são independentes.</li>
+<li><strong>F</strong>: isso é o <em>torrent</em>; o tracker é o servidor que regista os peers [S1].</li>
+<li><strong>F</strong>: D_cs depende apenas de N·F/u_s e de F/d_min [S1, p. 22].</li>
+<li><strong>F</strong>: o limite pode ser igual, por exemplo quando F/d_min domina (N = 10 em E1.1).</li>
+<li><strong>F</strong>: é o instante de <strong>amostragem</strong> do 1.º byte [S3, p. 45].</li>
+<li><strong>F</strong>: cada recetor envia 75/R % do RTCP, menos quando há mais recetores [S3, p. 51].</li>
+<li><strong>F</strong>: o SIP corre sobre UDP, TCP ou TLS (porta 5060).</li>
+<li><strong>V</strong> [S3, p. 35].</li>
+<li><strong>F</strong>: o caminho primário é usado e os outros servem de <strong>redundância</strong> [S4].</li>
+<li><strong>V</strong>: é o único caso de ACK explícito no PIM [S2, p. 27].</li>
+<li><strong>V</strong>: o estado é (*,G) por grupo, e não (S,G) por fonte [S2, p. 19].</li>
+<li><strong>V</strong>: <code>INIT-ACK</code> leva o cookie e o servidor só cria estado com <code>COOKIE-ECHO</code> [S4, p. 57–60].</li>
+<li><strong>F</strong>: é o <strong>cliente</strong> que escolhe, com base no manifest e na largura de banda medida [S1, p. 35–36].</li>
+<li><strong>F</strong>: isso faz o <strong>proxy</strong>; o redirect devolve 3xx com o novo contacto [S4].</li>
+<li><strong>V</strong>: filtragem INCLUDE/EXCLUDE de fontes, que é a base do SSM [S2, p. 8].</li>
+<li><strong>V</strong>: em parte. O mérito é dos <strong>streams independentes</strong> do QUIC, e o UDP é apenas o substrato (o UDP por si não tem streams). Numa resposta escrita, explica isto.</li>
+</ol>
+</details>
+<details class="sol">
+<summary>Solução E3.1 – E3.5 (tópicos de resposta)</summary>
+<ul>
+<li><strong>E3.1.</strong><ul>
+<li><strong>Por fonte (S,G)</strong>: a raiz é a fonte, e cada fonte tem a sua árvore, construída por flood &amp; prune (DM) ou por Join (S,G) em direção à fonte (SM/SSM). Caminhos mínimos e menor atraso, mas estado proporcional a fontes × grupos.</li>
+<li><strong>Partilhada (*,G)</strong>: a raiz é o RP ou core. Os recetores fazem Join (*,G) em direção ao RP, e as fontes enviam ao RP (encapsuladas). Menos estado e boa com muitas fontes, mas há caminhos subótimos, concentração de tráfego no RP e é preciso escolher o RP [S2, p. 10–20].</li>
+</ul>
+</li>
+<li><strong>E3.2.</strong> <strong>Falso</strong> quanto à overlay (ver B5.5).</li>
+<li><strong>E3.3.</strong><ul>
+<li>(1) <strong>HTTP progressivo / não adaptativo</strong>: um ficheiro a uma só taxa, pedido por HTTP GET (com byte-range).</li>
+<li>(2) <strong>DASH ou HLS</strong>: chunks a várias taxas e um manifest; o cliente adapta a taxa.</li>
+<li>Desempenho: o DASH adapta-se à largura de banda (menos congelamentos e melhor qualidade média), funciona com CDN e caches e não é bloqueado por firewalls. O HTTP simples desperdiça ou congela quando a largura de banda varia [S1, p. 35–36; S3, p. 20–22].</li>
+</ul>
+</li>
+<li><strong>E3.4.</strong><ul>
+<li><strong>Mesmo domínio</strong>: o UA de Alice envia INVITE ao proxy do domínio; o proxy consulta o location service (preenchido por REGISTER); o proxy reencaminha a Bob; seguem-se 180 e 200, e o ACK; os media vão diretos.</li>
+<li><strong>Domínios diferentes</strong>: proxy A → (DNS do domínio B) → proxy B → Bob. É o trapézio da figura em B3.3.</li>
+</ul>
+</li>
+<li><strong>E3.5.</strong> Ver B4.1 e B4.2:<ul>
+<li>HOL blocking, fluxo de bytes sem fronteiras, sem multihoming, SYN flood, latência do handshake TCP+TLS;</li>
+<li>SCTP: multistreaming, multihoming, mensagens, cookie;</li>
+<li>aplicações: SIGTRAN, Diameter, WebRTC data channels.</li>
+</ul>
+</li>
+</ul>
+</details>
+<details class="sol">
+<summary>Solução E3.6 (esquema de multicast [treino])</summary>
+<ul>
+<li><strong>(a)</strong> "Só após pedido explícito" significa <strong>opt-in</strong>, ou seja <strong>PIM-SM</strong>. Com RP em R4, a árvore por defeito é <strong>partilhada (*,G)</strong>, com raiz em R4. S envia através de R1, que encapsula em Register até R4.</li>
+<li><strong>(b) C1 junta-se.</strong><ul>
+<li>C1 envia IGMP Report a R2 (o DR).</li>
+<li>R2 envia Join (*,G) por RPF em direção ao RP: R2 → R4.</li>
+<li>Fica estado (*,G) em R2 e R4.</li>
+<li>Árvore: R4 → R2 → C1.</li>
+<li>Os dados vão S → R1 → (Register, unicast) → R4 → R2 → C1.</li>
+</ul>
+</li>
+<li><strong>(c) C5 junta-se.</strong><ul>
+<li>IGMP Report a R5; R5 envia Join (*,G) para R4.</li>
+<li>Acrescenta-se o ramo R4 → R5. O ramo R4 → R2 <strong>não muda</strong>.</li>
+</ul>
+</li>
+<li><strong>(d) C1 sai.</strong><ul>
+<li>C1 envia IGMP Leave (v2); R2 faz um group-specific query.</li>
+<li>Sem resposta, R2 envia Prune (*,G) a R4 e remove o estado. A árvore fica R4 → R5.</li>
+</ul>
+</li>
+<li><strong>Variante PIM-DM.</strong> Se o enunciado dissesse "o tráfego é enviado para toda a rede e os routers sem interessados cortam", seria <strong>opt-out</strong>:<ul>
+<li>(S,G) com raiz junto à fonte (R1), com flood e Prunes;</li>
+<li>um recetor novo numa zona podada provoca um Graft, com ACK.</li>
+</ul>
+</li>
+<li>Este exercício foi <strong>criado para treino</strong>; a topologia <strong>não</strong> é a do teste real.</li>
+</ul>
+</details>
+<h1 id="f-revisao-rapida">F. Revisão rápida</h1>
+<h2 id="f1-formulas-e-numeros-1-pagina">F1. Fórmulas e números (1 página)</h2>
+<table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Fórmula / valor</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribuição C/S</td>
+<td>D ≥ max{N·F/u_s, F/d_min}</td>
+<td>S1 p. 22</td>
+</tr>
+<tr>
+<td>Distribuição P2P</td>
+<td>D ≥ max{F/u_s, F/d_min, N·F/(u_s+Σu_i)}</td>
+<td>S1 p. 23</td>
+</tr>
+<tr>
+<td>Unidades (AA1)</td>
+<td>1 kbit = 1024 bits; 1 kbps = 1000 bit/s</td>
+<td>AA1</td>
+</tr>
+<tr>
+<td>PCM</td>
+<td>débito = amostras/s × log₂(níveis)</td>
+<td>S3 p. 3–4</td>
+</tr>
+<tr>
+<td>Telefone / CD</td>
+<td>64 kbps / 1,411 Mbps</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>Atraso de arranque</td>
+<td>dados no buffer ÷ taxa de chegada</td>
+<td>AA3</td>
+</tr>
+<tr>
+<td>VoIP</td>
+<td>&lt; 150 ms bom; &gt; 400 ms mau; chunks de 20 ms = 160 B a 64 kbps</td>
+<td>S3 p. 24–25</td>
+</tr>
+<tr>
+<td>Playout adaptativo</td>
+<td>dᵢ=(1−α)dᵢ₋₁+α(rᵢ−tᵢ); vᵢ=(1−β)vᵢ₋₁+β|rᵢ−tᵢ−dᵢ|; pᵢ=tᵢ+dᵢ+K·vᵢ</td>
+<td>S3 p. 30–32</td>
+</tr>
+<tr>
+<td>FEC XOR</td>
+<td>+1/n de débito; recupera 1 perda em n+1</td>
+<td>S3 p. 33</td>
+</tr>
+<tr>
+<td>RTP</td>
+<td>cabeçalho de 12 B; PT 7 b; seq 16 b; TS 32 b; SSRC 32 b; RTCP na porta RTP+1</td>
+<td>S3 p. 45; S4 p. 28</td>
+</tr>
+<tr>
+<td>RTCP</td>
+<td>5 % da sessão; 75 % recetores (75/R cada); 25 % emissor</td>
+<td>S3 p. 51</td>
+</tr>
+<tr>
+<td>SIP</td>
+<td>porta 5060; respostas 1xx–6xx</td>
+<td>S4</td>
+</tr>
+<tr>
+<td>BitTorrent</td>
+<td>chunks de 256 kb; top 4 a cada 10 s; unchoke otimista a cada 30 s</td>
+<td>S1 p. 26–29</td>
+</tr>
+<tr>
+<td>Handshakes</td>
+<td>TCP 1 RTT; +TLS1.2 = 3; +TLS1.3 = 2; QUIC 1 (0 na retoma)</td>
+<td><span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="f2-comparacoes-em-tabela">F2. Comparações em tabela</h2>
+<table>
+<thead>
+<tr>
+<th>Par</th>
+<th>A diferença numa frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C/S vs P2P</td>
+<td>Servidor central vs peers que servem e consomem (autoescalável)</td>
+</tr>
+<tr>
+<td>TCP vs UDP</td>
+<td>Fiável e com controlo de congestionamento vs mínimo e rápido</td>
+</tr>
+<tr>
+<td>UDP streaming vs HTTP streaming</td>
+<td>Taxa constante, sem firewall-friendliness vs TCP e caches, base do DASH</td>
+</tr>
+<tr>
+<td>Enter deep vs bring home</td>
+<td>Muitos clusters perto dos utilizadores vs poucos em IXPs</td>
+</tr>
+<tr>
+<td>FEC vs interleaving</td>
+<td>Redundância (débito) vs reordenação (latência)</td>
+</tr>
+<tr>
+<td>Proxy vs redirect (SIP)</td>
+<td>Recursivo vs iterativo (3xx)</td>
+</tr>
+<tr>
+<td>SIP vs H.323</td>
+<td>Componente simples do IETF vs suite completa da ITU</td>
+</tr>
+<tr>
+<td>RTP vs RTCP</td>
+<td>Dados (PT, seq, TS, SSRC) vs controlo (SR, RR, SDES, BYE)</td>
+</tr>
+<tr>
+<td>SCTP vs TCP</td>
+<td>Mensagens, multistream, multihoming, cookie vs fluxo de bytes</td>
+</tr>
+<tr>
+<td>QUIC vs TCP+TLS</td>
+<td>1 RTT (0 na retoma), streams sem HOL, migração vs 2–3 RTT</td>
+</tr>
+<tr>
+<td>(S,G) vs (*,G)</td>
+<td>Por fonte, ótima, muito estado vs partilhada, RP, pouco estado</td>
+</tr>
+<tr>
+<td>Opt-in vs opt-out</td>
+<td>Join explícito (SM) vs flood &amp; prune (DM)</td>
+</tr>
+<tr>
+<td>PIM-SM vs PIM-DM</td>
+<td>Esparsa, RP, soft state, escala vs densa, sem RP, estado em todos</td>
+</tr>
+<tr>
+<td>IGMP v1 / v2 / v3</td>
+<td>Query+Report / + Leave e querier / + filtro de fontes (SSM)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f3-lista-de-verificacao-antes-do-exame">F3. Lista de verificação antes do exame</h2>
+<ul>
+<li>[ ] Consigo refazer a tabela de E1.1 em 10 minutos.</li>
+<li>[ ] Sei desenhar PIM-SM e PIM-DM para "junta-se / junta-se / sai".</li>
+<li>[ ] Sei os 4 campos principais do cabeçalho RTP e para que servem.</li>
+<li>[ ] Sei a regra dos 5 % do RTCP e porque o tráfego por participante desce.</li>
+<li>[ ] Sei explicar a motivação do SCTP e do QUIC em 5 linhas.</li>
+<li>[ ] Sei as entidades SIP e os passos INVITE / 200 / ACK.</li>
+<li>[ ] Levo canetas de cores.</li>
+</ul></main></div></div></body></html>
