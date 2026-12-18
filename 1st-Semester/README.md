@@ -1,12 +1,20 @@
 # First-semester study materials
 
-This folder contains study resources for three MEI courses:
+This folder contains study resources for three MEI courses. For the full overview in Portuguese, open the [main page](../index.html) or read the [repository README](../README.md).
+
+**Practice games** (open in a browser; progress is saved in that browser):
+
+- [ESR Arcade](ESR/ESR%20Arcade.html): true/false rounds, calculations, multicast lab, flashcards, boss
+- [DAA Arcade](DAA/DAA%20Arcade.html): G3/G5 true/false, G1 fill-in-the-blanks, calculations, flashcards, boss
+- [RAS Arcade](RAS/RAS%20Arcade.html): practice cases with sub-questions (exam format), requirements clinic, quick decisions, 100-minute mock test, A4 sheet
+
+Course materials:
 
 | Course | Materials |
 |---|---|
-| [ESR — Engenharia de Serviços em Rede](ESR/) | Study guide, exam analysis, and quick revision |
-| [DAA — Dados e Aprendizagem Automática](DAA/) | Study guide, exam analysis, and quick revision |
-| [RAS — Requisitos e Arquiteturas de Software](RAS/) | Study guide, exam analysis, and quick revision |
+| [ESR — Engenharia de Serviços em Rede](ESR/) | Practice game, study guide, exam analysis, and quick revision |
+| [DAA — Dados e Aprendizagem Automática](DAA/) | Practice game, study guide, exam analysis, and quick revision |
+| [RAS — Requisitos e Arquiteturas de Software](RAS/) | Practice game, study guide, exam analysis, and quick revision |
 
 Each course guide is available in HTML, PDF, and editable DOCX formats. The HTML versions are navigable and include active practice with solutions kept separate.
 

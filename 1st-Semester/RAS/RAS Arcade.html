@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAS Arcade</title>
+<meta name="claude:search" content="Jogo de estudo para o teste de Requisitos e Arquiteturas de Software (MEI, UMinho): casos práticos de desenvolvimento com alíneas, resposta modelo e pontos-chave (requisitos, princípios de conceção, Strategy, Observer, Circuit Breaker, microserviços e trade-offs no PictuRAS), clínica de requisitos, decisões rápidas, aquecimento V/F das provas antigas, teste simulado de 100 minutos, folha A4 e cheatsheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffbea,#121217);--card:light-dark(#ffffff,#1c1c24);--ink:light-dark(#17171c,#f3f0e6);--mut:light-dark(#5b5966,#aaa7b5);--line:light-dark(#e6dfc6,#30303b);--y:#ffd23f;--b:light-dark(#2449e8,#8ea5ff);--o:light-dark(#d9461c,#ff8257);--p:light-dark(#7b2fd0,#c49bff);--g:light-dark(#157a42,#4fd18b);--gs:light-dark(#e3f6ea,#173323);--r:light-dark(#c62828,#ff6b6b);--rs:light-dark(#fde6e3,#3a1c1c);--ys:light-dark(#fff3c4,#33300f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.1;margin:.2em 0 .4em}h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:24px;margin-top:1.4em}h3{font-size:19px}
+a{color:var(--b)}
+.hud{background:var(--y);color:#17171c;border-bottom:3px solid #17171c}
+.hud .in{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.logo{font:400 clamp(26px,4vw,36px)/1 Bungee,Rubik,sans-serif;color:#17171c;text-decoration:none;display:flex;gap:6px;align-items:baseline}
+.logo span{font-size:.55em;background:#17171c;color:var(--y);padding:3px 7px;border-radius:6px}
+.stat{flex:1 1 200px;display:grid;gap:3px;font-weight:700;font-size:14px}
+.stat small{font-weight:500;font-size:13px}
+.bar{height:12px;background:#fff7d0;border:2px solid #17171c;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#2449e8;transition:width .4s}
+.bar.g i{background:#d9461c}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);display:flex;gap:4px;padding:6px max(16px,calc((100% - 1100px)/2 + 16px));white-space:nowrap}
+nav a{flex:none;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;min-height:44px}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1100px;margin:auto;padding:18px 16px 80px}
+.hero p{max-width:68ch;color:var(--mut);margin:.2em 0 1em}
+.btn{font:700 16px Rubik,sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.go{background:var(--y);color:#17171c}
+.btn.big{font-size:19px;padding:13px 24px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.btn.wide{width:100%;margin-top:10px}
+.btn.ghost{box-shadow:none;border-style:dashed}
+.btn.right{background:var(--gs);border-color:var(--g)}.btn.wrong{background:var(--rs);border-color:var(--r)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.lnk{background:none;border:0;color:var(--r);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:600 15px Rubik,sans-serif;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip small{color:var(--mut);font-weight:500}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}.chip.on small{color:inherit}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tile{display:grid;gap:6px;align-content:start;padding:22px;border-radius:18px;border:3px solid #17171c;text-decoration:none;color:#17171c;box-shadow:0 6px 0 #17171c;min-height:170px;transition:transform .1s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{font:400 25px/1.1 Bungee,Rubik,sans-serif}.tile span{font-size:16px}.tile small{font-weight:700;font-size:14px;margin-top:auto}
+.t1{background:#ffd23f}.t2{background:#8ea5ff}.t3{background:#ff9f7a}.t4{background:#7fe0a8}.t5{background:#17171c;color:#ffd23f}.t6{background:#f3efe0}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.ach{padding:12px 14px;border-radius:12px;border:2px dashed var(--line);color:var(--mut);display:grid}
+.ach.got{border:2px solid var(--ink);background:var(--ys);color:var(--ink)}
+.small{font-size:14px;color:var(--mut)}
+.tip{background:var(--ys);padding:10px 14px;border-radius:12px;max-width:72ch}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:700;margin-bottom:8px}
+.combo{padding:4px 10px;border-radius:99px;background:var(--line)}.combo.hot{background:#d9461c;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.timer{font:400 22px Bungee,Rubik,sans-serif}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--b);transition:width .3s}
+.qcard{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px 22px;box-shadow:0 5px 0 var(--ink);margin-bottom:16px}
+.qcard>small{font-weight:700;color:var(--mut);font-size:14px}
+.qcard>p{font-size:clamp(19px,2.6vw,24px);font-weight:500;line-height:1.35;margin:.3em 0 0}
+.qcard.big h2{margin-top:.3em}.qcard .en{font-size:17px;font-weight:400}
+.vfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vbtn{font:400 clamp(34px,6vw,50px)/1 Bungee,Rubik,sans-serif;min-height:110px;border-radius:18px;border:3px solid #17171c;cursor:pointer;box-shadow:0 6px 0 #17171c;display:grid;place-content:center;gap:6px;color:#17171c}
+.vbtn small{font:600 14px Rubik,sans-serif}
+.vbtn.v{background:#7fe0a8}.vbtn.f{background:#ff9f7a}
+.vbtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #17171c}
+.vbtn:disabled{opacity:.45}.vbtn.right{opacity:1;outline:5px solid var(--g);outline-offset:3px}.vbtn.wrong{opacity:1;outline:5px solid var(--r);outline-offset:3px}
+.fb{margin-top:16px;padding:16px 18px;border-radius:14px;border:2px solid var(--line)}
+.fb p{margin:.4em 0}.fb>b{font-size:20px}
+.fb.ok{background:var(--gs);border-color:var(--g)}.fb.bad{background:var(--rs);border-color:var(--r)}.fb.skip,.fb.trap{background:var(--ys);border-color:#c9a400}
+.review{display:grid;gap:10px}
+.rv{padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card)}.rv p{margin:.25em 0}
+.rv.ok{border-color:var(--g)}.rv.bad{border-color:var(--r)}
+.calc form{display:grid;gap:10px;margin-top:10px}
+.fld{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.fld.wide{grid-template-columns:1fr;margin:8px 0}
+.inp{display:flex;align-items:center;gap:6px}
+.inp input{font:600 18px Rubik,sans-serif;width:100%;max-width:220px;min-height:46px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.inp em{font-style:normal;color:var(--mut)}
+textarea{font:16px/1.5 Rubik,sans-serif;width:100%;padding:10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mark{font-weight:700}.mark.ok{color:var(--g)}.mark.bad{color:var(--r)}
+.choice{border:2px solid var(--line);border-radius:12px;padding:8px 14px;display:grid;gap:4px}
+.choice label{display:flex;gap:10px;align-items:center;min-height:40px}
+.choice input{width:20px;height:20px}
+.steps{margin-top:14px;padding:12px 16px;background:var(--ys);border-radius:12px}.steps li{margin:.35em 0}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.lab{grid-template-columns:1fr}.fld{grid-template-columns:1fr}}
+.fig{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px}
+.fig figcaption{font-size:14px;color:var(--mut);padding:4px 6px}
+.topo{width:100%;height:auto;display:block}
+.topo .lk{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.topo .nd circle{fill:var(--y);stroke:#17171c;stroke-width:2.5}
+.topo .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.topo .nd.S rect{fill:var(--ink)}.topo .nd.S text{fill:var(--bg)}
+.topo text{font:700 20px Rubik,sans-serif;text-anchor:middle;fill:#17171c}
+.topo .nd.C text{fill:var(--ink)}
+.topo .rp{font-size:14px;fill:var(--p)}
+.topo .e{stroke-width:4;fill:none;stroke-linecap:round}
+.e1{stroke:var(--b)}.e2{stroke:var(--o)}.ex{stroke:var(--p)}.eu{stroke:var(--mut);stroke-dasharray:7 6}.ep{stroke:var(--r);stroke-dasharray:2 7;opacity:.8}
+.m1{fill:var(--b)}.m2{fill:var(--o)}.mx{fill:var(--p)}.mu{fill:var(--mut)}.mp{fill:var(--r)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.key i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.seq{padding-left:1.4em;margin:0 0 10px}.seq li{background:var(--gs);border-radius:8px;padding:6px 10px;margin:5px 0}
+.cards{display:grid;gap:8px}
+.mcard{text-align:left;font:500 16px/1.35 Rubik,sans-serif;padding:12px 14px;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.mcard:hover:not(:disabled){background:var(--ys)}
+.mcard.trap{background:var(--rs);border-color:var(--r);text-decoration:line-through;box-shadow:none}
+.msg{min-height:1.5em;font-weight:600}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+details.ref,details.ans{margin-top:16px;border:2px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--card)}
+details summary{cursor:pointer;font-weight:700;min-height:36px;padding-top:6px}
+.md{max-width:80ch}.md table{border-collapse:collapse;font-size:15px;margin:10px 0;min-width:520px}
+.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}.md th{background:var(--ys)}
+.md pre{background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:8px;font-size:13px;line-height:1.35}
+.md li{margin:.25em 0}
+.qlist{display:grid;gap:8px}
+.qi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.qi>div:first-child{display:grid;gap:4px}
+.dots{display:flex;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}.dots i.on{background:var(--g);border-color:var(--g)}
+.checks{display:grid;gap:8px;margin-bottom:12px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px}
+.ck:has(input:checked){border-color:var(--g);background:var(--gs)}
+.draft{white-space:pre-wrap}
+.formulas{display:grid;gap:8px;margin:10px 0 20px}
+.fx{font:500 clamp(16px,2.4vw,20px) Rubik,sans-serif;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;overflow-x:auto}
+#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:60;pointer-events:none}
+#toast .t{background:#17171c;color:#ffd23f;font-weight:700;padding:10px 16px;border-radius:12px;animation:pop .25s}
+#toast .t.big{background:#ffd23f;color:#17171c;border:3px solid #17171c;font-size:18px}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.boom{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.boom i{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.md table{font-size:13px}.vbtn{min-height:92px}}
+
+.t7{background:#c49bff}
+.srcb{display:inline-block;font:700 12px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--gs);border:1px solid var(--g);margin-right:6px}
+.srcb.ex{background:var(--ys);border-color:#c9a400}
+.ctx{font-size:16px;line-height:1.5}.ctx ul{padding-left:1.2em}
+.qcard.al{border-left-width:6px}
+.req{font-size:clamp(18px,2.4vw,22px);line-height:1.45}
+.mcard.right{background:var(--gs);border-color:var(--g)}
+.a4{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.a4 .md{font-size:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<header class="hud"><div class="in">
+<a class="logo" href="#home">RAS<span>arcade</span></a>
+<div class="stat"><span id="lvname">Nível 1</span><div class="bar"><i id="xpbar"></i></div><small id="xptxt"></small></div>
+<div class="stat"><span id="goaltxt">Hoje</span><div class="bar g"><i id="goalbar"></i></div><small id="count"></small></div>
+</div></header>
+<nav id="nav" class="scroll"><a href="#home">Início</a><a href="#casos">Casos</a><a href="#requisitos">Requisitos</a><a href="#decisoes">Decisões</a><a href="#vf">V/F</a><a href="#teste">Teste simulado</a><a href="#folha">Folha A4</a><a href="#cheatsheet">Cheatsheet</a></nav>
+<main id="app"><p>A carregar…</p></main>
+<div id="toast" aria-live="polite"></div>
+<script>
+window.RAS = (function(){
+const P23='Prova 2023/24 (03/01/2024)',T22='Teste 2021/22 (07/01/2022)',E22='Exame 2021/22 (28/01/2022)';
+const G_REQ='Requisitos',G_PRI='Princípios de conceção',G_PAD='Padrões: Strategy, Observer, Circuit Breaker',G_ARQ='RNF, trade-offs e microserviços';
+
+/* ======================= CASOS PRÁTICOS (formato do teste) ======================= */
+const casos=[
+/* ---------- REQUISITOS ---------- */
+{id:'r-hotel',g:G_REQ,h:'Reserva de quartos num hotel: extrair e escrever requisitos',
+src:'Prova 2023/24, Q7 a) e b), adaptada (no original, F7–F8 pediam diagramas UML)',
+ctx:`<p>Factos do processo de reserva de quartos de um hotel (não estão escritos em formato padronizado). Nos casos omissos, indica o que assumiste.</p><ul>
+<li><b>F0:</b> Cada reserva é feita, via app mobile ou sistema web, por um cliente ou por um agente de viagens (em representação desse cliente).</li>
+<li><b>F1:</b> O sistema deve ter interface em diferentes línguas (e.g., português, espanhol, inglês) para aumentar o leque de potenciais clientes.</li>
+<li><b>F2:</b> Alguém é responsável pela criação da reserva, através do preenchimento de um formulário, desenvolvido em XForms, onde são indicados os dados dos hóspedes (nomes, datas de nascimento, moradas, emails, telefone, etc.), a tipologia de quarto e o período de estadia.</li>
+<li><b>F3:</b> No caso de existir disponibilidade de quarto para o período pretendido, o sistema deve sugerir serviços adicionais aos hóspedes (transporte do aeroporto, canais de filmes, visitas turísticas, carros de aluguer) com tarifas “especiais”.</li>
+<li><b>F4:</b> A reserva exige ainda a indicação de um cartão de crédito. A titularidade e a validade do cartão devem ser confirmadas através dos mecanismos legais estabelecidos para entidades bancárias.</li>
+<li><b>F5:</b> Quaisquer outras interações sobre a reserva, seja por iniciativa do hotel, seja por iniciativa do cliente, devem ser feitas por email ou telefone.</li></ul>`,
+al:[
+{l:'a',q:'Extrai, de F1–F5, os requisitos funcionais (requisitos de utilizador) e escreve-os no formato “Como <utilizador>, quero <objetivo> para <razão>”. Indica as assunções.',
+ans:`<p><b>Assunções:</b> os utilizadores são o <i>cliente</i> e o <i>agente de viagens</i> (F0); o “alguém” de F2 é um deles; do lado do hotel há um <i>rececionista</i>.</p>
+<ul><li><b>F1</b> não dá requisito funcional: é uma qualidade da interface (ver b).</li>
+<li><b>F2.1</b> Como cliente, quero criar uma reserva indicando os dados dos hóspedes, a tipologia de quarto e o período de estadia, para garantir alojamento.</li>
+<li><b>F2.2</b> Como agente de viagens, quero criar uma reserva em representação de um cliente, para tratar do alojamento dos meus clientes.</li>
+<li><b>F3</b> Como cliente, quero receber sugestões de serviços adicionais com tarifas especiais quando há quarto disponível, para complementar a estadia.</li>
+<li><b>F4.1</b> Como cliente, quero indicar um cartão de crédito na reserva, para a garantir.</li>
+<li><b>F4.2</b> (requisito de sistema) O sistema deve confirmar a titularidade e a validade do cartão junto da entidade bancária.</li>
+<li><b>F5.1</b> Como cliente, quero contactar o hotel sobre a minha reserva, para pedir alterações ou esclarecimentos.</li>
+<li><b>F5.2</b> Como rececionista, quero contactar o cliente sobre a sua reserva, para tratar de alterações do lado do hotel.</li></ul>
+<p>Separei F2, F4 e F5 porque cada frase continha mais de um requisito (“ou”, duas iniciativas, dois atores): <b>um requisito por frase</b> [slide 4]. Retirei “XForms”, “email ou telefone”: são soluções, não necessidades.</p>`,
+pk:['Formato user story completo (ator, objetivo, razão) em todos','F1 reconhecido como não funcional (não gera RF)','F2/F4/F5 divididos: um requisito por frase (FANBOYS)','“Alguém” substituído por um ator concreto (cliente / agente)','Tecnologias (XForms) fora do requisito funcional','Assunções explícitas']},
+{l:'b',q:'Identifica as características não funcionais presentes em F1–F5 e classifica-as.',
+ans:`<ul><li><b>F1</b>, várias línguas: <b>cultural e político</b> / usabilidade. Também manutenção e suporte (“o produto deve estar preparado para ser traduzido para qualquer língua” é o exemplo do slide 2).</li>
+<li><b>F2</b>, formulário em XForms: <b>restrição tecnológica</b> (só é requisito se for imposta pelo cliente; senão é decisão de desenho a retirar).</li>
+<li><b>F2</b>, dados pessoais dos hóspedes: <b>segurança</b> (confidencialidade, integridade) e <b>legal</b> (proteção de dados). É implícito: ninguém o pediu, mas a equipa deve documentá-lo [slide 2, requisitos implícitos].</li>
+<li><b>F4</b>, mecanismos legais bancários: <b>legal</b> e <b>segurança</b>.</li>
+<li><b>F5</b>, email ou telefone: <b>operacional</b> (contexto em que o sistema funciona) / restrição de canais.</li>
+<li>(F0, fora do pedido) app mobile e web: <b>operacional / portabilidade</b>.</li></ul>
+<p>Para cada uma, indicaria como torná-la verificável, por exemplo para F1: “a interface deve estar disponível em PT, ES e EN e todas as mensagens devem ter tradução nas três línguas”.</p>`,
+pk:['F1 classificada (cultural/usabilidade ou manutenção)','XForms como restrição tecnológica / decisão de desenho','Segurança e legal em F2/F4 (dados pessoais, banca)','F5 como operacional / restrição de canal','Usa as categorias das aulas (Robertson: aparência, usabilidade, desempenho, operacional, manutenção, segurança, cultural e político, legal)']},
+{l:'c',q:'Reescreve F2 segundo as recomendações de escrita dadas nas aulas e justifica cada alteração.',
+ans:`<p><b>Problemas de F2:</b> não tem ator (“Alguém”); mistura solução técnica (“formulário desenvolvido em XForms”); “etc.” torna-o incompleto e não verificável; junta vários requisitos numa frase.</p>
+<p><b>Reescrita:</b></p><ol><li>O cliente deve poder criar uma reserva.</li><li>O agente de viagens deve poder criar uma reserva em representação de um cliente.</li><li>A reserva deve incluir o nome, a data de nascimento, a morada, o email e o telefone de cada hóspede, a tipologia de quarto e o período de estadia.</li><li>(Restrição, só se imposta pelo hotel) O formulário de reserva deve ser implementado em XForms.</li></ol>
+<p><b>Justificação:</b> ator explícito no início [formato padronizado, slide 4]; uma ideia por frase; lista fechada em vez de “etc.” (verificável); a tecnologia passa para uma restrição separada, para não fechar alternativas de desenho [slide 2: RF independentes da tecnologia].</p>`,
+pk:['Ator explícito','Dividido em requisitos atómicos','“etc.” substituído por lista fechada','XForms retirado ou separado como restrição','Cada alteração justificada com a regra das aulas']}
+]},
+{id:'r-subsidio',g:G_REQ,h:'Subsídio escolar: reescrever requisitos mal escritos',
+src:'Teste 2021/22, Q14 (enunciado real). A resolução segue o modelo do Exerc. 7.8 das soluções do livro do professor.',
+ctx:`<p>Sistema para gerir pedidos de subsídio escolar numa câmara municipal. Os pedidos são submetidos por um dos responsáveis pelo agregado (pai, mãe ou outro) e revistos pelos fiscais da câmara.</p><ul>
+<li><b>R1:</b> Um dos pais deve submeter, através duma aplicação que se instala no telemóvel e cuja interface gráfica se adapta a esse telemóvel, o seu pedido de subsídio.</li>
+<li><b>R2:</b> O sistema, por regra, atribui, a cada pedido de subsídio submetido, um fiscal, que é escolhido em função da freguesia de residência do agregado familiar.</li>
+<li><b>R3:</b> O número de pedidos que cada fiscal tem ainda por processar, é-lhe enviado, diariamente, através dum email.</li>
+<li><b>R4:</b> O sistema deve permitir a edição de avaliações sobre cada pedido, que são da responsabilidade do respetivo fiscal. O responsável camarário pelo processo de subsídios introduz no sistema a decisão final (aceite/rejeitado/dados insuficientes/fora de âmbito) sobre cada pedido de subsídio com base nas avaliações.</li></ul>`,
+al:[
+{l:'a',q:'Reescreve, nos casos necessários, os requisitos de utilizador à luz das recomendações das aulas (sugestão: user stories).',
+ans:`<ul><li><b>R1</b> Como responsável pelo agregado, quero submeter um pedido de subsídio escolar, para obter apoio para o meu educando.<br>(NF separado, se for mesmo pedido) A interface deve adaptar-se ao ecrã do dispositivo do utilizador.</li>
+<li><b>R2</b> (sistema) O sistema deve atribuir a cada pedido submetido um fiscal da freguesia de residência do agregado.</li>
+<li><b>R3</b> Como fiscal, quero ser informado diariamente do número de pedidos que tenho por processar, para planear o meu trabalho.</li>
+<li><b>R4.1</b> Como fiscal, quero editar a avaliação de cada pedido que me foi atribuído, para registar a minha análise.</li>
+<li><b>R4.2</b> Como responsável camarário pelos subsídios, quero registar a decisão final de cada pedido (aceite, rejeitado, dados insuficientes ou fora de âmbito) com base nas avaliações, para concluir o processo.</li></ul>`,
+pk:['R1 sem a solução técnica (app instalada) e com ator “responsável pelo agregado”','Interface adaptável passa a NF separado (ou sai)','R2 sem “por regra” (ou com as exceções explícitas)','R3 na voz ativa, com o fiscal como sujeito','R4 dividido em dois (fiscal / responsável camarário)','Vocabulário consistente com o enunciado']},
+{l:'b',q:'Justifica as alterações que fizeste.',
+ans:`<ul><li><b>R1:</b> misturava a funcionalidade com uma solução técnica (“aplicação que se instala no telemóvel”) e com uma característica não funcional (interface adaptável). Os RF não devem depender de questões tecnológicas [slide 2]; a referência a tecnologias deve ser evitada [slide 4, “design”]. “Um dos pais” contradiz o enunciado (pai, mãe ou outro): vocabulário limitado e consistente [slide 4].</li>
+<li><b>R2:</b> “por regra” é vago: há exceções? Ou se retira, ou se escrevem as exceções. Se não se sabem, fica como questão em aberto.</li>
+<li><b>R3:</b> estava na voz passiva e com o sujeito escondido; as frases devem ser afirmativas e na voz ativa [slide 4]. O “email” é um canal (solução); só fica se for uma restrição imposta.</li>
+<li><b>R4:</b> continha dois requisitos de dois atores diferentes. Uma frase, um requisito [slide 4, “multiple requirements”]. “Edição de avaliações” na passiva não diz quem edita.</li></ul>
+<p>(No livro, o Exerc. 7.8 tem a mesma estrutura: retirar a interface “soft colours”, dividir o requisito com dois atores, pôr na afirmativa e retirar “as soon as possible”.)</p>`,
+pk:['Cita “RF não devem mencionar tecnologia”','Cita “uma frase = um requisito”','Cita voz ativa / afirmativa','Cita termos vagos (“por regra”)','Cita vocabulário consistente']}
+]},
+{id:'r-artigos',g:G_REQ,h:'Submissão de artigos: requisitos funcionais e não funcionais',
+src:'Exame 2021/22, Q14 (enunciado real)',
+ctx:`<p>Processo de submissão e revisão de artigos científicos numa revista. Cada pedido é submetido por um dos co-autores e revisto por um revisor indicado pelo editor.</p><ul>
+<li><b>F1:</b> Um dos co-autores preenche, através dum formulário desenvolvido em HTML/CSS, os dados relativos ao artigo (título, resumo, nomes dos autores, respetivas afiliações, etc.) que pretende submeter.</li>
+<li><b>F2:</b> A submissão deve incluir um ficheiro PDF, com um limite máximo de 35 MB, que contém o artigo científico, escrito segundo as regras da revista.</li>
+<li><b>F3:</b> O sistema deve alertar, através dum SMS, o editor para casos de artigos submetidos que tenham uma grande dose de sobreposição (plágio) nos conteúdos com artigos armazenados nos repositórios que foram previamente selecionados. O editor decide se cada artigo identificado com plágio está (ou não) apto a ser revisto.</li>
+<li><b>F4:</b> O sistema deve ser fácil de usar, ter capacidade para ser acedido por 50 utilizadores ao mesmo tempo e disponibilizar um serviço de chat para esclarecimento de problemas técnicos e de dificuldades de utilização.</li></ul>`,
+al:[
+{l:'a',q:'Extrai de cada frase os requisitos funcionais e escreve-os segundo as recomendações das aulas. Indica se cada um é de utilizador ou de sistema.',
+ans:`<ul><li>(U) Como co-autor, quero submeter os dados de um artigo (título, resumo, autores e afiliações), para o propor à revista. <i>[F1, sem HTML/CSS]</i></li>
+<li>(U) Como co-autor, quero anexar à submissão o ficheiro do artigo, para que possa ser revisto. <i>[F2]</i></li>
+<li>(S) O sistema deve rejeitar ficheiros de artigo com mais de 35 MB. <i>[F2; também se pode tratar como restrição]</i></li>
+<li>(S) O sistema deve alertar o editor quando um artigo submetido tem uma sobreposição com artigos dos repositórios selecionados acima de um limiar definido. <i>[F3: “grande dose” é vago, o limiar tem de ser negociado]</i></li>
+<li>(U) Como editor, quero decidir se um artigo identificado com plágio está apto a ser revisto. <i>[F3, segunda frase]</i></li>
+<li>(U) Como utilizador, quero esclarecer problemas técnicos e dificuldades de utilização por chat. <i>[F4: o chat é uma funcionalidade, não uma qualidade]</i></li></ul>`,
+pk:['Requisitos atómicos (F3 e F4 divididos)','Distinção correta utilizador (user story / ator) vs sistema (“O sistema deve…”)','HTML/CSS e SMS fora dos RF','“Grande dose” assinalado como vago','Chat reconhecido como RF dentro de F4']},
+{l:'b',q:'Identifica as características não funcionais descritas nas frases.',
+ans:`<ul><li><b>F1</b>: formulário em HTML/CSS: restrição tecnológica (a retirar, salvo se imposta).</li>
+<li><b>F2</b>: formato PDF e limite de 35 MB: restrições/desempenho (capacidade); regras da revista: restrição organizacional.</li>
+<li><b>F3</b>: alerta por SMS: restrição de canal (operacional).</li>
+<li><b>F4</b>: “fácil de usar”: usabilidade, mas <b>não verificável</b>; reescrita: “um co-autor sem formação deve conseguir submeter um artigo na primeira utilização em menos de 10 min” (valor ilustrativo, a negociar). “50 utilizadores ao mesmo tempo”: desempenho/capacidade, já verificável.</li></ul>`,
+pk:['Restrições tecnológicas identificadas (HTML/CSS, PDF, SMS)','Limite de 35 MB como capacidade / restrição','“Fácil de usar” como usabilidade não verificável, com proposta de critério','50 utilizadores como capacidade/desempenho verificável']}
+]},
+{id:'r-picturas',g:G_REQ,h:'Revisão crítica dos RNF do PictuRAS',
+src:'Cenário de treino baseado no documento de requisitos do PictuRAS (TP2/doc-picturas-requisitos.pdf, secção 6.2). A crítica é minha, com as regras do slide 4 e do guia de requisitos derivados.',
+ctx:`<p>Excertos reais da secção 6.2 (Requisitos Não Funcionais) do documento de requisitos do PictuRAS:</p><ul>
+<li><b>RNF43</b> A aplicação deve aplicar filtros comuns (sem IA) em menos de 5 segundos e filtros baseados em IA em menos de 1 minuto, mantendo uma experiência fluida. <i>Fit criterion: 90 % das operações testadas concluem-se no limite definido.</i></li>
+<li><b>RNF44</b> As fotos, projetos e presets devem ser encriptados em trânsito (TLS 1.2+) e em repouso, acessíveis apenas pelo utilizador autenticado. Devem cumprir RGPD e permitir a revogação de links de partilha.</li>
+<li><b>RNF46</b> Antes de partilhar, o sistema deve verificar se o projeto tem alterações não guardadas.</li>
+<li><b>RNF48</b> Para contas Gratuitas e Anónimas, o sistema mostra permanentemente na interface o número de operações restantes por dia.</li>
+<li><b>RNF53</b> Se a permissão for “Editar”, o sistema deve ter uma estratégia para lidar com edições concorrentes. <i>Fit criterion: o sistema implementa uma estratégia; a estratégia deve ser definida e testada.</i></li></ul>`,
+al:[
+{l:'a',q:'Algum destes requisitos está mal classificado como não funcional? Justifica.',
+ans:`<p>Sim. <b>RNF46</b> e <b>RNF48</b> descrevem comportamento do sistema perante um estímulo (verificar alterações antes de partilhar; mostrar operações restantes): são <b>funcionais</b>. Um RF “caracteriza o comportamento do sistema como resposta a um estímulo” e um RNF é uma restrição sobre “quão atrativo, rápido ou fiável” o sistema é, sem mudar a essência das funcionalidades [slide 2]. A motivação de RNF48 é de usabilidade/transparência, mas o requisito em si é uma funcionalidade.</p>
+<p><b>RNF44</b> mistura: a encriptação e o acesso só autenticado são segurança (NF); “permitir a revogação de links de partilha” é uma funcionalidade (RF).</p>
+<p>Ressalva: “a classificação depende do ponto de vista do observador” [slide 2]. Mas aqui o critério da aula é claro.</p>`,
+pk:['RNF46 identificado como funcional','RNF48 identificado como funcional (motivação de usabilidade não o torna NF)','Revogação de links em RNF44 é funcional','Justifica com as definições do slide 2']},
+{l:'b',q:'Identifica os defeitos de escrita de RNF43, RNF44 e RNF53.',
+ans:`<ul><li><b>RNF43:</b> composto (“e”: filtros sem IA e com IA são dois requisitos); “mantendo uma experiência fluida” é vago e não acrescenta nada verificável; falta a condição (tamanho da imagem, carga).</li>
+<li><b>RNF44:</b> pelo menos cinco requisitos numa frase (trânsito, repouso, acesso, RGPD, revogação); sujeito pouco claro (“devem cumprir” refere-se a quê?).</li>
+<li><b>RNF53:</b> não é verificável: “ter uma estratégia” não diz que resultado se espera; adia a decisão em vez de especificar a necessidade; o fit criterion “definida e testada” passa sempre.</li>
+<li>(Extra) O documento usa o ID <b>RF47</b> para dois requisitos diferentes (“Remoção de Pessoas, Animais e Objetos” e “Listar presets disponíveis”): “um ID nunca se reutiliza” [guia de requisitos derivados].</li></ul>`,
+pk:['RNF43 composto e com termo vago','RNF44 com vários requisitos numa frase','RNF53 não verificável','Usa os 5 testes (atómico, verificável, inequívoco, sem solução, rastreável)']},
+{l:'c',q:'Reescreve RNF43 e RNF53 de forma verificável.',
+ans:`<ul><li><b>RNF43a</b> O sistema deve aplicar um filtro sem IA a uma imagem até 12 MP em menos de 5 s, em pelo menos 90 % das operações.</li>
+<li><b>RNF43b</b> O sistema deve aplicar um filtro com IA a uma imagem até 12 MP em menos de 60 s, em pelo menos 90 % das operações.</li>
+<li><b>RNF53</b> Quando dois utilizadores com permissão “Editar” guardam o mesmo projeto em simultâneo, nenhuma edição guardada deve perder-se sem que o utilizador afetado seja avisado.</li></ul>
+<p>Os 12 MP são um valor ilustrativo: a condição tem de existir, o valor negoceia-se com os stakeholders. Os valores de 5 s, 60 s e 90 % vêm do próprio documento (sondagem de utilizadores).</p>`,
+pk:['RNF43 dividido em dois','Condição de medida (tamanho, carga) acrescentada','Percentil / critério de aceitação explícito','RNF53 descreve o resultado esperado (o quê), não a solução (como)']}
+]},
+/* ---------- PRINCÍPIOS ---------- */
+{id:'p-patos',g:G_PRI,h:'Patos: herança vs composição (o exemplo das aulas)',
+src:'Cenário de treino baseado no slide 10 (Design Patterns, exemplo dos patos)',
+ctx:`<p>Uma aplicação tem uma superclasse <code>Duck</code> com <code>quack()</code>, <code>swim()</code> e <code>display()</code> (abstrato). Para acrescentar o voo, juntou-se <code>fly()</code> à superclasse. Agora:</p><ul><li><code>RubberDuck</code> herda <code>fly()</code>, mas não voa: foi preciso reescrever <code>fly()</code> para não fazer nada e <code>quack()</code> para “squeak”.</li><li><code>DecoyDuck</code> (madeira) não voa nem grasna: reescreveu os dois para não fazer nada.</li><li>Prevê-se a entrada de muitos tipos novos de patos e de comportamentos de voo diferentes (por exemplo, voo a jato).</li></ul>`,
+al:[
+{l:'a',q:'Que problemas resultam de usar herança para reutilizar o comportamento de voo e de grasnar?',
+ans:`<p>Cada subclasse herda um comportamento que pode não ter e tem de o reescrever (fly() vazio). Uma alteração na superclasse propaga-se a todas as subclasses, mesmo às que não a deviam ter. O comportamento fica duplicado entre subclasses que voam da mesma maneira, e não se pode mudar o comportamento em tempo de execução. Cada novo tipo de pato obriga a verificar e possivelmente reescrever fly() e quack(). “O uso de herança para reutilização não foi bom para a manutenção” [slide 10].</p>`,
+pk:['Subclasses herdam comportamento indevido (overrides vazios)','Alterações na superclasse propagam-se a todos','Duplicação entre subclasses','Comportamento fixo em tempo de compilação','Má manutenibilidade']},
+{l:'b',q:'Que princípios de conceção estão em causa?',
+ans:`<ul><li><b>Identificar os aspetos que variam e separá-los do que se mantém</b>: voar e grasnar variam entre patos; nadar e mostrar não.</li>
+<li><b>Programar para uma interface, não para a implementação</b>: o pato deve depender de um <code>FlyBehavior</code>, não de uma implementação concreta.</li>
+<li><b>Preferir composição a herança</b>: o pato <i>tem</i> um comportamento de voo, em vez de <i>ser</i> algo que voa.</li>
+<li><b>Aberto-fechado</b>: acrescentar o voo a jato não deve obrigar a modificar as classes de patos existentes.</li>
+<li>Em termos gerais: <b>coesão</b> (cada classe de comportamento faz uma coisa) e <b>baixo acoplamento</b> entre o pato e o algoritmo de voo [slide 7].</li></ul>`,
+pk:['Identificar o que varia','Programar para interface','Composição em vez de herança','Aberto-fechado','Liga a coesão/acoplamento']},
+{l:'c',q:'Propõe uma solução e explica como respeita esses princípios.',
+ans:`<p>Aplicar o <b>Strategy</b>: interfaces <code>FlyBehavior.fly()</code> e <code>QuackBehavior.quack()</code>; implementações <code>FlyWithWings</code>, <code>FlyNoWay</code>, <code>Quack</code>, <code>Squeak</code>, <code>MuteQuack</code>. <code>Duck</code> guarda referências às interfaces e delega: <code>performFly()</code> chama <code>flyBehavior.fly()</code>. Um setter permite trocar o comportamento em tempo de execução.</p>
+<p>O voo a jato é uma nova classe <code>FlyRocketPowered</code>, sem tocar em <code>Duck</code> nem nas subclasses (aberto-fechado). Os comportamentos podem ser reutilizados por outras classes que não sejam patos. Custo: mais classes e uma indireção por chamada.</p>`,
+pk:['Interfaces de comportamento + implementações concretas','Duck delega (composição)','Troca em tempo de execução','Novo comportamento sem alterar código existente','Refere o custo (mais classes)']}
+]},
+{id:'p-video',g:G_PRI,h:'O serviço de vídeo do PictuRAS e os princípios de conceção',
+src:'Cenário de treino baseado no Exercício 6, nas diretrizes da Fase 2 e no slide 12 (Refactoring)',
+ctx:`<p>No PictuRAS, as ferramentas de imagem são microserviços independentes (um por ferramenta). O vídeo foi acrescentado no MVP da Fase 1: <b>todos os efeitos de vídeo, a legendagem automática e a extração de fotogramas estão num único serviço</b>, <code>video_tool</code>, que recebe numa só mensagem o pipeline completo. O serviço <code>projects</code> faz a orquestração: valida vídeos, aplica limites por perfil, despacha os trabalhos e ramifica entre imagem e vídeo. Na Fase 2 só se pode fazer <b>refactoring</b>, sem funcionalidades novas.</p>`,
+al:[
+{l:'a',q:'Que princípios de conceção estão em tensão nesta solução? Aponta onde.',
+ans:`<ul><li><b>Coesão:</b> o <code>video_tool</code> junta efeitos, reconhecimento de fala e extração de fotogramas: responsabilidades com recursos e ritmos de mudança diferentes no mesmo módulo.</li>
+<li><b>Decomposição e modularização:</b> no caminho das imagens a decomposição é “um serviço por ferramenta”; no vídeo não, o que contraria o padrão global.</li>
+<li><b>Separação de preocupações:</b> o <code>projects</code> mistura orquestração, regras de negócio (limites por perfil) e ramificação por tipo de media.</li>
+<li><b>Acoplamento:</b> qualquer alteração a um efeito obriga a reconstruir e reimplantar o serviço inteiro; uma legendagem lenta atrasa todos os outros trabalhos de vídeo.</li></ul>
+<p>Mas há uma razão de desenho: decodificar e codificar o vídeo uma só vez, e não haver saídas parciais em caso de falha [Ex. 6]. Não é um erro, é um trade-off.</p>`,
+pk:['Baixa coesão do video_tool','Modularização diferente do caminho de imagens','Separação de preocupações no projects','Acoplamento (deploy conjunto, legendagem bloqueia)','Reconhece o benefício (decode/encode uma vez)']},
+{l:'b',q:'O que distingue refactoring de acrescentar funcionalidades, e que cuidados exige aqui?',
+ans:`<p>Refactoring altera a estrutura interna sem alterar o comportamento externo, em pequenos passos [slide 12]. A Fase 2 exige preservar o comportamento funcional, incluindo as regras sem requisito explícito (por exemplo, a extração de fotogramas é sempre o último passo do pipeline) [diretrizes].</p>
+<p>Cuidados: antes de começar, ter uma bateria de testes de regressão que verifiquem o próprio comportamento (imagem e vídeo) [slide 12]; medir antes de mudar (baseline); mudar em passos pequenos e voltar a testar.</p>`,
+pk:['Definição: estrutura muda, comportamento externo não','Pequenos passos','Testes de regressão antes de começar','Preservar regras implícitas (fotogramas no fim)','Medir antes de mudar']},
+{l:'c',q:'Que “bad smells” do slide 12 reconheces e que refactorings aplicarias?',
+ans:`<ul><li><b>Classe com baixa coesão / rotina demasiado longa</b> (o worker que faz tudo): <i>Extract Class</i> / <i>Extract Method</i> por efeito.</li>
+<li><b>Case statements alterados em paralelo</b> (ramificação imagem/vídeo em vários sítios): substituir a condição por polimorfismo, por exemplo um Strategy por tipo de media.</li>
+<li><b>Alterações que exigem modificações paralelas em várias classes</b> (change preventers): reunir a lógica de cada efeito num só módulo.</li>
+<li><b>Rotina que usa mais dados de outra classe do que da sua</b>: <i>Move Method</i> para onde estão os dados.</li></ul>
+<p>Ao nível da arquitetura, o equivalente é dividir o <code>video_tool</code> em serviços por efeito (como nas imagens) ou isolar a legendagem numa fila dedicada.</p>`,
+pk:['Pelo menos 2 smells com nome do slide 12','Refactorings concretos (Extract Method/Class, Move Method)','Liga a condicional repetida a polimorfismo / Strategy','Passa do código à arquitetura']}
+]},
+/* ---------- PADRÕES ---------- */
+{id:'s-export',g:G_PAD,h:'Strategy: exportação de imagens no PictuRAS',
+src:'Cenário de treino baseado no Exercício 8 (Strategy) e nos slides do padrão Strategy das PL',
+ctx:`<p>O PictuRAS exporta imagens em JPEG (com perdas, sem transparência: fundo branco; <code>qualidade</code> 1–100; até 65 535 px), PNG (sem perdas, preserva transparência; <code>nivelCompressao</code> 0–9) e WebP (preserva transparência; <code>qualidade</code> 1–100; até 16 383 px). A primeira versão do exportador tinha tudo numa classe, com um grande <code>if/else</code> sobre o formato. O utilizador escolhe o formato e pode mudá-lo entre exportações sem reiniciar. O exportador é partilhado por vários pedidos em simultâneo, e a troca de algoritmo não pode afetar uma exportação em curso.</p>`,
+al:[
+{l:'a',q:'Que problemas tinha a primeira versão e porque é que o Strategy é adequado?',
+ans:`<p>Problemas [Ex. 8; slides Strategy]: <b>classe monolítica</b> (coordenação misturada com detalhes de cada codificação); <b>risco de regressão</b> (alterar um formato pode quebrar outro, partilham código e testes); <b>extensão custosa</b> (cada formato novo obriga a modificar código testado); <b>testes difíceis</b> (não se testa um algoritmo isolado).</p>
+<p>O Strategy “coloca cada variante de um algoritmo numa classe própria e permite trocá-las em tempo de execução” através de uma interface comum. Aqui há exatamente uma família de algoritmos intermutáveis (formatos), escolhidos em tempo de execução pelo utilizador, e novos formatos previsíveis.</p>`,
+pk:['Monolítica','Regressão','Extensão custosa / viola aberto-fechado','Testabilidade','Liga ao problema: família de algoritmos trocável em runtime']},
+{l:'b',q:'Descreve a estrutura da solução: papéis, quem escolhe o algoritmo e como se troca.',
+ans:`<ul><li><b>Estratégia:</b> interface <code>AlgoritmoExportacao</code> com <code>exportar(Imagem): ImagemExportada</code>.</li>
+<li><b>Estratégias concretas:</b> <code>ExportacaoJPEG</code>, <code>ExportacaoPNG</code>, <code>ExportacaoWebP</code>.</li>
+<li><b>Contexto:</b> o <code>Exportador</code>, que guarda uma referência vista apenas como <code>AlgoritmoExportacao</code> e delega nela; não conhece as classes concretas.</li>
+<li><b>Cliente:</b> o código da interface, que cria a estratégia correspondente ao formato escolhido e a entrega com <code>setAlgoritmo(…)</code>. “O Contexto não escolhe o algoritmo. Quem o escolhe é o cliente” [slides].</li></ul>
+<p>Troca: o cliente chama <code>setAlgoritmo(estB)</code>; a chamada seguinte é delegada em <code>estB</code> sem alterar o Exportador. Para não afetar uma exportação em curso, cada pedido lê a referência uma vez no início e usa-a até ao fim (ou o algoritmo é passado com o pedido).</p>`,
+pk:['Interface + concretas + contexto + cliente nomeados','O cliente escolhe, o contexto delega','Contexto só conhece a interface','Troca com setAlgoritmo, sem alterar o contexto','Trata a troca durante uma exportação em curso']},
+{l:'c',q:'Onde devem ficar os parâmetros (qualidade, nivelCompressao)? Analisa as opções, considerando os pedidos em paralelo.',
+ans:`<p>Três opções [slides Strategy, “dados da estratégia”]:</p><ul>
+<li><b>Argumentos do método</b> <code>exportar(imagem, opcoes)</code>: as estratégias não guardam estado e podem ser partilhadas; mas a interface tem de servir todas as variantes (opções genéricas).</li>
+<li><b>Construtor</b> <code>new ExportacaoJPEG(80)</code>: cada variante tem os seus parâmetros; mas a estratégia guarda estado e pode não ser partilhável entre pedidos em paralelo.</li>
+<li><b>Contexto como argumento</b> <code>exportar(contexto)</code>: flexível, mas acopla a estratégia ao exportador.</li></ul>
+<p><b>Decisão:</b> parâmetros no construtor e estratégias <b>imutáveis</b> (sem setters): cada uma valida os seus intervalos ao ser criada, e como o estado nunca muda pode ser partilhada em paralelo. Rejeito o contexto como argumento por causa do acoplamento. (A ressalva da imutabilidade é minha; os slides só dizem que guardar estado “pode” impedir a partilha.)</p>`,
+pk:['As três opções com vantagem e custo','Liga o estado à concorrência','Decisão justificada','Rejeita uma alternativa com razão']},
+{l:'d',q:'Alteração de requisitos: “deve existir uma exportação JPEG com tamanho máximo em KB; o algoritmo reduz a qualidade passo a passo até caber”. O que muda e o que fica igual?',
+ans:`<p><b>Muda:</b> acrescenta-se uma estratégia nova, <code>ExportacaoJPEGTamanhoMaximo(limiteKB)</code>, que repete a codificação baixando a qualidade até o tamanho caber (ou devolve erro de exportação se nem com qualidade 1 cabe). Acrescentam-se testes para ela.</p>
+<p><b>Fica igual:</b> a interface <code>AlgoritmoExportacao</code>, o <code>Exportador</code> e as outras estratégias. É precisamente o benefício do padrão: estender sem modificar código testado (aberto-fechado). Só mudaria a interface se o limite tivesse de vir em cada chamada e as opções genéricas não o comportassem.</p>`,
+pk:['Nova estratégia, não um if novo','Interface e contexto não mudam','Caso-limite (não cabe → erro, sem ficheiro parcial)','Testes novos','Liga ao aberto-fechado']},
+{l:'e',q:'Onde é que o Strategy falha ou não compensa? Indica uma alternativa que considerarias.',
+ans:`<ul><li><b>Poucas variantes estáveis:</b> se só houvesse dois formatos sem previsão de mudança, o padrão acrescenta classes e indireção sem ganho; um <code>if</code> simples bastava.</li>
+<li><b>Dados heterogéneos:</b> a interface comum tem de servir todas as variantes; se cada uma precisa de dados muito diferentes, ou a interface incha ou se cai no “contexto como argumento” e no acoplamento [slides].</li>
+<li><b>O cliente tem de conhecer as estratégias</b> para escolher a certa.</li>
+<li><b>Estratégias com estado mutável</b> partilhadas em paralelo dão interferência entre pedidos.</li></ul>
+<p>Alternativas referidas no Ex. 8: herança com <b>Template Method</b> (variação fixa em tempo de compilação), <b>funções passadas como argumento</b> (mais leve), <b>registo de algoritmos por nome</b> (o cliente pede “webp” e o registo devolve a estratégia).</p>`,
+pk:['Pelo menos 2 situações em que falha','Ligadas ao caso concreto','Uma alternativa com justificação']}
+],inc:'As alternativas (Template Method, State, funções) só são nomeadas no Ex. 8; a sua explicação e o ponto “o cliente tem de conhecer as estratégias” não estão nos slides da UC.'},
+{id:'o-filtros',g:G_PAD,h:'Observer: disponibilidade de novos filtros no PictuRAS',
+src:'Cenário de treino baseado no Exercício 9 (Observer) e nos slides do padrão Observer das PL',
+ctx:`<p>O PictuRAS permite registar novos filtros durante a execução. Vários componentes (a interface, um catálogo, um serviço de notificações) querem saber quando ficam disponíveis filtros relevantes para eles. A solução deve permitir: registar filtros sem reiniciar; subscrever e deixar de receber notificações; notificar só os subscritores interessados na categoria do filtro; evitar notificações duplicadas para a mesma subscrição; e garantir que uma falha num subscritor não impede os restantes de serem notificados.</p>`,
+al:[
+{l:'a',q:'Justifica o uso do Observer e mapeia os papéis do padrão para este caso.',
+ans:`<p>O Observer “define uma relação um-para-muitos: quando um objeto muda de estado, notifica automaticamente os objetos que dependem dessa mudança” [slides]. Aqui há uma fonte (o registo de filtros) e vários interessados que variam e podem aparecer depois.</p>
+<ul><li><b>Subject:</b> <code>RegistoFiltros</code>, com <code>attach</code>, <code>detach</code>, <code>notify</code> e <code>registar(filtro)</code>.</li>
+<li><b>Observer:</b> interface <code>OuvinteFiltros.update(evento)</code>.</li>
+<li><b>ConcreteObservers:</b> <code>InterfaceUtilizador</code>, <code>Catalogo</code>, <code>ServicoNotificacoes</code>.</li>
+<li><b>Cliente:</b> liga-os no arranque, subscrevendo cada observador.</li></ul>
+<p>Ganho: o registo não conhece as classes concretas, só o contrato <code>Observer</code>; um interessado novo entra sem alterar o registo (baixo acoplamento, aberto-fechado).</p>`,
+pk:['Relação um-para-muitos','Papéis mapeados com nomes do caso','Subject só conhece a interface Observer','Novos observadores sem alterar o subject']},
+{l:'b',q:'Os dados do filtro seguem na notificação ou são consultados pelo subscritor? Analisa e decide.',
+ans:`<p>Três variantes [slides Observer, “parâmetros de update()”]:</p><ul>
+<li><b>Pull</b> <code>update()</code>: o observador consulta com <code>getEstado()</code>. O subject não conhece as necessidades dos observadores; mas há consultas extra e o valor lido pode já não ser o que disparou a notificação.</li>
+<li><b>Push com valor</b>: simples quando todos precisam do mesmo dado; o subject tem de saber o que enviar.</li>
+<li><b>Push com objeto de evento</b> <code>update(FiltroRegistado e)</code> com id, nome, categoria e timestamp: adequado quando há vários tipos de alteração e cada observador filtra; custo: definir e manter os eventos.</li></ul>
+<p><b>Decisão:</b> push com evento. A filtragem por categoria precisa da categoria no momento da notificação, e evita que o subscritor leia um estado já alterado por um segundo registo.</p>`,
+pk:['Pull, push simples e push com evento','Custo de cada um (dado desatualizado no pull)','Decisão ligada à filtragem por categoria']},
+{l:'c',q:'Como garantes os requisitos de robustez: subscrição por categoria, cancelamento, duplicados e falha de um subscritor?',
+ans:`<ul><li><b>Por categoria:</b> o subject guarda um mapa <code>categoria → conjunto de subscrições</code>; <code>notify</code> só percorre o conjunto da categoria do filtro.</li>
+<li><b>Cancelamento:</b> <code>attach</code> devolve um identificador de subscrição; <code>detach(id)</code> remove-a.</li>
+<li><b>Duplicados:</b> usar um conjunto, ou verificar antes de acrescentar: a mesma subscrição (observador, categoria) não é registada duas vezes, por isso não há notificação duplicada.</li>
+<li><b>Falha de um subscritor:</b> cada <code>update</code> é chamado dentro de um try/catch; a exceção é registada e o ciclo continua para os restantes.</li></ul>
+<p>Testes (Ex. 9): interessado notificado; não interessado não notificado; cancelamento; subscrição repetida; falha de um subscritor sem afetar os outros.</p>`,
+pk:['Mapa por categoria','Id de subscrição para cancelar','Conjunto contra duplicados','Isolamento de exceções por observador','Testes correspondentes']},
+{l:'d',q:'Alteração de requisitos: “um subscritor pode estar interessado em várias categorias e cancelar só uma, sem perder as outras”. O que muda?',
+ans:`<p>A subscrição passa a ser o par (observador, categoria), com o seu próprio identificador; o cancelamento é por esse par. Mudam a estrutura das subscrições e o contrato de <code>attach</code>/<code>detach</code>. O fluxo de notificação, a interface <code>Observer</code> e os observadores concretos ficam iguais. Testes novos: subscrever A e B, cancelar A, um filtro de B continua a chegar.</p>`,
+pk:['Subscrição identificada por (observador, categoria)','O que muda: subscrições, attach/detach','O que fica: notify e interface Observer','Teste da alteração']},
+{l:'e',q:'Onde é que o Observer falha ou exige cuidado?',
+ans:`<ul><li><b>Pull com dados desatualizados:</b> o valor consultado pode já não ser o que disparou a notificação [slides].</li>
+<li><b>Notificação síncrona:</b> um observador lento atrasa todos os seguintes e o próprio registo; pode exigir notificação assíncrona (fila).</li>
+<li><b>Observadores esquecidos</b> (sem <code>detach</code>): continuam a receber notificações e não são libertados da memória.</li>
+<li><b>Ordem de notificação</b> não deve ser assumida pelos observadores.</li>
+<li><b>Cascatas:</b> um observador que altera o subject dentro de <code>update</code> gera novas notificações.</li>
+<li><b>Exceções</b> não tratadas num observador cortam a notificação dos restantes (daí o requisito do Ex. 9).</li></ul>`,
+pk:['Pelo menos 3 riscos','Ligados ao caso (UI, catálogo, notificações)','Uma mitigação para cada']}
+],inc:'Os riscos da alínea e), exceto o pull com dados desatualizados e as exceções (Ex. 9), vêm de conhecimento geral sobre o padrão, não dos slides da UC.'},
+{id:'c-api',g:G_PAD,h:'Circuit Breaker: API externa de análise de vídeo',
+src:'Cenário de treino baseado no Exercício 10 (Circuit Breaker) e nos slides do padrão Circuit Breaker das PL',
+ctx:`<p>O PictuRAS usa uma API externa (de um fornecedor terceiro) para analisar vídeos: <code>transcrever(videoId)</code> (lenta: segundos a dezenas de segundos) e <code>contarPessoas(videoId)</code> (alguns segundos; 0 é uma resposta válida). A API pode ficar indisponível por manutenção, sobrecarga, rede ou problemas do fornecedor. Vários utilizadores submetem vídeos em simultâneo. O chamador usa <code>call(operacao, fallback)</code> e recebe um <code>Resultado&lt;T&gt;</code> com o valor e a origem (API ou FALLBACK).</p>`,
+al:[
+{l:'a',q:'Que problemas surgem sem proteção e como os resolve o Circuit Breaker?',
+ans:`<p>Sem proteção [Ex. 10; slides CB]: <b>espera acumulada</b> (cada chamada bloqueia uma thread durante todo o timeout); <b>esgotamento de recursos</b> (threads e ligações presas, até pedidos que não dependem da API deixam de ser atendidos); <b>falha em cadeia</b> (o PictuRAS fica lento e arrasta quem depende dele); <b>degradação da experiência</b>; <b>desperdício</b> (continuar a chamar uma API em baixo).</p>
+<p>O Circuit Breaker é um intermediário que envolve a chamada, mantém um estado e, conforme esse estado, executa a operação ou devolve de imediato um fallback. Depois de falhas repetidas deixa de chamar a API durante um período, o que liberta recursos, dá tempo ao fornecedor para recuperar e responde logo ao utilizador.</p>`,
+pk:['Cascata','Esgotamento de recursos','Espera / experiência degradada','Intermediário com estado que decide se a chamada avança','Fallback imediato']},
+{l:'b',q:'Descreve os estados e as transições, e o papel de cada parâmetro.',
+ans:`<ul><li><b>CLOSED:</b> as chamadas passam; cada falha incrementa <code>failureCount</code>; ao atingir <code>failureThreshold</code> passa a OPEN.</li>
+<li><b>OPEN:</b> as chamadas são rejeitadas de imediato e usa-se o fallback; não há pedidos à API durante o <code>timeout</code>.</li>
+<li><b>HALF_OPEN:</b> depois do timeout deixa passar chamadas de teste; ao atingir <code>successThreshold</code> sucessos volta a CLOSED; uma falha volta a OPEN.</li></ul>
+<p><b>Parâmetros</b> [slides]: <code>failureThreshold</code> baixo reage cedo mas abre por falhas isoladas; <code>timeout</code> alto dá mais tempo à API mas atrasa a retoma; <code>successThreshold</code> alto dá mais cautela antes de fechar; <code>requestTimeout</code> limita cada chamada: sem ele, uma falha lenta nunca conta como falha.</p>`,
+pk:['Três estados corretos','Transições com as condições','Falha em HALF_OPEN → OPEN','Trade-off de cada parâmetro','requestTimeout como condição para detetar falhas lentas']},
+{l:'c',q:'O que conta como falha do serviço? Justifica o caso do HTTP 400/404.',
+ans:`<p><b>Conta:</b> sem resposta dentro do <code>requestTimeout</code>; HTTP 500/503; erro de ligação (recusada, DNS). <b>Não conta:</b> resposta lenta mas dentro do limite (é sucesso); <b>HTTP 400/404</b> (vídeo inexistente ou formato inválido).</p>
+<p>No 4xx a API respondeu e está saudável: o erro é do pedido. Por isso o erro chega ao chamador <b>sem fallback e sem alterar o circuito</b> [Ex. 10]. Se contasse como falha, um utilizador com pedidos inválidos podia abrir o circuito e cortar a API a todos; e o fallback esconderia um erro que o chamador tem de corrigir.</p>`,
+pk:['Lista correta do que conta e não conta','4xx sem fallback e sem mexer no circuito','Justificação: a API está saudável, o erro é do pedido','Consequência de contar 4xx (abrir o circuito para todos)']},
+{l:'d',q:'Propõe um fallback para cada operação e justifica.',
+ans:`<ul><li><b>transcrever:</b> não devolver uma transcrição vazia, que se confunde com um vídeo sem fala. Devolver a transcrição em cache se o vídeo já tiver sido processado; senão, um resultado “indisponível” e guardar o pedido para repetir mais tarde.</li>
+<li><b>contarPessoas:</b> não devolver 0, que é uma resposta válida (“ninguém no vídeo”) e enganaria o chamador. Devolver “desconhecido” (por exemplo <code>Optional.empty</code>) ou a última contagem em cache.</li></ul>
+<p>Em ambos: o fallback é <b>imediato</b>, <b>não chama a API</b>, e o <code>Resultado</code> leva a origem FALLBACK, para o chamador distinguir dados reais de alternativos [Ex. 10].</p>`,
+pk:['Rejeita vazio / 0 porque são respostas válidas','Cache ou “desconhecido”','Fallback imediato e sem chamar a API','Origem FALLBACK visível ao chamador']},
+{l:'e',q:'Um circuito para a API toda ou um por operação? E que limites tem o padrão?',
+ans:`<p><b>Um por operação.</b> As latências são muito diferentes: um <code>requestTimeout</code> adequado a <code>transcrever</code> é demasiado longo para <code>contarPessoas</code>. Além disso, a falha de uma operação não deve bloquear a outra (é a alteração de requisitos do Ex. 10). Custo: mais estado e mais configuração.</p>
+<p><b>Limites:</b> o Circuit Breaker não resolve a falha, só a contém; com parâmetros mal escolhidos abre sem necessidade ou tarde demais; com pedidos em paralelo, o estado tem de ser atualizado de forma atómica e o número de chamadas de teste em HALF_OPEN tem de ser limitado; o tempo deve ser injetável para testar as transições. Para falhas transitórias e isoladas, um <i>Retry</i> com espera pode ser mais adequado; para isolar recursos, um <i>Bulkhead</i>; os três combinam-se.</p>`,
+pk:['Decisão (um por operação) justificada pelas latências e pelo isolamento','Custo da decisão','Concorrência em HALF_OPEN / estado atómico','Pelo menos 1 limite do padrão','Compara com Retry / Bulkhead / Timeout']}
+],inc:'Retry, Bulkhead e Timeout só são nomeados no Ex. 10; a sua explicação não está nos slides da UC.'},
+/* ---------- ARQUITETURA / TRADE-OFFS ---------- */
+{id:'t-video',g:G_ARQ,h:'Microserviços: o processamento de vídeo do PictuRAS',
+src:'Cenário de treino baseado no Exercício 6 (blocos 1 e 2), no documento de apoio de padrões arquiteturais e nas diretrizes da Fase 2',
+ctx:`<p>O PictuRAS é uma arquitetura de microserviços: uma entrada única (Nginx como reverse proxy e um API Gateway), serviços com base de dados própria, comunicação assíncrona por RabbitMQ (uma fila por ferramenta), orquestração no serviço <code>projects</code> e implantação com Docker Compose. Cada ferramenta de imagem é um microserviço. No vídeo há um único serviço, <code>video_tool</code>, com um <b>consumidor único</b> (<code>prefetch_count=1</code>, sem réplicas) que recebe o pipeline completo numa mensagem. Na base: os recursos são fixos; o processamento de vários vídeos tende a ser serializado; uma legendagem (reconhecimento de fala em CPU) ocupa o serviço e atrasa todos os outros trabalhos de vídeo.</p>`,
+al:[
+{l:'a',q:'Identifica o padrão global e o padrão do processamento de vídeo. O vídeo segue ou afasta-se do global?',
+ans:`<p><b>Global:</b> microserviços com API Gateway (entrada única), event-driven sobre RabbitMQ (filas), orquestração central no <code>projects</code>; dentro de cada serviço, camadas (rotas → controladores → modelos). As ferramentas de imagem formam um <b>pipeline distribuído</b>: um serviço por filtro (pipes and filters).</p>
+<p><b>Vídeo:</b> um <b>pipeline monolith</b> dentro da arquitetura de microserviços: um único worker sobre uma fila, com o pipeline inteiro numa só mensagem. <b>Afasta-se</b> do global, que decompõe por ferramenta. Pode ser uma escolha justificada (eficiência) ou uma fragilidade (modularidade, elasticidade); em qualquer dos casos tem de ser fundamentado [documento de apoio].</p>`,
+pk:['Global: microserviços + gateway + filas + orquestração','Imagens: um serviço por ferramenta','Vídeo: worker único / pipeline monolith','Afasta-se do global, e diz porquê']},
+{l:'b',q:'Quais os benefícios e as fragilidades do padrão atual do vídeo, classificados pela ISO/IEC 25010?',
+ans:`<p><b>Benefícios:</b> decodificar e codificar o vídeo uma só vez (<i>eficiência de desempenho — comportamento temporal, utilização de recursos</i>); não há saídas parciais em caso de falha (<i>fiabilidade</i>); implantação simples.</p>
+<p><b>Fragilidades:</b> vídeos processados um de cada vez e legendagem a bloquear os outros (<i>eficiência de desempenho — capacidade/elasticidade</i>); todos os efeitos no mesmo serviço (<i>manutenibilidade — modularidade, modificabilidade</i>); um único worker é um ponto único de falha do vídeo (<i>fiabilidade — disponibilidade</i>); recursos fixos.</p>`,
+pk:['Pelo menos 2 benefícios','Pelo menos 3 fragilidades','Classificação ISO 25010 (característica + subcaracterística)','Factos separados de hipóteses']},
+{l:'c',q:'Compara duas alternativas e diz se mantêm ou alteram o padrão global.',
+ans:`<div class="scroll"><table><thead><tr><th></th><th>Um microserviço por efeito de vídeo</th><th>Competing consumers / filas por tipo</th></tr></thead><tbody>
+<tr><td>Padrão global</td><td>Mantém (como as imagens)</td><td>Mantém</td></tr>
+<tr><td>Ganha</td><td>Modularidade e modificabilidade; escalar só o efeito pesado</td><td>Elasticidade e capacidade (réplicas do worker); legendagem numa fila dedicada deixa de bloquear o resto</td></tr>
+<tr><td>Perde</td><td>Desempenho: decodificar/codificar em cada estágio e transferir ficheiros grandes entre serviços; risco de saídas parciais</td><td>Não melhora a modularidade; exige armazenamento partilhado e progresso por trabalho</td></tr>
+<tr><td>Custo de migração</td><td>Alto</td><td>Baixo</td></tr></tbody></table></div>
+<p>Escolheria competing consumers com fila dedicada à legendagem se o RNF a melhorar for a elasticidade; o microserviço por efeito se for a modularidade.</p>`,
+pk:['Duas alternativas concretas','Mantém/altera o padrão global','Ganhos e perdas em RNF','Custo/risco de migração','Escolha condicionada ao RNF prioritário']},
+{l:'d',q:'Escreve o RNF de elasticidade de forma verificável e diz como o medirias.',
+ans:`<p><b>RNF:</b> “Com cinco projetos submetidos em simultâneo, cada um com um vídeo de 1 min em 1080p e um deles com legendagem automática, o último resultado deve estar disponível em ≤ X s, e a legendagem não deve atrasar os outros trabalhos mais de Y s.”</p>
+<p><b>Escala:</b> tempo até conclusão (s). <b>Método:</b> cenário e carga fixos, mesmo ambiente (Docker Compose na mesma máquina), timestamps nos logs ou script de carga. <b>Valores:</b> X e Y fixam-se só depois da <b>medição inicial (baseline)</b>; medir antes de mudar, repetir no fim nas mesmas condições [diretrizes].</p>`,
+pk:['Requisito com condição, carga e medida','Escala com unidade','Método reprodutível','Valores-alvo depois da baseline']},
+{l:'e',q:'Que pré-requisitos e efeitos colaterais tem a melhoria sobre os outros RNF?',
+ans:`<ul><li>Mais réplicas ou mais serviços aumentam o consumo de recursos e o custo (<i>trade-off custo/desempenho</i>, slide 9).</li>
+<li>Mais intermediários e saltos entre serviços melhoram a modificabilidade mas aumentam a latência (<i>trade-off modificabilidade/desempenho</i>, slide 9).</li>
+<li>Workers replicados exigem que o progresso e o cancelamento deixem de depender de um único processo: é um pré-requisito para a usabilidade “trabalho em segundo plano”.</li>
+<li>Mais superfície entre serviços pode exigir reforçar a segurança interna (os serviços confiam uns nos outros sem verificação).</li>
+<li>Preservação funcional: testes de regressão (imagem e vídeo), incluindo a regra “fotogramas sempre no fim”.</li></ul>`,
+pk:['Custo/desempenho','Modificabilidade/desempenho (intermediários)','Pelo menos um pré-requisito','Segurança ou usabilidade afetadas','Testes de regressão']}
+]},
+{id:'t-hotel',g:G_ARQ,h:'Hotel: microserviços, camadas e Observer',
+src:'Prova 2023/24, Q7 c), d) e e), adaptada (no original, a alínea e) pedia diagramas UML)',
+ctx:`<p>Continuação do sistema de reservas do hotel:</p><ul>
+<li><b>F6:</b> O sistema deve ser desenvolvido numa arquitetura de micro-serviços para facilitar a sua manutenção.</li>
+<li><b>F7:</b> O sistema deve notificar o cliente sempre com 48h de antecedência em relação a uma reserva realizada para que o cliente a possa confirmar.</li>
+<li><b>F8:</b> Caso uma reserva para um determinado tipo de quarto não seja confirmada, o sistema deverá notificar todos os clientes que demonstraram interesse nesse tipo de quarto para as mesmas datas da reserva.</li></ul>`,
+al:[
+{l:'a',q:'Para além da manutenção, discute três aspetos/características que resultam da adoção da arquitetura de microserviços referida em F6.',
+ans:`<ul><li><b>Escalabilidade independente:</b> pode escalar-se só o serviço de reservas na época alta, sem replicar o resto. Custo: mais recursos e operação.</li>
+<li><b>Isolamento de falhas e disponibilidade:</b> a falha do serviço de sugestões (F3) não tem de derrubar as reservas. Mas, sem proteção, as falhas propagam-se em cascata (motivação do Circuit Breaker).</li>
+<li><b>Dados distribuídos:</b> cada serviço com a sua base de dados; criar a reserva e confirmar o pagamento deixam de estar numa só transação, e a consistência fica mais difícil.</li>
+<li><b>Latência e complexidade operacional:</b> as chamadas passam a ser pela rede; é preciso monitorizar, versionar contratos e implantar muitos serviços.</li></ul>
+<p>Nota crítica: F6 é uma decisão de desenho escrita como requisito. A necessidade real é um RNF de manutenibilidade; a arquitetura é uma das soluções possíveis [slide 4, “design”].</p>`,
+pk:['Três aspetos com nome claro','Cada um com vantagem e custo','Ligados ao hotel','Nota: F6 é desenho, não requisito']},
+{l:'b',q:'Indica três argumentos válidos para a arquitetura ser alterada para “layered” (não distribuída).',
+ans:`<ol><li><b>Dimensão e carga modestas:</b> um sistema de reservas de um hotel raramente precisa de escalar partes de forma independente; os microserviços trazem complexidade sem retorno (“a arquitetura deve ser proporcional ao risco”, slides 7–8).</li>
+<li><b>Consistência transacional simples:</b> numa só base de dados, a reserva e a validação do cartão ficam numa transação [tática “transações”, slide 9].</li>
+<li><b>Menor latência e operação mais simples:</b> chamadas locais em vez de rede; uma unidade de implantação; menos custo para uma equipa pequena.</li></ol>
+<p>E a manutenção continua a ser servida: o estilo em camadas promove modificabilidade, portabilidade e reutilização [slide 11].</p>`,
+pk:['Três argumentos distintos','Pelo menos um sobre consistência ou latência','Liga a camadas → modificabilidade [slide 11]','Proporcionalidade ao risco']},
+{l:'c',q:'Conceptualiza uma solução para F7–F8 com o padrão Observer: classes, métodos e fluxo. O Observer serve para as duas?',
+ans:`<p><b>F8 encaixa bem:</b></p><ul>
+<li><b>Subject:</b> <code>DisponibilidadeTipoQuarto</code> (um por tipo de quarto e período), com <code>attach(ClienteInteressado)</code>, <code>detach(…)</code>, <code>notify()</code> e <code>libertarReserva(reserva)</code>.</li>
+<li><b>Observer:</b> interface <code>InteressadoQuarto.update(QuartoLibertado e)</code>, com o evento a levar o tipo de quarto e as datas (push com evento).</li>
+<li><b>ConcreteObserver:</b> <code>ClienteInteressado</code> (com email/telefone), que reage enviando a notificação.</li></ul>
+<p>Fluxo: o cliente demonstra interesse → <code>attach</code>. Uma reserva não é confirmada → <code>libertarReserva</code> → <code>notify()</code> percorre a lista → cada interessado recebe <code>update(e)</code>.</p>
+<p><b>F7 encaixa mal:</b> o gatilho é o tempo (48 h antes), não uma mudança de estado de um objeto observado. É melhor um agendador que, a cada período, procura as reservas a 48 h e notifica o cliente da reserva (só um destinatário, que é conhecido). Forçar o Observer seria pôr um “relógio” como subject, sem ganho.</p>`,
+pk:['Papéis do Observer para F8 com nomes do domínio','Assinaturas update/attach/detach/notify','Fluxo de subscrição e de notificação','Análise crítica: F7 é por tempo, Observer não é natural']}
+],inc:'A posição de que F7 não se presta ao Observer é análise minha; o enunciado original pedia o Observer para F7–F8 em conjunto.'},
+{id:'t-fase2',g:G_ARQ,h:'Escolher e justificar dois RNF a melhorar no PictuRAS',
+src:'Cenário de treino baseado nas diretrizes da Fase 2 (ideias indicativas da equipa docente) e no Exercício 6, bloco 2',
+ctx:`<p>Fragilidades da solução de base identificadas pela equipa docente:</p><ul>
+<li><b>Usabilidade — criação de pipelines:</b> num projeto com imagens e vídeos, algumas ferramentas deixam de estar disponíveis sem explicação; um pipeline inválido só é detetado quando é executado.</li>
+<li><b>Eficiência de desempenho — elasticidade:</b> recursos fixos; vários vídeos tendem a ser serializados; uma legendagem atrasa todos os outros trabalhos de vídeo.</li>
+<li><b>Usabilidade — trabalho em segundo plano:</b> durante o processamento, um ecrã sobreposto bloqueia a aplicação; o progresso existe só no browser e perde-se com um refresh.</li>
+<li><b>Eficiência de desempenho — carregamento:</b> cada vídeo (até 1 GB) é mantido inteiro em memória em cada serviço que atravessa; não há indicação de progresso.</li>
+<li><b>Segurança:</b> os serviços internos confiam uns nos outros sem verificação; alguns estão acessíveis do exterior; a comunicação interna não valida certificados; os segredos estão no <code>docker-compose.yaml</code> versionado.</li></ul>`,
+al:[
+{l:'a',q:'Escolhe dois RNF distintos e justifica pela pertinência e pela complexidade.',
+ans:`<p><b>Escolha:</b> (1) <b>Eficiência de desempenho — elasticidade</b> do vídeo; (2) <b>Segurança</b> (confiança entre serviços e segredos).</p>
+<p><b>Pertinência</b> (impacto nos stakeholders): (1) os utilizadores que processam vídeo esperam por trabalhos alheios, sobretudo quando há legendagem; (2) os segredos versionados e os serviços expostos comprometem os dados de todos os utilizadores e a confiança na plataforma.</p>
+<p><b>Complexidade</b> (exigência técnica do refactoring e da avaliação): (1) obriga a alterar o consumo das filas, a replicação e o progresso, e a medir com carga reprodutível; (2) obriga a autenticação entre serviços, a validar certificados e a gerir segredos fora do repositório, e a avaliar a superfície exposta.</p>
+<p>Ambos partem de fragilidades concretas, com evidência no código e na configuração, como pedem as diretrizes. A escolha não acrescenta funcionalidades.</p>`,
+pk:['Dois RNF distintos, classificados ISO 25010','Pertinência = impacto real nos stakeholders','Complexidade = refactoring + avaliação','Evidência concreta na base','Sem funcionalidades novas']},
+{l:'b',q:'Escreve um cenário de qualidade completo para um deles.',
+ans:`<ul><li><b>Fonte do estímulo:</b> cinco utilizadores autenticados.</li>
+<li><b>Estímulo:</b> submetem ao mesmo tempo projetos com vídeo, um dos quais com legendagem automática.</li>
+<li><b>Artefacto:</b> o processamento de vídeo (filas e workers de vídeo).</li>
+<li><b>Ambiente:</b> operação normal, Docker Compose numa máquina com recursos definidos.</li>
+<li><b>Resposta:</b> os trabalhos são processados em paralelo; a legendagem não bloqueia os outros.</li>
+<li><b>Medida da resposta:</b> tempo até ao último resultado ≤ X s; atraso dos trabalhos sem legendagem ≤ Y s (X e Y fixados depois da baseline).</li></ul>`,
+pk:['Os 6 elementos presentes','Medida quantificável','Ambiente e carga definidos','Valores-alvo depois da baseline']},
+{l:'c',q:'Que pré-requisitos e efeitos colaterais existem entre os dois RNF e com os restantes?',
+ans:`<ul><li>Verificar a identidade em cada chamada interna (segurança) acrescenta custo a cada mensagem: pode piorar ligeiramente a latência (desempenho).</li>
+<li>Mais réplicas de workers (elasticidade) aumentam a superfície a proteger: a segurança interna torna-se mais importante.</li>
+<li>Com workers replicados, o progresso tem de ser guardado do lado do servidor: é um pré-requisito para a usabilidade “trabalho em segundo plano”.</li>
+<li>Os dois podem estar relacionados, mas cada um é especificado, implementado e avaliado por si [diretrizes]. Melhorar um RNF sacrifica outros: não se maximiza um isoladamente [slide 2].</li></ul>`,
+pk:['Pelo menos 2 efeitos colaterais concretos','Pelo menos 1 pré-requisito','Cita a interdependência dos RNF (slide 2)','Cada RNF avaliado por si']},
+{l:'d',q:'Como demonstras que a melhoria foi conseguida sem estragar nada?',
+ans:`<p>Fechando o ciclo <b>RNF → quantificação → medição inicial → refactoring → medição final</b> [diretrizes]:</p><ol><li>Especificar cada RNF de forma verificável: escala, método, valor na base, valor-alvo, valor mínimo aceitável.</li><li>Medir a base antes de mudar (baseline).</li><li>Refactoring com alternativas consideradas e decisão justificada.</li><li>Repetir as medições com o mesmo método e nas mesmas condições, comparar com a baseline e com o alvo, e explicar o que não foi atingido.</li><li><b>Preservação funcional:</b> testes de regressão de imagem e vídeo.</li><li>Evidência reprodutível: cenários, scripts, dados e ambiente entregues.</li></ol>`,
+pk:['Ciclo completo','Baseline antes de mudar','Mesmas condições na medição final','Testes de regressão','Reprodutibilidade']}
+]}
+];
+
+/* ======================= REQUISITOS: diagnóstico rápido ======================= */
+const DEF={vago:'Termo vago / não verificável',comp:'Composto (e/ou: mais de um requisito)',sol:'Solução técnica ou de desenho',ilu:'Ilusão (100 %, sempre, todos)',ator:'Falta o ator ou o sujeito',voz:'Voz passiva ou frase negativa',plano:'Plano de projeto (datas, fases)',ok:'Bem escrito'};
+const req=[
+{id:'q1',src:'Slide 4 (vague terminology)',s:'A aplicação de email deve ter uma interface intuitiva.',tipo:['NF'],d:['vago'],fix:'A interface é intuitiva se, na primeira utilização e sem ajuda, 85 % dos utilizadores conseguem realizar as tarefas básicas em 25 minutos.',w:'“Intuitivo” é vago. Complementa-se com um critério verificável (é o exemplo do slide 4). Usabilidade.'},
+{id:'q2',src:'Slide 4 (illusions and fantasies)',s:'A impressora deve estar sempre operacional.',tipo:['NF'],d:['ilu'],fix:'A impressora deve estar disponível em pelo menos 99 % do horário de funcionamento. (valor ilustrativo)',w:'Não há componentes perfeitos: “sempre” é uma ilusão. Disponibilidade quantificada.'},
+{id:'q3',src:'Slide 4 (multiple requirements)',s:'O hóspede deve pagar a conta com dinheiro ou cartão de crédito.',tipo:['F'],d:['comp'],fix:'(1) O hóspede deve poder pagar a conta em dinheiro. (2) O hóspede deve poder pagar a conta com cartão de crédito.',w:'“Ou” (FANBOYS) cria ambiguidade: é um, o outro, ou à escolha? Divide-se em requisitos simples.'},
+{id:'q4',src:'Slide 4 (design)',s:'O relógio deve apresentar a hora civil local atual, recebendo sinais horários codificados de uma estação de rádio.',tipo:['F'],d:['sol'],fix:'O relógio deve apresentar a hora civil local atual.',w:'Indica <i>como</i> satisfazer o requisito: decisão de desenho prematura, que fecha alternativas técnicas.'},
+{id:'q5',src:'Slide 4 (illusions and fantasies)',s:'O sistema de autenticação biométrica deve ser 100 % fiável.',tipo:['NF'],d:['ilu'],fix:'O sistema de autenticação biométrica deve rejeitar pelo menos 99,9 % das tentativas de impostores e aceitar pelo menos 98 % dos utilizadores legítimos. (valores ilustrativos)',w:'“100 % fiável” é uma ilusão; substitui-se por taxas mensuráveis.'},
+{id:'q6',src:'Soluções do livro, Exerc. 7.2',s:'O produto deve ser composto por 12 módulos.',tipo:['X'],d:['sol'],fix:'(retirar: é uma decisão de arquitetura, não um requisito)',w:'É uma declaração de desenho sobre a arquitetura (resposta do livro).'},
+{id:'q7',src:'Soluções do livro, Exerc. 7.2',s:'O produto deve ser desenvolvido com um método ágil.',tipo:['NF'],d:['ok'],fix:'(fica como está)',w:'É um requisito não funcional válido (organizacional / de processo), segundo a resposta do livro.'},
+{id:'q8',src:'Soluções do livro, Exerc. 7.6 (R6)',s:'O sistema deve ser fácil de aprender por estudantes com formação mínima.',tipo:['NF'],d:['vago'],fix:'O sistema deve poder ser aprendido por estudantes com duas horas de formação.',w:'“Mínima” é ambíguo (resposta do livro).'},
+{id:'q9',src:'Soluções do livro, Exerc. 7.6 (R10)',s:'O operador deve poder comunicar por telemóvel com o motorista do autocarro.',tipo:['F'],d:['sol'],fix:'O operador deve poder comunicar com o motorista do autocarro em menos de 5 segundos.',w:'O telemóvel é uma restrição de desenho; acrescenta-se um critério de desempenho (resposta do livro).'},
+{id:'q10',src:'Soluções do livro, Exerc. 7.7 (R13)',s:'O subsistema de extinção de incêndios deve ativar-se quando a temperatura ultrapassar o nível de funcionamento normal.',tipo:['F'],d:['vago'],fix:'O subsistema de extinção de incêndios deve ativar-se quando a temperatura ultrapassar 30 °C.',w:'O “nível de funcionamento normal” tem de ser quantificado (resposta do livro).'},
+{id:'q11',src:'Soluções do livro, Exerc. 7.7 (R11)',s:'O camionista deve obter respostas instantâneas se der um comando de voz reconhecido.',tipo:['F','NF'],d:['vago'],fix:'O camionista deve obter respostas em menos de 2 s se der um comando de voz reconhecido.',w:'“Instantâneas” não é verificável. A classificação depende do ponto de vista: funcionalidade com critério de desempenho (slide 2: a classificação depende do observador).'},
+{id:'q12',src:'Soluções do livro, Exerc. 7.8 (R15)',s:'Um estudante deve submeter no sistema o programa do seu grupo, através de uma interface web com cores suaves.',tipo:['F'],d:['comp','sol'],fix:'O estudante deve poder submeter o programa do seu grupo. (As características da interface vão para um requisito não funcional separado.)',w:'Mistura a funcionalidade com aparência e tecnologia; “no sistema” é redundante (resposta do livro).'},
+{id:'q13',src:'Soluções do livro, Exerc. 7.8 (R17)',s:'Tipicamente, o sistema, ele próprio desenvolvido em Ruby, não deve atribuir o programa de um grupo aos assistentes que declararam conflitos de interesse com esse grupo.',tipo:['F'],d:['voz','vago','sol','ator'],fix:'O assistente deve receber apenas programas de grupos com os quais não declarou conflito de interesses.',w:'Negativo, “tipicamente” é vago, mistura uma restrição tecnológica (Ruby) e não começa pelo utilizador que beneficia (resposta do livro).'},
+{id:'q14',src:'Guia de requisitos derivados (antes/depois)',s:'O sistema deve gerar miniaturas rapidamente.',tipo:['NF'],d:['vago'],fix:'O sistema deve gerar a miniatura em ≤ 1 s para vídeos até 1080p.',w:'Vago → mensurável.'},
+{id:'q15',src:'Guia de requisitos derivados (antes/depois)',s:'O sistema deve usar FFmpeg para extrair fotogramas.',tipo:['F'],d:['sol'],fix:'O sistema deve extrair o fotograma correspondente a um instante indicado do vídeo.',w:'“Usar FFmpeg” é desenho, não requisito (salvo se for uma restrição imposta).'},
+{id:'q16',src:'Guia de requisitos derivados (antes/depois)',s:'O sistema deve associar a miniatura ao vídeo e apresentá-la na biblioteca.',tipo:['F'],d:['comp'],fix:'(1) O sistema deve associar a miniatura gerada ao vídeo de origem. (2) O sistema deve apresentar a miniatura do vídeo na biblioteca do utilizador.',w:'Não é atómico: tem “e”.'},
+{id:'q17',src:'Guia de requisitos derivados (antes/depois)',s:'O sistema deve tratar erros de vídeo.',tipo:['F'],d:['vago'],fix:'O sistema deve apresentar a mensagem “Não foi possível ler este vídeo” quando o ficheiro estiver corrompido, sem alterar o estado do vídeo.',w:'Genérico → condição e comportamento concretos.'},
+{id:'q18',src:'Guia de requisitos derivados',s:'O sistema deve permitir ao utilizador registado pedir a geração da miniatura de um vídeo da sua biblioteca.',tipo:['F'],d:['ok'],fix:'(fica como está)',w:'Exemplo correto do guia: ator, verbo, objeto.'},
+{id:'q19',src:'Slide 4 (user stories)',s:'Como rececionista, quero visualizar o número do quarto de um hóspede para o poder chamar se alguém o quiser contactar.',tipo:['F'],d:['ok'],fix:'(fica como está)',w:'User story completa: tipo de utilizador, objetivo e razão.'},
+{id:'q20',src:'PictuRAS, doc. de requisitos (RNF43)',s:'A aplicação deve aplicar filtros comuns (sem IA) em menos de 5 segundos e filtros baseados em IA em menos de 1 minuto, mantendo uma experiência fluida.',tipo:['NF'],d:['comp','vago'],fix:'(a) O sistema deve aplicar um filtro sem IA em menos de 5 s em 90 % das operações. (b) O sistema deve aplicar um filtro com IA em menos de 60 s em 90 % das operações.',w:'Dois requisitos numa frase; “experiência fluida” é vago.'},
+{id:'q21',src:'PictuRAS, doc. de requisitos (RNF46)',s:'Antes de partilhar, o sistema deve verificar se o projeto tem alterações não guardadas.',tipo:['F'],d:['ok'],fix:'(o texto está bem; a classificação é que está errada: é funcional)',w:'O documento classifica-o como RNF, mas descreve comportamento perante um estímulo: é funcional (slide 2). Análise minha.'},
+{id:'q22',src:'PictuRAS, doc. de requisitos (RNF45)',s:'O utilizador pode escolher guardar projetos localmente ou na cloud MinIO, com sincronização entre dispositivos.',tipo:['F'],d:['comp','sol'],fix:'(1) O sistema deve permitir ao utilizador guardar um projeto localmente. (2) O sistema deve permitir ao utilizador guardar um projeto na cloud. (3) Um projeto guardado na cloud deve ficar acessível noutros dispositivos em ≤ 5 s.',w:'Vários requisitos; “MinIO” é tecnologia; “o utilizador pode” deve ser “o sistema deve permitir ao utilizador” (guia). Análise minha.'},
+{id:'q23',src:'PictuRAS, doc. de requisitos (RNF53)',s:'Se a permissão for “Editar”, o sistema deve ter uma estratégia para lidar com edições concorrentes.',tipo:['NF'],d:['vago'],fix:'Quando dois utilizadores com permissão “Editar” guardam o mesmo projeto em simultâneo, nenhuma edição guardada deve perder-se sem aviso ao utilizador afetado.',w:'“Ter uma estratégia” não é verificável: diz que há uma solução, não o resultado que se quer. Análise minha.'},
+{id:'q24',src:'Prova 2023/24 (F2 do hotel)',s:'Alguém é responsável pela criação da reserva, através do preenchimento de um formulário, desenvolvido em XForms, onde são indicados os dados dos hóspedes (nomes, moradas, etc.).',tipo:['F'],d:['ator','sol','vago','comp'],fix:'O cliente deve poder criar uma reserva. A reserva deve incluir o nome e a morada de cada hóspede, a tipologia de quarto e o período de estadia.',w:'“Alguém” não é ator; XForms é tecnologia; “etc.” não é verificável; várias ideias numa frase.'},
+{id:'q25',src:'Teste 2021/22 (R3)',s:'O número de pedidos que cada fiscal tem ainda por processar, é-lhe enviado, diariamente, através dum email.',tipo:['F'],d:['voz','ator'],fix:'Como fiscal, quero ser informado diariamente do número de pedidos que tenho por processar, para planear o meu trabalho.',w:'Voz passiva e sujeito escondido. O email é um canal (só fica se for restrição imposta).'},
+{id:'q26',src:'Slide 4 (project plans), exemplo meu',s:'O módulo de pagamentos deve estar concluído até 15 de março.',tipo:['X'],d:['plano'],fix:'(retirar do documento de requisitos e pôr no plano de projeto)',w:'Datas, fases e atividades não pertencem aos requisitos, mas ao plano de projeto (slide 4).'},
+{id:'q27',src:'Slide 2 (NFR example)',s:'O produto deve continuar a funcionar a 30 metros debaixo de água.',tipo:['NF'],d:['ok'],fix:'(fica como está)',w:'Exemplo de RNF bem escrito do slide 4: sistema + qualidade, verificável. Os RNF podem referir aspetos físicos.'}
+];
+
+/* ======================= DECISÕES RÁPIDAS (escolha múltipla) ======================= */
+const dec=[
+/* Padrões */
+{id:'d1',k:'Padrões',src:'Ex. 8',q:'O PictuRAS exporta em JPEG, PNG e WebP, e o utilizador escolhe o formato entre exportações sem reiniciar. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes'],a:0,w:'Família de algoritmos intermutáveis em tempo de execução, com uma interface comum.'},
+{id:'d2',k:'Padrões',src:'Ex. 9',q:'Vários componentes querem saber quando um novo filtro fica disponível, e podem subscrever ou deixar de subscrever. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes'],a:1,w:'Relação um-para-muitos: o registo notifica os interessados sem conhecer as classes concretas.'},
+{id:'d3',k:'Padrões',src:'Ex. 10',q:'Uma API externa de análise de vídeo fica por vezes em baixo e os pedidos ficam presos até ao timeout. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes'],a:2,w:'Proteger o cliente de chamadas repetidas a um serviço que não responde, dando-lhe tempo para recuperar.'},
+{id:'d4',k:'Padrões',src:'Teste 2021/22, Q16',q:'Investidores querem alertas quando o preço de uma criptomoeda varia mais de 5, 10 ou 20 %, para as moedas que escolheram. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes'],a:1,w:'Os investidores subscrevem as moedas (subject) e são notificados das variações. (A regra de variação de cada alerta pode, à parte, ser uma estratégia.)'},
+{id:'d5',k:'Padrões',src:'Exame 2021/22, Q16',q:'Autocarros geram posição GPS e tempo estimado; clientes web e mobile podem mostrar ou deixar de mostrar interesse em receber essa informação. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes'],a:1,w:'Subject = autocarro; observers = WebClient e MobileClient, que fazem attach/detach.'},
+{id:'d6',k:'Padrões',src:'Slide 10 (decorator)',q:'Um café pode levar leite, soja, mocha e chantilly em qualquer combinação, e o custo depende dos acrescentos. A herança gera uma explosão de subclasses. Que padrão?',o:['Strategy','Observer','Circuit Breaker','Nenhum destes três (Decorator)'],a:3,w:'É o exemplo do Decorator no slide 10: acrescentar responsabilidades dinamicamente, embrulhando o objeto.'},
+{id:'d7',k:'Padrões',src:'Slides Strategy (PL)',q:'No Strategy, quem escolhe a estratégia concreta?',o:['O Contexto, com base numa regra interna','O cliente, que a cria e a entrega ao Contexto','A própria estratégia','O Subject'],a:1,w:'“O Contexto não escolhe o algoritmo. Quem o escolhe é o cliente.” (Um registo por nome é uma alternativa referida no Ex. 8.)'},
+{id:'d8',k:'Padrões',src:'Slides Strategy (PL)',q:'As estratégias vão ser partilhadas por vários pedidos em paralelo. Que forma de passar os dados evita estado na estratégia?',o:['Argumentos do método executar(dados)','Construtor da estratégia','Variável global','Contexto como argumento, guardado num atributo'],a:0,w:'Com argumentos, as estratégias não guardam estado e podem ser partilhadas; o custo é a interface ter de servir todas as variantes.'},
+{id:'d9',k:'Padrões',src:'Slides Observer (PL)',q:'No Observer em modo pull (update() sem parâmetros), qual é o risco?',o:['O subject tem de conhecer as necessidades de cada observador','O valor lido pode já não ser o que disparou a notificação','Os observadores não podem cancelar a subscrição','Não há risco'],a:1,w:'E pode haver mais de uma consulta. A vantagem é o subject não conhecer as necessidades dos observadores.'},
+{id:'d10',k:'Padrões',src:'Slides Observer (PL)',q:'Há vários tipos de alteração e cada observador só quer alguns. Que variante de update()?',o:['Pull sem parâmetros','Push com um valor simples','Push com objeto de evento (tipo, valor, timestamp)','Polling periódico'],a:2,w:'O evento permite a cada observador filtrar o que lhe interessa; custo: definir e manter os eventos.'},
+{id:'d11',k:'Padrões',src:'Ex. 10',q:'A API devolve HTTP 404 (vídeo inexistente). O que faz o Circuit Breaker?',o:['Conta como falha e pode abrir o circuito','Devolve o fallback','Devolve o erro ao chamador, sem fallback e sem alterar o circuito','Repete a chamada até ter sucesso'],a:2,w:'A API respondeu: o erro é do pedido, não do serviço.'},
+{id:'d12',k:'Padrões',src:'Slides Circuit Breaker (PL)',q:'O circuito está em HALF_OPEN e a chamada de teste falha. O que acontece?',o:['Volta a CLOSED','Volta a OPEN','Fica em HALF_OPEN e tenta já outra vez','Desliga o serviço'],a:1,w:'Um sucesso (ou successThreshold sucessos) fecha; uma falha volta a abrir.'},
+{id:'d13',k:'Padrões',src:'Slides Circuit Breaker (PL)',q:'Porque é preciso um requestTimeout?',o:['Para o circuito fechar mais depressa','Sem ele, uma falha lenta nunca conta como falha','Para reduzir o failureThreshold','Não é preciso: o timeout do estado OPEN chega'],a:1,w:'Uma chamada bloqueada nunca termina em erro: tem de haver um limite por chamada.'},
+{id:'d14',k:'Padrões',src:'Slides Circuit Breaker (PL)',q:'Baixar muito o failureThreshold tem que efeito?',o:['Reage cedo, mas pode abrir por falhas isoladas','Dá mais tempo ao serviço para recuperar','Exige mais sucessos para fechar','Nenhum'],a:0,w:'Cada parâmetro é uma decisão que depende do serviço protegido e do custo de falhar.'},
+{id:'d15',k:'Padrões',src:'Ex. 10',q:'Qual é um bom fallback para contarPessoas(videoId)?',o:['0','Um valor “desconhecido” ou a última contagem em cache, marcado como FALLBACK','Chamar a API outra vez','Lançar sempre uma exceção'],a:1,w:'0 é uma resposta válida (“ninguém no vídeo”) e enganaria o chamador. O fallback tem de ser imediato e não pode chamar a API.'},
+{id:'d16',k:'Padrões',src:'Slides Observer (PL); Prova 2023/24, Q5',q:'No Observer, quem notifica quem?',o:['Os observadores notificam o subject quando mudam','O subject notifica os observadores registados quando o seu estado muda','O cliente notifica todos','Cada observador notifica os outros'],a:1,w:'A prova de 2023/24 tinha a afirmação invertida (o subject notificado quando um observador muda): falsa.'},
+/* Princípios */
+{id:'e1',k:'Princípios',src:'Ex. 8; slide 10',q:'Cada novo formato de exportação obriga a mexer num grande if/else já testado. Que princípio é violado?',o:['Aberto-fechado','Primitividade','Separação interface/implementação','Abstração'],a:0,w:'Uma classe deve estar aberta à extensão e fechada à modificação, “o princípio mais importante do desenho OO” (slide 10).'},
+{id:'e2',k:'Princípios',src:'Slide 12 (smells); slide 7',q:'Uma classe tem os atributos todos públicos e outras classes alteram-nos diretamente.',o:['Encapsulamento e ocultação de informação','Coesão','Decomposição','Composição em vez de herança'],a:0,w:'Smell “data members are public” (slide 12). Viola o encapsulamento (slide 7).'},
+{id:'e3',k:'Princípios',src:'Slide 12 (exemplo do videoclube)',q:'amountFor() está em Customer mas só usa dados de Rental. Que refactoring e que princípio?',o:['Move Method; coesão (o método está no objeto errado)','Extract Class; abstração','Inline Method; primitividade','Nenhum: está bem'],a:0,w:'“It is on the wrong object; the method should be moved to rental.” Melhora a coesão e reduz o acoplamento.'},
+{id:'e4',k:'Princípios',src:'Slide 12 (change preventers)',q:'Uma pequena alteração obriga a modificações em paralelo em várias classes.',o:['Alto acoplamento','Alta coesão','Boa modularização','Separação de preocupações'],a:0,w:'“Change preventers”: a mudança não fica localizada. Minimizar dependências localiza as alterações (slide 7).'},
+{id:'e5',k:'Princípios',src:'Slide 10 (patos)',q:'RubberDuck herda fly() e tem de o reescrever para não fazer nada.',o:['Preferir composição a herança','Encapsulamento','Abstração','Suficiência'],a:0,w:'E “identificar o que varia e separá-lo do que se mantém”.'},
+{id:'e6',k:'Princípios',src:'Slide 10',q:'O código cliente declara JpegExporter exp = new JpegExporter() e chama métodos específicos de JPEG.',o:['Programar para uma interface, não para a implementação','Aberto-fechado','Coesão','Primitividade'],a:0,w:'Dependendo da interface AlgoritmoExportacao, o cliente aceita qualquer formato.'},
+{id:'e7',k:'Princípios',src:'Ex. 6; diretrizes',q:'O serviço projects valida vídeos, aplica limites por perfil, despacha trabalhos e decide entre imagem e vídeo.',o:['Separação de preocupações / coesão','Encapsulamento','Abstração','Primitividade'],a:0,w:'Responsabilidades diferentes no mesmo módulo. (Também é ponto central de orquestração: trade-off.)'},
+{id:'e8',k:'Princípios',src:'Slides 7 e 11',q:'Um sistema sem estrutura percetível, com dados efetivamente globais e reparações à pressa.',o:['Falta de decomposição e modularização (big ball of mud)','Excesso de abstração','Excesso de coesão','Excesso de encapsulamento'],a:0,w:'“If you do not consciously choose the architecture of your systems, it ends up being a big ball of mud” (slide 7).'},
+{id:'e9',k:'Princípios',src:'Slide 7',q:'Qual destes NÃO está na lista de princípios de conceção de software dos slides?',o:['Abstração','Acoplamento e coesão','Separação de preocupações','Maximizar a reutilização de código copiado'],a:3,w:'Lista: abstração; acoplamento e coesão; decomposição e modularização; encapsulamento e ocultação de informação; separação da interface e da implementação; suficiência, completude e primitividade; separação de preocupações.'},
+{id:'e10',k:'Princípios',src:'Slide 7; prova 2023/24',q:'Uma boa arquitetura procura…',o:['Alta coesão e baixo acoplamento','Baixa coesão e alto acoplamento','Alta coesão e alto acoplamento','Baixo acoplamento a qualquer custo de desempenho'],a:0,w:'Mas o baixo acoplamento por intermediários tem custo em desempenho (slide 9).'},
+{id:'e11',k:'Princípios',src:'Slide 12',q:'O que é refactoring?',o:['Acrescentar funcionalidades com melhor desenho','Alterar a estrutura interna sem alterar o comportamento externo, em pequenos passos','Reescrever o sistema de raiz','Otimizar o desempenho'],a:1,w:'E antes de começar é preciso uma bateria sólida de testes que verifiquem o comportamento.'},
+/* Arquitetura e trade-offs */
+{id:'f1',k:'Arquitetura',src:'Slide 9',q:'Um serviço tem MTBF de 990 h e MTTR de 10 h. Qual é a disponibilidade?',o:['99 %','99,9 %','90 %','98 %'],a:0,w:'Disponibilidade = MTBF / (MTBF + MTTR) = 990 / 1000 = 0,99.'},
+{id:'f2',k:'Arquitetura',src:'Slide 8',q:'Como se define risco?',o:['Probabilidade de falha × impacto','Probabilidade de falha ÷ impacto','Impacto ÷ custo','Número de requisitos não funcionais'],a:0,w:'Ambos são difíceis de medir com precisão. (A prova de 2021/22 tinha “dividida”: falsa.)'},
+{id:'f3',k:'Arquitetura',src:'Slide 9',q:'Heartbeat e ping/echo são táticas de disponibilidade de que tipo?',o:['Deteção de falhas','Recuperação','Prevenção','Desempenho'],a:0,w:'Recuperação: votação, redundância ativa/passiva. Prevenção: remoção de serviço, transações, monitor de processos.'},
+{id:'f4',k:'Arquitetura',src:'Slide 9',q:'Inserir um intermediário entre os módulos A e B…',o:['Melhora a modificabilidade e pode piorar o desempenho','Melhora o desempenho e a modificabilidade','Piora a modificabilidade','Não tem efeito'],a:0,w:'O intermediário quebra a dependência, mas consome recursos por evento: trade-off modificabilidade/desempenho.'},
+{id:'f5',k:'Arquitetura',src:'Documento de apoio (padrões)',q:'O video_tool é um consumidor único (prefetch_count=1). Que alternativa melhora a elasticidade mantendo o padrão global?',o:['Competing consumers (réplicas do worker) e/ou filas por tipo de trabalho','Modular Monolith','Juntar todos os serviços num só','Retirar o RabbitMQ'],a:0,w:'Vários consumidores sobre a mesma fila: escalabilidade horizontal e isolamento de cargas pesadas.'},
+{id:'f6',k:'Arquitetura',src:'Ex. 6',q:'Dividir o vídeo num microserviço por efeito tende a…',o:['Melhorar a modularidade e piorar o desempenho (decode/encode por estágio)','Melhorar tudo sem custos','Piorar a modularidade','Reduzir o número de containers'],a:0,w:'O worker único tem o benefício de decodificar e codificar uma só vez e de não ter saídas parciais.'},
+{id:'f7',k:'Arquitetura',src:'Diretrizes da Fase 2',q:'Segredos no docker-compose.yaml versionado e serviços internos que confiam uns nos outros sem verificação. Que característica ISO 25010?',o:['Segurança','Usabilidade','Portabilidade','Compatibilidade'],a:0,w:'É uma das ideias indicativas das diretrizes.'},
+{id:'f8',k:'Arquitetura',src:'Diretrizes da Fase 2',q:'Durante o processamento, um ecrã bloqueia a aplicação e o progresso perde-se com um refresh. Que RNF?',o:['Usabilidade — trabalho em segundo plano','Fiabilidade — maturidade','Segurança','Portabilidade'],a:0,w:'Melhorá-lo pressupõe guardar o progresso do lado do servidor.'},
+{id:'f9',k:'Arquitetura',src:'Ex. 6, bloco 2',q:'Qual destes NÃO é um dos seis elementos de um cenário de qualidade?',o:['Fonte do estímulo','Artefacto','Medida da resposta','Linguagem de programação'],a:3,w:'Fonte do estímulo, estímulo, artefacto, ambiente, resposta, medida da resposta.'},
+{id:'f10',k:'Arquitetura',src:'Diretrizes da Fase 2',q:'Antes do refactoring para melhorar um RNF, o que é indispensável?',o:['Medição inicial (baseline) com método reprodutível','Escolher logo os valores-alvo sem medir','Acrescentar funcionalidades','Mudar a arquitetura global'],a:0,w:'“Medir antes de mudar. Uma melhoria sem medição inicial não é demonstrável.”'},
+{id:'f11',k:'Arquitetura',src:'Slide 7',q:'Os requisitos funcionais determinam a arquitetura?',o:['Não: a arquitetura é quase ortogonal à funcionalidade; os atributos de qualidade pesam mais','Sim, sempre','Só em sistemas pequenos','Só com microserviços'],a:0,w:'Dois arquitetos com os mesmos requisitos produzem, em geral, arquiteturas diferentes.'},
+{id:'f12',k:'Arquitetura',src:'Slide 11',q:'Diferença entre padrão de desenho e estilo arquitetural?',o:['O padrão é de menor escala; um sistema tem em regra um estilo dominante e vários padrões','São sinónimos','O estilo é de menor escala','Os padrões só existem em microserviços'],a:0,w:'Ex.: microserviços como estilo global; Observer ou Circuit Breaker como padrões dentro dele.'},
+{id:'f13',k:'Arquitetura',src:'Prova 2023/24, Q6; Ex. 10',q:'“Numa arquitetura de microserviços, a falha de um serviço nunca afeta os outros.”',o:['Falso: sem proteção, a falha propaga-se em cascata','Verdadeiro, por definição','Verdadeiro, se houver API Gateway','Verdadeiro, se usarem RabbitMQ'],a:0,w:'O isolamento é uma vantagem potencial, não garantida: daí o Circuit Breaker.'},
+{id:'f14',k:'Arquitetura',src:'Slide 11',q:'O estilo em camadas promove sobretudo…',o:['Modificabilidade, portabilidade e reutilização','Desempenho máximo','Escalabilidade independente por serviço','Tolerância a falhas'],a:0,w:'Cada camada é uma máquina virtual para a de cima; as dependências são num só sentido.'}
+];
+
+/* ======================= V/F AQUECIMENTO (provas antigas) ======================= */
+const vf=[
+{id:'v1',t:'Requisitos',src:P23+' · Q1',s:'Um requisito funcional não deve depender de questões tecnológicas.',a:'V',w:'“This type of requirements should not mention any technological issue” [slide 2].'},
+{id:'v2',t:'Requisitos',src:P23+' · Q1',s:'Um requisito funcional corresponde a uma funcionalidade que deve ser implementada para os utilizadores serem mais produtivos.',a:'F',w:'Um RF descreve uma funcionalidade a disponibilizar aos utilizadores [slide 2]; não tem de ter como objetivo a produtividade. (Leitura minha: a frase acrescenta uma finalidade que a definição não tem.)'},
+{id:'v3',t:'Requisitos',src:P23+' · Q1',s:'Um requisito funcional diz-se implícito se não tiver sido pedido pelas partes interessadas.',a:'V',w:'Implícito: incluído pela equipa com base no conhecimento do domínio, sem ter sido pedido explicitamente [slide 2].'},
+{id:'v4',t:'Requisitos',src:P23+' · Q1',s:'Um requisito funcional representa um aspeto obrigatório de natureza comportamental.',a:'?',w:'Incerto. É comportamental (caracteriza o comportamento perante estímulos), mas os requisitos são negociáveis (“requisito candidato”, slide 2), logo não são necessariamente obrigatórios. Eu responderia F, mas sem certeza.'},
+{id:'v5',t:'Requisitos',src:P23+' · Q1',s:'Um requisito funcional deve ser tendencialmente escrito numa linguagem formal, para lhe conferir precisão.',a:'F',w:'“Writing requirements in a natural language is inescapable”: nem todos os stakeholders interpretam especificações formais [slide 4].'},
+{id:'v6',t:'Requisitos',src:P23+' · Q2',s:'Os requisitos NÃO funcionais não devem referir questões ligadas a aspetos físicos (por exemplo, peso e tamanho).',a:'F',w:'Exemplos das aulas: “must continue to function at 30 metres under water” [slide 4]; “the console should weight less than 2 kg” [livro, Exerc. 7.4].'},
+{id:'v7',t:'Requisitos',src:P23+' · Q2',s:'Os requisitos NÃO funcionais podem modificar de forma significativa algumas das funcionalidades desse sistema.',a:'F',w:'“A non-functional requirement does not change the essence of the system functionalities” [slide 2].'},
+{id:'v8',t:'Requisitos',src:P23+' · Q2',s:'Os requisitos NÃO funcionais tendem a ter um impacto transversal a todos os componentes desse sistema.',a:'V',w:'Aplicam-se ao sistema como um todo e em geral não se modularizam; muitas vezes são propriedades emergentes [slide 2].'},
+{id:'v9',t:'Requisitos',src:P23+' · Q2',s:'Os requisitos NÃO funcionais condicionam as alternativas para a definição da respetiva arquitetura.',a:'V',w:'“Non-functional requirements are crucial to decide the system architecture” [slide 2].'},
+{id:'v10',t:'Requisitos',src:P23+' · Q2',s:'Os requisitos NÃO funcionais têm interdependências entre si.',a:'V',w:'Não se maximiza um sem sacrificar outros; ex.: otimizar o desempenho reduz a manutenibilidade [slide 2].'},
+{id:'v11',t:'Arquitetura',src:P23+' · Q4',s:'A arquitetura de um sistema de software representa a visão de alto nível da estrutura e do comportamento externamente visível desse sistema.',a:'V',w:'Estruturas estáticas e dinâmicas; o comportamento externamente visível é uma das propriedades fundamentais [slide 7].'},
+{id:'v12',t:'Arquitetura',src:P23+' · Q4',s:'A arquitetura de um sistema de software deve procurar usar componentes com baixa coesão.',a:'F',w:'Procura-se alta coesão e baixo acoplamento [slide 7].'},
+{id:'v13',t:'Arquitetura',src:P23+' · Q4',s:'A arquitetura de um sistema de software é fortemente condicionada pela quantidade de requisitos funcionais.',a:'F',w:'“Functional requirements do not determine architecture” [slide 7].'},
+{id:'v14',t:'Arquitetura',src:P23+' · Q4',s:'A arquitetura de um sistema de software é crítica quando existem requisitos funcionais de elevada complexidade algorítmica.',a:'F',w:'É crítica quando o espaço de soluções é pequeno, o risco de falha é alto, há requisitos de qualidade difíceis ou o domínio é novo [slide 7]. A complexidade algorítmica dos RF não está na lista.'},
+{id:'v15',t:'Arquitetura',src:P23+' · Q4',s:'A arquitetura deve procurar maximizar o acoplamento entre os componentes para garantir um maior número de alternativas de comunicação entre eles.',a:'F',w:'Minimizar dependências cria uma arquitetura fracamente acoplada e localiza as alterações [slide 7].'},
+{id:'v16',t:'Padrões',src:P23+' · Q5',s:'O padrão Observer delega a funcionalidade variável de visualização para os observadores.',a:'V',w:'No exemplo das aulas (estação meteorológica), os displays são os observadores e podem acrescentar-se sem alterar os dados meteorológicos [slide 10].'},
+{id:'v17',t:'Padrões',src:P23+' · Q5',s:'O padrão Observer contém um objeto Subject que deve ser notificado quando o estado de um dos observadores é modificado.',a:'F',w:'Invertido: é o Subject que notifica os observadores quando o seu próprio estado muda [slides Observer].'},
+{id:'v18',t:'Padrões',src:P23+' · Q5 (também 2021/22, teste Q12 e exame Q12)',s:'O padrão Observer facilita a extensibilidade das soluções quando são esperadas alterações nos observados.',a:'?',w:'Incerto e repetido em três provas. O ganho do Observer é acrescentar observadores sem alterar o subject. Se “observados” for lido como “os objetos que se observam” (subjects), a afirmação é discutível. Eu deixaria em branco.'},
+{id:'v19',t:'Padrões',src:P23+' · Q5',s:'O padrão Observer suporta o princípio da baixa coesão dos objetos/classes.',a:'F',w:'Suporta o baixo acoplamento entre subject e observadores; baixa coesão nunca é um objetivo.'},
+{id:'v20',t:'Padrões',src:P23+' · Q5',s:'O padrão Observer usa um objeto que mantém uma lista fixa de objetos que dele dependem.',a:'F',w:'A lista muda em tempo de execução: attach/detach [slides Observer].'},
+{id:'v21',t:'Microserviços',src:P23+' · Q6',s:'Uma arquitetura de micro-serviços tem serviços que comunicam diretamente com outros serviços.',a:'?',w:'Incerto. Podem comunicar diretamente (REST entre projects e imageStorageService no PictuRAS) ou através de filas/gateway (RabbitMQ). A frase não diz se é obrigatório.'},
+{id:'v22',t:'Microserviços',src:P23+' · Q6',s:'Uma arquitetura de micro-serviços facilita a construção do modelo de dados por este ficar centralizado num componente.',a:'F',w:'Cada serviço tem a sua base de dados dedicada [documento de apoio]: o modelo de dados fica distribuído.'},
+{id:'v23',t:'Microserviços',src:P23+' · Q6',s:'Uma arquitetura de micro-serviços mostra-se vantajosa para sistemas com elevado acoplamento e alta escalabilidade.',a:'F',w:'A escalabilidade sim; o elevado acoplamento não: serviços muito acoplados anulam a independência de implantação e escala.'},
+{id:'v24',t:'Microserviços',src:P23+' · Q6',s:'Uma arquitetura de micro-serviços tem alta tolerância a falhas, pois uma falha num micro-serviço não implica que se tenha que interromper a execução de todo o sistema.',a:'?',w:'Incerto. O isolamento é uma vantagem, mas sem proteção (Circuit Breaker) as falhas propagam-se em cascata [Ex. 10]. Se tiveres de responder: V com ressalva.'},
+{id:'v25',t:'Microserviços',src:P23+' · Q6',s:'Uma arquitetura de micro-serviços raramente manifesta problemas de latência, pois os serviços executam em paralelo.',a:'F',w:'As chamadas passam a ser pela rede e por intermediários, o que aumenta a latência [slide 9: trade-off modificabilidade/desempenho].'},
+{id:'v26',t:'Requisitos',src:T22+' · Q3',s:'Os requisitos NÃO funcionais correspondem a restrições que são impostas ao sistema.',a:'V',w:'“A non-functional requirement corresponds to a set of restrictions imposed on the system” [slide 2].'},
+{id:'v27',t:'Requisitos',src:T22+' · Q3',s:'Os requisitos NÃO funcionais incluem as categorias aparência, usabilidade e padronização.',a:'F',w:'As 8 categorias de Robertson [slide 2]: aparência, usabilidade, desempenho, operacional, manutenção e suporte, segurança, cultural e político, legal. “Padronização” não é uma delas.'},
+{id:'v28',t:'Padrões',src:T22+' · Q12',s:'O padrão Observer especifica de forma estática os objetos observadores.',a:'F',w:'Os observadores registam-se e saem em tempo de execução (attach/detach).'},
+{id:'v29',t:'Padrões',src:T22+' · Q12',s:'O padrão Observer recorre ao mecanismo de “push” de informação entre observados e observadores.',a:'F',w:'Pode ser push ou pull [slides Observer, variantes de update()]. Não é obrigatoriamente push.'},
+{id:'v30',t:'Padrões',src:T22+' · Q12',s:'O padrão Observer define apenas uma interface na sua estrutura de classes.',a:'F',w:'A estrutura tem pelo menos o Subject e a interface Observer, com os ConcreteObservers.'},
+{id:'v31',t:'Padrões',src:E22+' · Q12',s:'O padrão Observer pressupõe que o modelo de dados possa ser “observer” da “view”.',a:'F',w:'É o contrário: as views observam o modelo (estilo centrado no modelo, slide 11).'},
+{id:'v32',t:'Padrões',src:E22+' · Q12',s:'O padrão Observer caracteriza-se por definir dependências “um para muitos” entre objetos.',a:'V',w:'Definição do slide 10 e dos slides Observer.'},
+{id:'v33',t:'Padrões',src:E22+' · Q12',s:'O padrão Observer facilita a alteração da aparência e do comportamento da interface gráfica, mas implica normalmente modificar o modelo de dados.',a:'F',w:'A vantagem é precisamente alterar ou acrescentar views sem modificar o modelo.'},
+{id:'v34',t:'Arquitetura',src:T22+' · Q10',s:'Numa abordagem orientada ao risco, o esforço para conceber a arquitetura deve ser proporcional aos riscos do projeto.',a:'V',w:'Avaliar os riscos de cada projeto; quanto mais difícil o problema, mais atenção à arquitetura [slides 7 e 8].'},
+{id:'v35',t:'Arquitetura',src:T22+' · Q10',s:'Numa abordagem orientada ao risco, o risco é definido como a probabilidade de falha dividida pelo impacto dessa falha.',a:'F',w:'Risco = probabilidade de falha × impacto [slide 8].'}
+];
+
+/* ======================= FOLHA A4 (rascunho para copiar à mão) ======================= */
+const a4=[
+{id:'a-req',h:'Frente · Requisitos',b:`<p><b>RF</b>: funcionalidade para os utilizadores, resposta a estímulos; <u>sem tecnologia</u>. <b>RNF</b>: restrição/qualidade (quão rápido, fiável, atrativo); aplica-se ao sistema todo, muitas vezes emergente; decide a arquitetura; RNF interdependentes (não se maximiza um sem sacrificar outro). A classificação depende do observador.</p>
+<p><b>Implícito</b>: incluído pela equipa sem ter sido pedido. <b>Explícito</b>: pedido e documentado. <b>Candidato</b>: negociável.</p>
+<p><b>Formatos</b>: utilizador → [ator] deve [verbo] [objeto] [critério de teste]. User story → “Como &lt;ator&gt;, quero &lt;objetivo&gt; para &lt;razão&gt;”. Sistema → “O sistema deve &lt;verbo&gt; &lt;objeto&gt; [quando…] [em ≤…]”. RNF → “O produto deve ser/ter &lt;qualidade mensurável&gt;”.</p>
+<p><b>5 testes</b>: atómico · verificável · inequívoco · sem solução técnica · rastreável.</p>
+<p><b>Evitar</b>: vagos (intuitivo, rápido, fácil, mínimo, eficiente, “etc.”) · ilusões (100 %, sempre, nunca falha) · FANBOYS (e, ou, mas → dividir) · desenho (tecnologias, componentes, BD) · datas/fases (plano) · passiva e negativas · sinónimos · pronomes ambíguos.</p>
+<p><b>Categorias RNF</b> (Robertson): aparência, usabilidade, desempenho, operacional, manutenção e suporte, segurança, cultural e político, legal. <b>ISO 25010</b>: adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, fiabilidade, segurança, manutenibilidade, portabilidade.</p>`},
+{id:'a-pri',h:'Frente · Princípios de conceção',b:`<p><b>Slide 7</b>: abstração · acoplamento ↓ e coesão ↑ · decomposição e modularização · encapsulamento e ocultação de informação · separação interface/implementação · suficiência, completude, primitividade · separação de preocupações.</p>
+<p><b>Slide 10 (OO)</b>: identificar o que varia e separá-lo · programar para interfaces · composição &gt; herança · aberto-fechado (aberto a extensão, fechado a modificação).</p>
+<p><b>Refactoring</b>: muda a estrutura, não o comportamento; pequenos passos; testes antes. Smells → Extract Method/Class, Move Method, Inline, Replace Temp with Query. Bloaters, OO abusers, change preventers, dispensables, couplers.</p>
+<p>FR não determinam a arquitetura; arquitetura “proporcional ao risco”; risco = prob. × impacto.</p>`},
+{id:'a-pad',h:'Verso · Padrões',b:`<p><b>Strategy</b> (comportamental): família de algoritmos intermutáveis por interface. Cliente escolhe → Contexto delega → Estratégia concreta. <i>Quando</i>: variantes do mesmo algoritmo, troca em runtime, novas variantes previsíveis. <i>Dados</i>: argumentos (sem estado, partilhável) / construtor (estado) / contexto (acoplamento). <i>Falha</i>: poucas variantes estáveis; dados heterogéneos; estado mutável em paralelo; cliente tem de conhecer as estratégias.</p>
+<p><b>Observer</b> (comportamental): um-para-muitos; Subject attach/detach/notify → Observer.update(). <i>Quando</i>: vários interessados que mudam. <i>Update</i>: pull (dado desatualizado) / push valor / push evento (filtrar). <i>Falha</i>: observador lento (síncrono); exceção corta os outros; observadores esquecidos; ordem; cascatas.</p>
+<p><b>Circuit Breaker</b> (resiliência): CLOSED (falhas++) → failureThreshold → OPEN (fallback imediato, sem chamadas) → timeout → HALF_OPEN (teste) → successThreshold → CLOSED; falha em teste → OPEN. requestTimeout: sem ele a falha lenta não conta. Conta: timeout, 5xx, ligação. Não conta: lento dentro do limite, 4xx (erro do pedido: sem fallback, sem mexer no circuito). Fallback ≠ resposta válida (0, vazio); origem FALLBACK. Um circuito por operação se latências diferentes.</p>`},
+{id:'a-arq',h:'Verso · RNF, trade-offs, microserviços',b:`<p><b>Microserviços</b>: + deploy e escala independentes, isolamento de falhas (se protegido), BD própria. − latência de rede, consistência distribuída, complexidade operacional, falhas em cascata. <b>Camadas</b>: modificabilidade, portabilidade, reutilização; transações locais; mais simples.</p>
+<p><b>PictuRAS</b>: Nginx → API Gateway (JWT) → users, projects (orquestra), subscriptions, imageStorage; RabbitMQ (uma fila por ferramenta); ferramentas de imagem = 1 serviço cada (pipeline distribuído); <u>video_tool único</u>, prefetch=1 (pipeline monolith); wsGateway → progresso. Alternativas: 1 serviço por efeito (modularidade, − desempenho) · competing consumers / fila por tipo (elasticidade).</p>
+<p><b>Trade-offs</b>: intermediário = modificabilidade ↑ desempenho ↓ · mais recursos = custo ↑ · cache = consistência. <b>Táticas</b>: disponibilidade (deteção: ping/echo, heartbeat, exceções; recuperação: votação, redundância ativa/passiva; prevenção: remoção, transações, monitor). Desempenho: procura, gestão (concorrência, réplicas, cache, + recursos), arbitragem. Disponibilidade = MTBF/(MTBF+MTTR).</p>
+<p><b>Cenário de qualidade</b>: fonte · estímulo · artefacto · ambiente · resposta · medida. <b>Fase 2</b>: RNF → quantificar → baseline → refactoring → medir de novo; testes de regressão.</p>`},
+{id:'a-resp',h:'Verso · Como responder (25 min por pergunta)',b:`<p>Para cada alínea: <b>afirmação</b> → <b>justificação</b> (princípio ou regra da aula) → <b>exemplo concreto</b> (o caso ou o PictuRAS) → <b>trade-off / limite</b> → <b>o que mudaria</b>.</p><p>Identificar a alínea (a, b, c) à esquerda. Letra legível, sem rasuras: a correção é digitalizada.</p>`}
+];
+
+/* ======================= CHEATSHEET ======================= */
+const cheat=`<h3>O teste deste ano (aviso do professor)</h3>
+<ul><li>100 minutos, <b>4 perguntas de desenvolvimento</b>, 5 valores cada (≈ 25 min cada), divididas em alíneas.</li>
+<li>Análise crítica e decisão fundamentada sobre <b>situações concretas</b> (contextos da UC e PictuRAS): analisar propostas, identificar problemas ou trade-offs, justificar o que mudarias e porquê.</li>
+<li>Conteúdos: escrita de requisitos e RF vs RNF; princípios de conceção; <b>Strategy, Observer e Circuit Breaker</b> (o que fazem, quando se aplicam, onde falham, como se usam); RNF e trade-offs arquiteturais na evolução, sobretudo com microserviços.</li>
+<li>Consulta: uma folha A4 frente e verso <b>manuscrita por ti</b> (nada impresso).</li>
+<li>Correção digitalizada com apoio de ferramentas: letra legível, cada alínea identificada, sem respostas soltas nem rasuras.</li>
+<li>Para aprovar, nota do teste ≥ 9,0 [slide 0].</li></ul>
+<h3>Esqueleto de uma resposta</h3>
+<ol><li><b>Responde à pergunta na primeira frase</b> (“Sim, o Strategy é adequado porque…”).</li><li><b>Justifica</b> com o princípio ou a regra da aula (dá-lhe o nome).</li><li><b>Concretiza</b> com o caso: nomes das classes, dos serviços, dos requisitos.</li><li><b>Trade-off ou limite</b>: o que se perde, quando não funciona.</li><li><b>Decisão</b>: o que mudarias, e o que fica igual.</li></ol>
+<h3>Os três padrões numa tabela</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Strategy</th><th>Observer</th><th>Circuit Breaker</th></tr></thead><tbody>
+<tr><td>Problema</td><td>Algoritmo com muitas variantes num if/else</td><td>Quem precisa de saber quando algo muda?</td><td>Uma dependência lenta derruba o sistema</td></tr>
+<tr><td>Ideia</td><td>Uma interface, várias implementações intermutáveis</td><td>Um-para-muitos; o subject notifica</td><td>Intermediário com estado que decide se a chamada avança</td></tr>
+<tr><td>Papéis</td><td>Cliente, Contexto, Estratégia, Concretas</td><td>Cliente, Subject, Observer, ConcreteObservers</td><td>Cliente, CircuitBreaker, Operação, Fallback</td></tr>
+<tr><td>Decisão-chave</td><td>Onde ficam os dados (args, construtor, contexto)</td><td>Pull, push valor, push evento</td><td>failureThreshold, timeout, successThreshold, requestTimeout; o que conta como falha; fallback</td></tr>
+<tr><td>Onde falha</td><td>Poucas variantes; dados heterogéneos; estado partilhado</td><td>Síncrono lento; exceções; observadores esquecidos</td><td>Parâmetros mal afinados; fallback enganador; concorrência em HALF_OPEN</td></tr>
+<tr><td>PictuRAS</td><td>Exportação JPEG/PNG/WebP (Ex. 8)</td><td>Novos filtros (Ex. 9)</td><td>API externa de vídeo (Ex. 10)</td></tr></tbody></table></div>
+<h3>Microserviços: o que dizer</h3>
+<p>Vantagens: implantação e escala independentes, isolamento de falhas, base de dados por serviço, tecnologia por serviço. Custos: latência de rede, consistência distribuída, complexidade operacional, falhas em cascata sem proteção. A decisão depende dos RNF prioritários e do risco: para um sistema pequeno, camadas pode ser melhor.</p>`;
+
+const inc=`<ol>
+<li><b>Data do teste:</b> sexta 18/12, às 16:00 (confirmado por ti). O slide 0 ainda diz “Test Dec 16; Exam Jan 20 (both to be confirmed)”: a data do teste mudou; a do exame (20/01) continua por confirmar.</li>
+<li><b>Nenhuma prova tem resolução.</b> As respostas modelo são minhas, com a fonte indicada. Os PDFs de soluções resolvem os exercícios do livro, não as provas.</li>
+<li><b>Diagramas UML:</b> as provas antigas pediam diagramas de classes e de sequência. O aviso não diz que deixam de existir; prepara-te para esboçar um diagrama simples dentro de uma alínea.</li>
+<li><b>“Onde falha”</b> do Strategy e do Observer: os slides só dão os custos das variantes. O resto (observadores esquecidos, ordem, bloqueio síncrono; o cliente tem de conhecer as estratégias) vem de conhecimento geral ou do Refactoring.Guru citado no Ex. 8.</li>
+<li><b>Retry, Bulkhead, Timeout, Template Method e State</b> só são nomeados nos exercícios; a explicação não está nos slides.</li>
+<li><b>Princípios do slide 7:</b> os slides só listam os nomes (abstração, suficiência/completude/primitividade, separação de preocupações…); as definições que uso são as habituais, não do professor.</li>
+<li><b>V/F com “?”:</b> 2023/24 Q1 (“aspeto obrigatório”), Q5 (“alterações nos observados”, repetida em três provas) e Q6 (comunicação direta; tolerância a falhas).</li>
+<li><b>Valores numéricos</b> nas reescritas: os do livro (2 h, 30 °C, 2 s, 5 s) e do guia (≤ 1 s, 1080p) são das fontes; os que propus para o PictuRAS e o hotel (12 MP, 99 %, X s) são ilustrativos.</li>
+<li><b>RNF46 e RNF48 do PictuRAS como funcionais</b> e <b>F7 do hotel como mau caso de Observer:</b> análises minhas.</li>
+</ol>
+<h3>Contradições entre fontes</h3>
+<ol>
+<li><b>Strategy estrutural ou comportamental?</b> O slide 10 da aula teórica diz “strategy (structural)”; os slides das PL dizem “Padrões de desenho · Comportamental” (é também a classificação do GoF). As tuas notas (RASpartaEstaCadeira) copiam “Structural”. No teste: comportamental, e se for relevante refere que o slide 10 o põe como estrutural.</li>
+<li><b>Documento de requisitos do PictuRAS:</b> usa o ID RF47 para dois requisitos diferentes, e classifica como RNF requisitos que descrevem comportamento (RNF46, RNF48), contra a definição do slide 2 e a regra do guia (“um ID nunca se reutiliza”).</li>
+<li><b>Livro vs slide 4:</b> a solução do Exerc. 7.2 aceita como RF “The product shall use always menu screens to communicate with the users”, mas o slide 4 manda evitar referências a soluções de interface e a tecnologia nos requisitos.</li>
+</ol>`;
+
+return {casos,req,DEF,dec,vf,a4,cheat,inc,groups:[G_REQ,G_PRI,G_PAD,G_ARQ]};
+})();
+
+</script>
+<script>
+{
+const E=window.RAS;
+const KEY='ras-arcade-v1';
+/* Data do teste confirmada pela aluna: sexta 18/12/2026 às 16:00 (o slide 0 dizia "Dec 16, to be confirmed"). */
+const TEST_DATE=new Date(2026,11,18,16,0);
+const TEST_LABEL='Teste: sexta 18/12, 16:00 · Exame: 20/01 (a confirmar)';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(x,d=1)=>(Math.round(x*10**d)/10**d).toLocaleString('pt-PT',{maximumFractionDigits:d});
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mmss=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/6e4);return m+':'+String(Math.floor(ms%6e4/1e3)).padStart(2,'0')};
+
+const VF=E.vf.map(v=>Object.assign({ar:v.a==='?'?'<strong>incerta</strong>':v.a},v));
+
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S=Object.assign({xp:0,day:'',dayXp:0,miss:{},seen:{},box:{},tested:{},ach:{},draft:{},reqOk:{},decOk:0,vfOk:0,a4:{},boss:null},S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const LV=['Requisito candidato','User story','Baixo acoplamento','Alta coesão','Strategy','Observer','Circuit Breaker','Arquiteto de microserviços'];
+const GOAL=200;
+const ACH=[['first','Primeira resposta','Faz a primeira alínea de um caso'],['case','Caso fechado','Um caso completo com 80 % dos pontos-chave'],['allcases','Volta completa','Testar todos os casos práticos'],['req10','Revisor de requisitos','10 requisitos diagnosticados sem erros'],['dec20','Decisor','20 decisões certas'],['vf10','Combo 10','10 V/F certas seguidas'],['a4','Folha feita','Marcar as 5 secções da folha A4 como copiadas'],['boss10','Aprovado','10 ou mais no teste simulado'],['goal','Meta do dia','200 XP num só dia']];
+function lvl(xp){let l=0,need=100,acc=0;while(xp>=acc+need){acc+=need;l++;need=100+l*50}return{l,cur:xp-acc,need}}
+function toast(msg,isBig){const t=document.createElement('div');t.className='t'+(isBig?' big':'');t.textContent=msg;$('#toast').append(t);setTimeout(()=>t.remove(),isBig?3200:1500)}
+function boom(){if(reduced())return;const box=document.createElement('div');box.className='boom';const cols=['#ffd23f','#2449e8','#d9461c','#157a42','#7b2fd0'];for(let i=0;i<46;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%5];s.style.animationDelay=Math.random()*.35+'s';s.style.setProperty('--dx',(Math.random()*240-120)+'px');box.append(s)}document.body.append(box);setTimeout(()=>box.remove(),2400)}
+function ach(id){if(S.ach[id])return;const a=ACH.find(x=>x[0]===id);S.ach[id]=Date.now();save();toast('Conquista: '+a[1],true);boom()}
+function addXP(n){if(n<=0)return;if(S.day!==dayKey()){S.day=dayKey();S.dayXp=0}const before=lvl(S.xp).l;S.xp+=n;S.dayXp+=n;save();hud();toast('+'+n+' XP');const after=lvl(S.xp).l;if(after>before){toast('Subiste para o nível '+(after+1)+': '+LV[Math.min(after,LV.length-1)],true);boom()}if(S.dayXp>=GOAL&&S.dayXp-n<GOAL)ach('goal')}
+function hud(){if(S.day!==dayKey()){S.day=dayKey();S.dayXp=0;save()}const L=lvl(S.xp);$('#lvname').textContent='Nível '+(L.l+1)+' · '+LV[Math.min(L.l,LV.length-1)];$('#xpbar').style.width=(L.cur/L.need*100)+'%';$('#xptxt').textContent=L.cur+' / '+L.need+' XP para o próximo nível';$('#goalbar').style.width=Math.min(100,S.dayXp/GOAL*100)+'%';$('#goaltxt').textContent='Meta de hoje: '+S.dayXp+' / '+GOAL+' XP';const ms=TEST_DATE-new Date();$('#count').textContent=ms>0?TEST_LABEL+' · faltam '+Math.floor(ms/864e5)+' d '+Math.floor(ms%864e5/36e5)+' h':TEST_LABEL+' · é hoje (ou já passou). Boa sorte!'}
+
+let cur='home';
+const caseSrc=c=>`<span class="srcb ${/^(Prova|Teste|Exame)/.test(c.src)?'ex':''}">${/^(Prova|Teste|Exame)/.test(c.src)?'Pergunta de prova antiga (formato diferente do deste ano)':'Cenário de treino'}</span> <span class="small">${esc(c.src)}</span>`;
+
+/* ---------- Início ---------- */
+function home(){
+  const weak=E.casos.filter(c=>(S.box[c.id]||0)<3).length;
+  const tiles=[['#casos','Casos práticos','O formato do teste: um cenário, várias alíneas, 25 minutos. Escreves, comparas com a resposta modelo e marcas os pontos-chave.',weak+' de '+E.casos.length+' casos abaixo da box 3','t1'],
+    ['#requisitos','Clínica de requisitos','Requisitos reais (aulas, livro, PictuRAS, provas): é funcional ou não? que defeitos tem? como o reescreves?',Object.keys(S.reqOk).length+' de '+E.req.length+' sem erros','t2'],
+    ['#decisoes','Decisões rápidas','Que padrão? Que princípio está violado? Que trade-off? Escolha múltipla, sem penalização.',S.decOk+' certas até agora','t4'],
+    ['#vf','Aquecimento V/F','As afirmações das provas de 2021/22 e 2023/24. Já não sai V/F, mas obriga-te a saber as definições.',VF.length+' afirmações','t3'],
+    ['#teste','Teste simulado','4 perguntas × 5 valores, 100 minutos, uma por tema. No fim, autoavaliação pelos pontos-chave e nota /20.',S.boss!=null?'Recorde: '+fmt(S.boss)+' / 20':'Ainda sem nota','t5'],
+    ['#folha','Folha A4','Proposta de conteúdo para a tua folha de consulta. É para copiares à mão: folhas impressas não são aceites.',Object.keys(S.a4).length+' de '+E.a4.length+' secções copiadas','t7'],
+    ['#cheatsheet','Cheatsheet','Como responder, os três padrões numa tabela, microserviços, o que é incerto e as contradições entre fontes.','Para a véspera','t6']];
+  app.innerHTML=`<section class="hero"><h1>Escolhe uma missão</h1><p>O teste de RAS é de desenvolvimento: 4 perguntas de 5 valores em 100 minutos, sobre situações concretas e o PictuRAS. O treino principal são os <b>casos práticos</b>. A meta do dia são ${GOAL} XP.</p></section>
+  <div class="tiles">${tiles.map(t=>`<a class="tile ${t[4]}" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join('')}</div>
+  <h2>Conquistas</h2><div class="achs">${ACH.map(a=>`<div class="ach ${S.ach[a[0]]?'got':''}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join('')}</div>
+  <p class="small">O progresso e os rascunhos ficam guardados só neste browser. <button class="lnk" id="reset">Apagar o progresso</button></p>`;
+  const r=$('#reset');r.onclick=()=>{if(r.dataset.sure){localStorage.removeItem(KEY);location.reload()}else{r.dataset.sure=1;r.textContent='Tens a certeza? Carrega outra vez para apagar tudo'}};
+}
+
+/* ---------- Casos práticos ---------- */
+let K={mode:'list',id:null,queue:[],shown:{},end:0,tm:null};
+function casos(){clearInterval(K.tm);if(K.mode==='list')caseList();else casePlay()}
+function caseList(){
+  app.innerHTML=`<section class="hero"><h1>Casos práticos</h1><p>Cada caso é uma pergunta como a do teste: um cenário e várias alíneas. Escreve a tua resposta em cada alínea (fica guardada), depois abre a resposta modelo e marca os pontos-chave que tinhas. Os círculos são as boxes de Leitner (1 a 5): sobem com 80 % dos pontos, voltam à 1 abaixo de 50 %.</p></section>
+  <p class="tip">Ritmo do teste: 25 minutos por pergunta. Liga o cronómetro e escreve como se fosse a sério: afirmação, justificação com a regra da aula, exemplo do caso, trade-off.</p>
+  <div class="row"><button class="btn go big" id="weak">Treinar os 3 mais fracos</button></div>
+  ${E.groups.map(g=>`<h2>${esc(g)}</h2><div class="qlist">${E.casos.filter(c=>c.g===g).map(c=>`<div class="qi"><div><b>${esc(c.h)}</b><span class="dots" aria-label="box ${S.box[c.id]||0} de 5">${[1,2,3,4,5].map(i=>`<i class="${(S.box[c.id]||0)>=i?'on':''}"></i>`).join('')}</span><br><span class="small">${c.al.length} alíneas · ${/^(Prova|Teste|Exame)/.test(c.src)?'prova antiga':'cenário de treino'}</span></div><div class="row"><button class="btn sm go" data-c="${c.id}">Treinar</button></div></div>`).join('')}</div>`).join('')}`;
+  const go=ids=>{K={mode:'play',id:ids[0],queue:ids.slice(1),shown:{},end:0,tm:null};casePlay();window.scrollTo(0,0)};
+  $('#weak').onclick=()=>go(shuffle(E.casos).sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0)).slice(0,3).map(c=>c.id));
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go([b.dataset.c]));
+}
+function alHTML(c,a,shown,pref){
+  const k=c.id+'-'+a.l;
+  return`<article class="qcard al"><small>Alínea ${a.l})</small><p><b>${a.l})</b> ${esc(a.q)}</p>
+  <label class="fld wide"><span>A tua resposta${pref?'':' (fica guardada neste browser)'}:</span><textarea rows="6" data-d="${k}">${esc(S.draft[k]||'')}</textarea></label>
+  ${shown?`<h3>Marca os pontos-chave que tinhas</h3><div class="checks">${a.pk.map((p,i)=>`<label class="ck"><input type="checkbox" data-pk="${a.l}" data-i="${i}"><span>${esc(p)}</span></label>`).join('')}</div>
+  <details class="ans" open><summary>Resposta modelo</summary><div class="md">${a.ans}</div></details>`:`<button class="btn" data-show="${a.l}">Mostrar a resposta modelo</button>`}</article>`;
+}
+function casePlay(){
+  const c=E.casos.find(x=>x.id===K.id),allShown=c.al.every(a=>K.shown[a.l]);
+  app.innerHTML=`<div class="qhead"><button class="btn sm" id="back">← Lista</button>${K.queue.length?`<span>Faltam ${K.queue.length+1} casos</span>`:''}<span>Box ${S.box[c.id]||0} de 5</span><span class="timer" id="timer">${K.end?'':''}</span>${K.end?'':'<button class="btn sm" id="t25">Cronómetro 25 min</button>'}</div>
+  <article class="qcard big"><small>${esc(c.g)}</small><h2>${esc(c.h)}</h2><p>${caseSrc(c)}</p><div class="md ctx">${c.ctx}</div></article>
+  ${c.al.map(a=>alHTML(c,a,K.shown[a.l])).join('')}
+  ${c.inc?`<p class="tip"><b>Nota de fonte:</b> ${esc(c.inc)}</p>`:''}
+  <div class="row">${allShown?`<button class="btn go big" id="grade">Guardar e continuar</button>`:`<button class="btn go" id="showall">Mostrar todas as respostas modelo</button>`}</div>`;
+  $('#back').onclick=()=>{clearInterval(K.tm);K.mode='list';caseList();window.scrollTo(0,0)};
+  app.querySelectorAll('[data-d]').forEach(t=>t.oninput=()=>{S.draft[t.dataset.d]=t.value;save()});
+  app.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{K.shown[b.dataset.show]=1;ach('first');redrawKeep()});
+  if($('#showall'))$('#showall').onclick=()=>{c.al.forEach(a=>K.shown[a.l]=1);ach('first');redrawKeep()};
+  if($('#t25'))$('#t25').onclick=()=>{K.end=Date.now()+25*60e3;casePlay()};
+  if(K.end){const tick=()=>{const el=$('#timer');if(!el){clearInterval(K.tm);return}const left=K.end-Date.now();el.textContent=left>0?mmss(left):'Tempo!';if(left<=0){clearInterval(K.tm);toast('Passaram 25 minutos',true)}};clearInterval(K.tm);tick();K.tm=setInterval(tick,500)}
+  if($('#grade'))$('#grade').onclick=()=>{
+    const n=app.querySelectorAll('[data-pk]:checked').length,tot=c.al.reduce((s,a)=>s+a.pk.length,0),f=n/tot,b=S.box[c.id]||0;
+    S.box[c.id]=f>=.8?Math.min(5,b+1):f>=.5?Math.max(1,b):1;S.tested[c.id]=1;save();
+    addXP(3*n+(f>=.8?20:0));
+    if(f>=.8)ach('case');
+    if(E.casos.every(x=>S.tested[x.id]))ach('allcases');
+    toast(Math.round(f*100)+' % dos pontos-chave · '+(f>=.8?'sobe para a box '+S.box[c.id]:f>=.5?'fica na box '+S.box[c.id]:'volta à box 1'));
+    clearInterval(K.tm);
+    if(K.queue.length){K.id=K.queue.shift();K.shown={};K.end=0;casePlay();window.scrollTo(0,0)}else{K.mode='list';caseList();window.scrollTo(0,0);toast('Sessão de casos terminada!',true)}
+  };
+}
+function redrawKeep(){const y=window.scrollY,checked=[...app.querySelectorAll('[data-pk]:checked')].map(x=>x.dataset.pk+'-'+x.dataset.i);casePlay();checked.forEach(k=>{const [l,i]=k.split('-');const el=app.querySelector(`[data-pk="${l}"][data-i="${i}"]`);if(el)el.checked=true});window.scrollTo(0,y)}
+
+/* ---------- Clínica de requisitos ---------- */
+const TIPOS={F:'Funcional',NF:'Não funcional',X:'Não é requisito'};
+let RQ={i:null,done:false,order:[]};
+function nextReq(){if(!RQ.order.length)RQ.order=shuffle(E.req.map((_,i)=>i)).sort((a,b)=>(S.reqOk[E.req[a].id]?1:0)-(S.reqOk[E.req[b].id]?1:0));RQ.i=RQ.order.shift();RQ.done=false}
+function requisitos(){
+  if(RQ.i==null)nextReq();
+  const q=E.req[RQ.i];
+  app.innerHTML=`<section class="hero"><h1>Clínica de requisitos</h1><p>Lê o requisito. Diz se é funcional, não funcional ou se nem é um requisito; assinala os defeitos (pode haver vários, ou nenhum); escreve a tua reescrita. Depois comparas.</p></section>
+  <article class="qcard big"><small>${esc(q.src)}${S.reqOk[q.id]?' · ✓ já acertaste':''}</small><p class="req">“${esc(q.s)}”</p></article>
+  <fieldset class="choice"><legend>1. Tipo</legend>${Object.entries(TIPOS).map(([k,v])=>`<label><input type="radio" name="tipo" value="${k}" ${RQ.done?'disabled':''}> <span>${v}</span></label>`).join('')}<b class="mark" id="mtipo"></b></fieldset>
+  <h3>2. Defeitos</h3><div class="checks">${Object.entries(E.DEF).map(([k,v])=>`<label class="ck" data-dk="${k}"><input type="checkbox" value="${k}" ${RQ.done?'disabled':''}><span>${esc(v)}</span></label>`).join('')}</div>
+  <label class="fld wide"><span>3. A tua reescrita (não é corrigida automaticamente):</span><textarea id="rw" rows="3"></textarea></label>
+  <div class="row"><button class="btn go" id="rchk">Verificar</button><button class="btn" id="rnext">Outro requisito</button></div>
+  <div id="rfb" aria-live="polite"></div>`;
+  $('#rnext').onclick=()=>{nextReq();requisitos()};
+  $('#rchk').onclick=()=>{
+    if(RQ.done)return;RQ.done=true;
+    const t=app.querySelector('input[name=tipo]:checked'),tok=!!t&&q.tipo.includes(t.value);
+    const sel=new Set([...app.querySelectorAll('.checks input:checked')].map(x=>x.value)),want=new Set(q.d);
+    let hit=0,extra=0;Object.keys(E.DEF).forEach(k=>{const s=sel.has(k),w=want.has(k);const lab=app.querySelector(`[data-dk="${k}"]`);if(w&&s){hit++;lab.style.borderColor='var(--g)'}else if(w){lab.style.borderColor='var(--r)';lab.style.borderStyle='dashed'}else if(s){extra++;lab.style.textDecoration='line-through'}});
+    app.querySelectorAll('input').forEach(x=>x.disabled=true);
+    const m=$('#mtipo');m.className='mark '+(tok?'ok':'bad');m.textContent=tok?'✓':'✗ '+q.tipo.map(k=>TIPOS[k]).join(' ou ');
+    const perfect=tok&&hit===want.size&&!extra;
+    addXP((tok?5:0)+hit*4+(perfect?10:0));
+    if(perfect){S.reqOk[q.id]=1;save();if(Object.keys(S.reqOk).length>=10)ach('req10')}
+    const rw=$('#rw').value.trim();
+    $('#rfb').innerHTML=`<div class="fb ${perfect?'ok':'bad'}"><b>${perfect?'Diagnóstico certo!':`Tipo ${tok?'certo':'errado'} · ${hit} de ${want.size} defeitos${extra?' · '+extra+' a mais (riscados)':''}`}</b>
+    <p>Defeitos: <b>${q.d.map(k=>esc(E.DEF[k])).join('; ')}</b>. Contorno vermelho tracejado = falhaste.</p>
+    <p><b>Porquê:</b> ${q.w}</p><p><b>Reescrita modelo:</b> ${esc(q.fix)}</p>${rw?`<p class="small"><b>A tua:</b> ${esc(rw)}</p>`:''}</div>`;
+    $('#rfb').scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'});
+  };
+}
+
+/* ---------- Decisões rápidas ---------- */
+const DK=['Todos',...new Set(E.dec.map(d=>d.k))];
+let D={k:'Todos',r:null};
+function pickDec(){const pool=E.dec.filter(d=>D.k==='Todos'||d.k===D.k);return shuffle(pool.map(d=>[(S.miss[d.id]||0)*3+(S.seen[d.id]?0:2)+Math.random()*2.5,d]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1])).map(d=>({d,o:shuffle(d.o.map((t,i)=>({t,i})))}))}
+function decisoes(){
+  if(!D.r){app.innerHTML=`<section class="hero"><h1>Decisões rápidas</h1><p>Rondas de 10. Que padrão se aplica (ou nenhum)? Que princípio está violado? Que trade-off? Cada certa +1, errada 0. Cada resposta traz a justificação e a fonte.</p></section>
+    <div class="chips">${DK.map(k=>`<button class="chip ${k===D.k?'on':''}" data-k="${esc(k)}">${esc(k)} <small>${E.dec.filter(d=>k==='Todos'||d.k===k).length}</small></button>`).join('')}</div>
+    <div class="row"><button class="btn go big" id="dgo">Começar ronda</button></div>`;
+    app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{D.k=b.dataset.k;decisoes()});
+    $('#dgo').onclick=()=>{D.r={items:pickDec(),i:0,ok:0,ans:null,res:[]};decisoes()};return}
+  const R=D.r;
+  if(R.i>=R.items.length){
+    const bad=R.res.filter(x=>!x.ok);
+    app.innerHTML=`<section class="hero"><h1>Ronda terminada: ${R.ok} / ${R.items.length}</h1></section><div class="row"><button class="btn go big" id="dagain">Outra ronda</button><button class="btn" id="dchg">Mudar de baralho</button></div>
+    <h2>Revê o que falhaste</h2><div class="review">${bad.map(x=>`<div class="rv bad"><p>${esc(x.d.q)}</p><p><b>Certo: ${esc(x.d.o[x.d.a])}</b> <span class="small">(${esc(x.d.src)})</span></p><p class="small">${esc(x.d.w)}</p></div>`).join('')||'<p>Nada para rever.</p>'}</div>`;
+    $('#dagain').onclick=()=>{D.r={items:pickDec(),i:0,ok:0,ans:null,res:[]};decisoes()};$('#dchg').onclick=()=>{D.r=null;decisoes()};return}
+  const it=R.items[R.i],d=it.d;
+  app.innerHTML=`<div class="qhead"><span>${esc(d.k)} · ${R.i+1} / ${R.items.length}</span><span>Certas: ${R.ok}</span></div><div class="prog"><i style="width:${R.i/R.items.length*100}%"></i></div>
+  <article class="qcard"><small>${esc(d.src)}</small><p>${esc(d.q)}</p></article>
+  <div class="cards">${it.o.map((o,j)=>`<button class="mcard ${R.ans!=null?(o.i===d.a?'right':j===R.ans?'trap':''):''}" data-o="${j}" ${R.ans!=null?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+  ${R.ans!=null?`<div class="fb ${it.o[R.ans].i===d.a?'ok':'bad'}"><b>${it.o[R.ans].i===d.a?'Certo!':'Não: '+esc(d.o[d.a])}</b><p>${esc(d.w)}</p><button class="btn go" id="dnx">Seguinte</button></div>`:''}`;
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{R.ans=+b.dataset.o;const ok=it.o[R.ans].i===d.a;S.seen[d.id]=1;if(ok){R.ok++;S.decOk++;if(S.miss[d.id])S.miss[d.id]--;addXP(8);if(S.decOk>=20)ach('dec20')}else S.miss[d.id]=(S.miss[d.id]||0)+1;save();R.res.push({d,ok});decisoes()});
+  if(R.ans!=null){$('#dnx').onclick=()=>{R.i++;R.ans=null;if(R.i>=R.items.length)addXP(15);decisoes()};$('#dnx').focus({preventScroll:true})}
+}
+
+/* ---------- Aquecimento V/F ---------- */
+let Q=null,vfTopic='Todos';
+const TOP=['Todos',...new Set(VF.map(v=>v.t))];
+const inTopic=(v,t)=>t==='Todos'||v.t===t;
+function pickVF(n){const pool=VF.filter(v=>inTopic(v,vfTopic));return shuffle(pool.map(v=>[(S.miss[v.id]||0)*3+(S.seen[v.id]?0:2)+Math.random()*2.5,v]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]))}
+function vfView(){
+  if(Q)return drawQ();
+  app.innerHTML=`<section class="hero"><h1>Aquecimento V/F</h1><p>Afirmações reais das provas de 2021/22 e 2023/24. <b>Este ano já não há V/F</b>: serve só para fixar definições. Nas provas antigas, uma errada descontava uma certa.</p></section>
+  <div class="chips">${TOP.map(t=>`<button class="chip ${t===vfTopic?'on':''}" data-t="${esc(t)}">${esc(t)} <small>${VF.filter(v=>inTopic(v,t)).length}</small></button>`).join('')}</div>
+  <p class="tip">As marcadas como incertas não têm resposta segura nas fontes (as provas não têm resolução): lê a nota. Atalhos: V, F, S (saltar) e Enter (seguinte).</p>
+  <div class="row"><button class="btn go big" id="start">Começar ronda</button></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{vfTopic=b.dataset.t;vfView()});
+  $('#start').onclick=()=>{Q={items:pickVF(10),i:0,pts:0,res:[],combo:0,answered:false,over:false};drawQ()};
+}
+function drawQ(){
+  if(Q.over)return drawSummary();
+  const it=Q.items[Q.i];
+  app.innerHTML=`<div class="qhead"><span>Ronda · ${Q.i+1} / ${Q.items.length}</span><span>Pontos: ${Q.pts}</span><span class="combo ${Q.combo>=5?'hot':''}">Combo ${Q.combo}</span></div>
+  <div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div>
+  <article class="qcard"><small>${esc(it.t)} · ${esc(it.src)}</small><p>${esc(it.s)}</p></article>
+  <div class="vfrow"><button class="vbtn v" data-a="V">V<small>verdadeiro</small></button><button class="vbtn f" data-a="F">F<small>falso</small></button></div>
+  <button class="btn ghost wide" data-a="S">Não sei, deixo em branco</button><div id="fb" aria-live="polite"></div>`;
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+}
+function answer(a){
+  if(!Q||Q.answered||Q.over)return;
+  const it=Q.items[Q.i];Q.answered=true;S.seen[it.id]=1;
+  const r=a==='S'?'skip':it.a==='?'?'trap':a===it.a?'ok':'bad';
+  if(r==='ok'){Q.pts++;Q.combo++;S.vfOk++;if(S.miss[it.id])S.miss[it.id]--;addXP(6);if(Q.combo>=10)ach('vf10')}
+  else if(r==='bad'){Q.pts--;Q.combo=0;S.miss[it.id]=(S.miss[it.id]||0)+1}else if(r==='skip')Q.combo=0;else addXP(3);
+  Q.res.push({it,a,r});save();
+  const lab={ok:'Certo!',bad:'Errado',skip:'Em branco',trap:'Incerta: nenhuma fonte decide esta. Lê a nota'}[r];
+  $('#fb').innerHTML=`<div class="fb ${r}"><b>${lab}</b><p>Resposta: <b>${it.ar}</b></p><p><b>Porquê:</b> ${esc(it.w)}</p><button class="btn go" id="nx">Seguinte (Enter)</button></div>`;
+  app.querySelectorAll('[data-a]').forEach(b=>{b.disabled=true;if(b.dataset.a===it.a)b.classList.add('right');if(b.dataset.a===a&&r==='bad')b.classList.add('wrong')});
+  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
+}
+function next(){if(!Q||Q.over)return;Q.i++;Q.answered=false;if(Q.i>=Q.items.length){Q.over=true;addXP(10)}drawQ()}
+function drawSummary(){
+  const c=r=>Q.res.filter(x=>x.r===r).length,list=Q.res.filter(x=>x.r!=='ok');
+  app.innerHTML=`<section class="hero"><h1>Ronda terminada</h1><p>${c('ok')} certas, ${c('bad')} erradas, ${c('skip')} em branco${c('trap')?', '+c('trap')+' incertas':''}.</p></section>
+  <div class="row"><button class="btn go big" id="again">Outra ronda</button><button class="btn" id="chg">Mudar de tema</button></div>
+  <h2>Revê o que não acertaste</h2><div class="review">${list.map(x=>`<div class="rv ${x.r}"><p>${esc(x.it.s)}</p><p><b>Tu: ${x.a==='S'?'em branco':x.a} · Guia: ${x.it.ar}</b> <span class="small">(${esc(x.it.src)})</span></p><p class="small">${esc(x.it.w)}</p></div>`).join('')||'<p>Nada para rever.</p>'}</div>`;
+  $('#again').onclick=()=>{Q={items:pickVF(10),i:0,pts:0,res:[],combo:0,answered:false,over:false};drawQ()};
+  $('#chg').onclick=()=>{Q=null;vfView()};
+}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  if(cur==='vf'&&Q&&!Q.over){const k=e.key.toLowerCase();if(!Q.answered&&(k==='v'||k==='f'||k==='s')){e.preventDefault();answer(k.toUpperCase())}else if(Q.answered&&k==='enter'){e.preventDefault();next()}}
+});
+
+/* ---------- Teste simulado ---------- */
+let B=null;
+function newBoss(){return{qs:E.groups.map(g=>shuffle(E.casos.filter(c=>c.g===g))[0]),end:Date.now()+100*60e3,over:false,ans:{},tm:null}}
+function teste(){
+  if(B&&!B.over)return drawBoss();
+  if(B&&B.over)return drawBossEnd();
+  app.innerHTML=`<section class="hero"><h1>Teste simulado</h1><p>4 perguntas, uma por tema (requisitos, princípios, padrões, RNF e microserviços), 5 valores cada, 100 minutos. Escreves tudo sem ver respostas. No fim, para cada alínea, marcas os pontos-chave que cobriste: a nota da pergunta é 5 × a fração média de pontos cobertos.</p></section>
+  <p class="tip">É uma autoavaliação: sê exigente. Só marques um ponto se o escreveste de forma explícita e justificada. Treina também a letra: no teste real a correção é digitalizada.</p>
+  <div class="row"><button class="btn go big" id="bgo">Começar (100 min)</button></div>`;
+  $('#bgo').onclick=()=>{B=newBoss();drawBoss()};
+}
+function drawBoss(){
+  clearInterval(B.tm);
+  app.innerHTML=`<div class="qhead"><span>Teste simulado · 4 × 5 valores</span><span class="timer" id="timer"></span></div>
+  ${B.qs.map((c,qi)=>`<article class="qcard big"><small>Pergunta ${qi+1} · 5 valores · ${esc(c.g)}</small><h2>${esc(c.h)}</h2><p>${caseSrc(c)}</p><div class="md ctx">${c.ctx}</div></article>
+  ${c.al.map(a=>`<article class="qcard al"><p><b>${qi+1}${a.l})</b> ${esc(a.q)}</p><label class="fld wide"><span>Resposta:</span><textarea rows="5" data-b="${qi}-${a.l}">${esc(B.ans[qi+'-'+a.l]||'')}</textarea></label></article>`).join('')}`).join('')}
+  <div class="row"><button class="btn go big" id="bend">Entregar</button></div>`;
+  app.querySelectorAll('[data-b]').forEach(t=>t.oninput=()=>{B.ans[t.dataset.b]=t.value});
+  $('#bend').onclick=endBoss;
+  const tick=()=>{const left=B.end-Date.now();if(left<=0){toast('Acabou o tempo!',true);endBoss();return}const el=$('#timer');if(el)el.textContent=mmss(left)};tick();B.tm=setInterval(tick,500);
+}
+function endBoss(){clearInterval(B.tm);if(B.over)return;B.over=true;B.graded=false;drawBossEnd();window.scrollTo(0,0)}
+function drawBossEnd(){
+  app.innerHTML=`<section class="hero"><h1>${B.graded?'Nota: '+fmt(B.grade)+' / 20':'Autoavaliação'}</h1><p>${B.graded?B.per.map((s,i)=>'P'+(i+1)+': '+fmt(s)+' / 5').join(' · ')+(B.grade>=9?' · Acima dos 9,0 necessários.':' · Abaixo dos 9,0 necessários: repete os casos mais fracos.'):'Para cada alínea, lê a tua resposta, depois a resposta modelo, e marca os pontos-chave que cobriste. Carrega em “Calcular a nota” no fim.'}</p></section>
+  ${B.qs.map((c,qi)=>`<h2>Pergunta ${qi+1}: ${esc(c.h)}</h2>${c.al.map(a=>{const k=qi+'-'+a.l;return`<article class="qcard al"><p><b>${qi+1}${a.l})</b> ${esc(a.q)}</p>${B.ans[k]?`<details class="ans"><summary>A tua resposta</summary><p class="draft">${esc(B.ans[k])}</p></details>`:'<p class="small">Em branco.</p>'}
+  <div class="checks">${a.pk.map((p,i)=>`<label class="ck"><input type="checkbox" data-g="${k}" data-i="${i}" ${B.graded?'disabled':''} ${B.pk&&B.pk[k+'-'+i]?'checked':''}><span>${esc(p)}</span></label>`).join('')}</div>
+  <details class="ans"><summary>Resposta modelo</summary><div class="md">${a.ans}</div></details></article>`}).join('')}`).join('')}
+  <div class="row">${B.graded?'<button class="btn go big" id="bagain">Outro teste</button><button class="btn" id="bhome">Voltar ao início</button>':'<button class="btn go big" id="bcalc">Calcular a nota</button>'}</div>`;
+  if(!B.graded)$('#bcalc').onclick=()=>{
+    B.pk={};app.querySelectorAll('[data-g]:checked').forEach(x=>B.pk[x.dataset.g+'-'+x.dataset.i]=1);
+    B.per=B.qs.map((c,qi)=>5*c.al.reduce((s,a)=>s+a.pk.filter((_,i)=>B.pk[qi+'-'+a.l+'-'+i]).length/a.pk.length,0)/c.al.length);
+    B.grade=B.per.reduce((s,x)=>s+x,0);B.graded=true;if(S.boss==null||B.grade>S.boss)S.boss=B.grade;save();addXP(Math.round(B.grade*5));if(B.grade>=10)ach('boss10');
+    drawBossEnd();window.scrollTo(0,0)};
+  else{$('#bagain').onclick=()=>{B=newBoss();drawBoss();window.scrollTo(0,0)};$('#bhome').onclick=()=>{B=null;location.hash='#home'}}
+}
+
+/* ---------- Folha A4 ---------- */
+function folha(){
+  app.innerHTML=`<section class="hero"><h1>Folha A4 de consulta</h1><p>Uma proposta de conteúdo para a tua folha (frente e verso). <b>Tem de ser manuscrita por ti</b>: o professor não aceita folhas impressas, fotocópias nem colagens. Copiar à mão também é uma forma de estudar.</p></section>
+  <p class="tip">Corta o que já sabes de cor e acrescenta o que te falha nos casos. Marca cada secção quando a tiveres copiado.</p>
+  <div class="a4">${E.a4.map(s=>`<article class="qcard"><small>${esc(s.h)}</small><div class="md">${s.b}</div><label class="ck"><input type="checkbox" data-a4="${s.id}" ${S.a4[s.id]?'checked':''}><span>Já copiei esta secção à mão</span></label></article>`).join('')}</div>`;
+  app.querySelectorAll('[data-a4]').forEach(x=>x.onchange=()=>{if(x.checked){S.a4[x.dataset.a4]=1;addXP(10)}else delete S.a4[x.dataset.a4];save();if(E.a4.every(s=>S.a4[s.id]))ach('a4')});
+}
+
+/* ---------- Cheatsheet ---------- */
+function cheatsheet(){
+  app.innerHTML=`<section class="hero"><h1>Cheatsheet</h1><p>Lê na véspera e outra vez antes de entrar.</p></section>
+  <div class="formulas"><div class="fx">Disponibilidade = MTBF / (MTBF + MTTR) [slide 9]</div><div class="fx">Risco = probabilidade de falha × impacto [slide 8]</div>
+  <div class="fx">Cenário de qualidade: fonte do estímulo · estímulo · artefacto · ambiente · resposta · medida da resposta</div>
+  <div class="fx">Requisito: atómico · verificável · inequívoco · sem solução técnica · rastreável · FANBOYS = for, and, nor, but, or, yet, so</div></div>
+  <div class="md">${E.cheat}</div><h2>O que continua incerto</h2><div class="md">${E.inc}</div>`;
+}
+
+const R={home,casos,requisitos,decisoes,vf:vfView,teste,folha,cheatsheet};
+function route(){
+  if(B)clearInterval(B.tm);clearInterval(K.tm);
+  const h=location.hash.slice(1);cur=R[h]?h:'home';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  R[cur]();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+hud();setInterval(hud,60000);
+route();
+}
+
+</script>
+</body>
+</html>

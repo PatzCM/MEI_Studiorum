@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEI Studiorum: página principal</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#121318);--card:light-dark(#fff,#1c1e25);--ink:light-dark(#1d2433,#eceef3);--mut:light-dark(#5b6475,#a5acba);--line:light-dark(#d9dee7,#323644);--esr:light-dark(#1f5fbf,#7fa8ff);--daa:light-dark(#1d7a46,#5fd497);--ras:light-dark(#6b3fb5,#bf9cff);--y:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+main{max-width:62rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.15;margin:.4rem 0 .2rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .6rem}
+h3{margin:.1rem 0 .2rem;font-size:1.15rem}
+p{margin:.4rem 0}
+a{color:var(--esr)}
+.sub{color:var(--mut);max-width:60ch}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.jump a{padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;border-top:6px solid var(--c,var(--line))}
+.esr{--c:var(--esr)}.daa{--c:var(--daa)}.ras{--c:var(--ras)}
+.card .tag{font-size:.85rem;color:var(--mut)}
+.card ul{list-style:none;padding:0;margin:.5rem 0 0}
+.card li{margin:.3rem 0}
+.game{display:grid;gap:.4rem;text-decoration:none;color:#17171c;background:var(--y);border:3px solid #17171c;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 5px 0 #17171c;transition:transform .1s}
+.game:hover{transform:translateY(-3px)}
+.game b{font-size:1.45rem;letter-spacing:.02em}
+.game small{font-weight:700}
+.game.off{background:var(--card);color:var(--mut);border-style:dashed;border-color:var(--line);box-shadow:none}
+.game.off:hover{transform:none}
+.fmt{display:inline-block;font-size:.7rem;font-weight:700;border-radius:3px;padding:.05rem .35rem;margin-right:.4rem;color:#fff;background:#555f6e;min-width:2.7rem;text-align:center}
+.fmt.html{background:#1f5fbf}.fmt.pdf{background:#c8102e}.fmt.docx{background:#2b579a}.fmt.md{background:#555f6e}.fmt.jogo{background:#17171c;color:var(--y)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:.7rem}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-content:center;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:light-dark(#eef1f6,#262a35)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;overflow-x:auto;font-size:.9rem;line-height:1.45}
+.note{border-left:5px solid #c9a400;background:light-dark(#fff8dc,#2a2714);border-radius:8px;padding:.7rem 1rem}
+footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>MEI Studiorum</h1>
+<p class="sub">Material de estudo do 1.º semestre do Mestrado em Engenharia Informática (UMinho): <b>ESR</b>, <b>DAA</b> e <b>RAS</b>. Há jogos para treinar para a prova, guias com a matéria e análise das provas dos anos anteriores.</p>
+<nav class="jump" aria-label="Secções">
+<a href="#jogos">Jogos</a><a href="#materia">Matéria</a><a href="#como">Como usar</a><a href="#estrutura">Onde está cada coisa</a><a href="#avisos">Avisos</a>
+</nav>
+
+<h2 id="jogos">Jogos de treino</h2>
+<p>Cada jogo é um único ficheiro HTML que abres no browser. Não precisas de instalar nada nem de ter conta, e o progresso (XP, níveis, flashcards) fica guardado nesse browser.</p>
+<div class="grid">
+<a class="game" href="1st-Semester/ESR/ESR%20Arcade.html"><b>ESR Arcade ▶</b><span>V/F relâmpago, contas infinitas (cliente-servidor vs P2P, playout, RTCP, PCM, FEC…), laboratório de multicast (IGMP/PIM), flashcards de desenvolvimento, boss e cheatsheet.</span><small>Engenharia de Serviços em Rede</small></a>
+<a class="game" href="1st-Semester/DAA/DAA%20Arcade.html"><b>DAA Arcade ▶</b><span>V/F dos G3 e G5 das provas, lacunas do G1, contas (matriz de confusão, Gini, Q-learning…), flashcards dos G2, boss G5 e cheatsheet.</span><small>Dados e Aprendizagem Automática</small></a>
+<a class="game" href="1st-Semester/RAS/RAS%20Arcade.html"><b>RAS Arcade ▶</b><span>Casos práticos no formato do teste (cenário + alíneas, 25 min), clínica de requisitos, decisões rápidas (Strategy, Observer, Circuit Breaker, princípios, trade-offs), teste simulado de 100 min, folha A4 e cheatsheet.</span><small>Requisitos e Arquiteturas de Software</small></a>
+</div>
+
+<h2 id="materia">Matéria por disciplina</h2>
+<div class="grid">
+<div class="card esr"><h3>ESR</h3><div class="tag">Engenharia de Serviços em Rede</div>
+<ul>
+<li><span class="fmt jogo">JOGO</span><a href="1st-Semester/ESR/ESR%20Arcade.html">ESR Arcade</a></li>
+<li><span class="fmt md">MD</span><a href="1st-Semester/ESR/ESR%20Guia%20de%20estudo.md">Guia de estudo (Markdown)</a></li>
+<li><span class="fmt html">HTML</span><a href="1st-Semester/ESR/ESR_STUDY_GUIDE.html">Guia de estudo (navegável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/ESR/ESR_STUDY_GUIDE.pdf">Guia de estudo</a> · <a href="1st-Semester/ESR/ESR_STUDY_GUIDE.docx">DOCX</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/ESR/ESR_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/ESR/ESR_QUICK_REVISION.pdf">Revisão rápida</a></li>
+</ul></div>
+<div class="card daa"><h3>DAA</h3><div class="tag">Dados e Aprendizagem Automática</div>
+<ul>
+<li><span class="fmt jogo">JOGO</span><a href="1st-Semester/DAA/DAA%20Arcade.html">DAA Arcade</a></li>
+<li><span class="fmt html">HTML</span><a href="1st-Semester/DAA/DAA_STUDY_GUIDE.html">Guia de estudo (navegável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/DAA/DAA_STUDY_GUIDE.pdf">Guia de estudo</a> · <a href="1st-Semester/DAA/DAA_STUDY_GUIDE.docx">DOCX</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/DAA/DAA_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/DAA/DAA_QUICK_REVISION.pdf">Revisão rápida</a></li>
+</ul></div>
+<div class="card ras"><h3>RAS</h3><div class="tag">Requisitos e Arquiteturas de Software</div>
+<ul>
+<li><span class="fmt jogo">JOGO</span><a href="1st-Semester/RAS/RAS%20Arcade.html">RAS Arcade</a></li>
+<li><span class="fmt html">HTML</span><a href="1st-Semester/RAS/RAS_STUDY_GUIDE.html">Guia de estudo (navegável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/RAS/RAS_STUDY_GUIDE.pdf">Guia de estudo</a> · <a href="1st-Semester/RAS/RAS_STUDY_GUIDE.docx">DOCX</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/RAS/RAS_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/RAS/RAS_QUICK_REVISION.pdf">Revisão rápida</a></li>
+</ul></div>
+</div>
+<p style="margin-top:1rem"><b>Comum às três disciplinas:</b> <a href="1st-Semester/README.html">Página do 1.º semestre</a> (sessões de orientação) · <a href="1st-Semester/study_plan.html">Plano de estudo</a> · <a href="1st-Semester/STUDY_OVERVIEW.pdf">Visão geral (PDF)</a> · <a href="1st-Semester/source_inventory.html">Inventário das fontes</a></p>
+
+<h2 id="como">Como usar</h2>
+<div class="box">
+<ol class="steps">
+<li><b>Obtém os ficheiros.</b> No GitHub carrega em <i>Code → Download ZIP</i> e descomprime, ou faz <code>git clone https://github.com/PatzCM/MEI_Studiorum.git</code>. O GitHub mostra os PDF, mas não corre os ficheiros HTML: esses têm de ser abertos a partir da tua cópia.</li>
+<li><b>Abre esta página</b> (<code>index.html</code>, na raiz) no browser. Todos os links são relativos e funcionam sem internet. Só a letra dos jogos vem do Google Fonts; sem rede usa-se uma letra do sistema.</li>
+<li><b>Começa pelo guia da disciplina</b> (secção A: formato da prova) e depois treina no jogo. Uma ronda de jogo demora 3 a 5 minutos.</li>
+<li><b>Na véspera</b>, lê a revisão rápida (PDF) e a cheatsheet do jogo, e faz o boss.</li>
+</ol>
+</div>
+
+<h3 style="margin-top:1.4rem">O que há em cada jogo</h3>
+<div class="scroll"><table>
+<thead><tr><th>Modo</th><th>ESR Arcade</th><th>DAA Arcade</th></tr></thead>
+<tbody>
+<tr><td>V/F relâmpago</td><td>Rondas de 10, com penalização por resposta errada e combos</td><td>Afirmações reais dos G3/G5 e dos slides; uma errada anula uma certa (regra do G5); modo G3 para escreveres a justificação</td></tr>
+<tr><td>Contas</td><td>Distribuição de ficheiros, playout, RTCP, PCM, VoIP, FEC, handshakes</td><td>Matriz de confusão, Gini, MAE/MSE/RMSE, escala, voting, descida do gradiente, sigmoide, K-means, hinge, Q-learning/SARSA</td></tr>
+<tr><td>Laboratório</td><td>Multicast: ordenar mensagens IGMP/PIM numa topologia</td><td>Lacunas (G1), com as frases reais. A correção de código (G4) saiu da prova em 2026/27 e ficou só como arquivo.</td></tr>
+<tr><td>Flashcards</td><td colspan="2">Perguntas de desenvolvimento com a resposta completa e os pontos-chave; repetição espaçada (boxes 1 a 5)</td></tr>
+<tr><td>Boss</td><td>15 V/F em 7 minutos, nota /20</td><td>4 perguntas reais do G5 em 6 minutos, nota /20</td></tr>
+<tr><td>Cheatsheet</td><td colspan="2">Fórmulas, conceitos que se confundem, o que está incerto e contradições entre fontes</td></tr>
+</tbody></table></div>
+<p style="margin-top:.8rem"><b>RAS Arcade</b> é diferente, porque o teste de RAS é só de desenvolvimento (4 perguntas × 5 valores, 100 min): <b>casos práticos</b> com alíneas, resposta modelo e pontos-chave (o modo principal), <b>clínica de requisitos</b> (RF/RNF, defeitos, reescrita), <b>decisões rápidas</b> (padrões, princípios, trade-offs), <b>aquecimento V/F</b> das provas antigas, <b>teste simulado</b> com autoavaliação, <b>folha A4</b> (para copiar à mão) e <b>cheatsheet</b>.</p>
+<p class="note" style="margin-top:1rem">O progresso fica no <code>localStorage</code> do browser onde jogas. Mudar de browser ou de computador começa do zero. Para apagar o progresso, usa o botão no fim da página inicial do jogo.</p>
+
+<h2 id="estrutura">Onde está cada coisa</h2>
+<pre>MEI_Studiorum/
+├── index.html                 ← esta página
+├── README.md                  ← o mesmo em texto, para o GitHub
+└── 1st-Semester/
+    ├── README.html / .md      ← página do semestre e sessões de orientação
+    ├── study_plan.*           ← plano de estudo por sessões
+    ├── STUDY_OVERVIEW.*       ← visão geral das três disciplinas
+    ├── source_inventory.*     ← lista das fontes usadas
+    ├── ESR/                   ← ESR Arcade.html + guias, análise de provas, revisão
+    ├── DAA/                   ← DAA Arcade.html + guias, análise de provas, revisão
+    ├── RAS/                   ← RAS Arcade.html + guias, análise de provas, revisão
+    └── _build/                ← código que gera os guias (build.py + src/*.md)</pre>
+
+<h2 id="avisos">Avisos</h2>
+<ul>
+<li>Este material é de estudantes e <b>não é oficial</b>. As provas dos anos anteriores não vêm com resolução: as respostas foram escritas a partir dos slides, das PL e das fichas.</li>
+<li>Quando uma resposta não está nas fontes, aparece marcada como <b>incerta</b>. As contradições entre slides estão listadas na cheatsheet de cada jogo.</li>
+<li>Os enunciados, slides e fichas dos docentes <b>não estão neste repositório</b>; pede-os nos canais da UC.</li>
+</ul>
+
+<footer>Para regenerar os guias: <code>python 1st-Semester/_build/build.py</code> (precisa da biblioteca <code>markdown</code>, do Google Chrome e do Microsoft Word). Os jogos são HTML independentes e não passam pelo build.</footer>
+</main>
+</body>
+</html>
