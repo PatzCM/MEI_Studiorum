@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEI Studiorum: página principal</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#121318);--card:light-dark(#fff,#1c1e25);--ink:light-dark(#1d2433,#eceef3);--mut:light-dark(#5b6475,#a5acba);--line:light-dark(#d9dee7,#323644);--esr:light-dark(#1f5fbf,#7fa8ff);--daa:light-dark(#1d7a46,#5fd497);--ras:light-dark(#6b3fb5,#bf9cff);--y:#ffd23f}
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#121318);--card:light-dark(#fff,#1c1e25);--ink:light-dark(#1d2433,#eceef3);--mut:light-dark(#5b6475,#a5acba);--line:light-dark(#d9dee7,#323644);--esr:light-dark(#1f5fbf,#7fa8ff);--daa:light-dark(#1d7a46,#5fd497);--ras:light-dark(#6b3fb5,#bf9cff);--eg:light-dark(#b5470b,#ff9d66);--y:#ffd23f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
 main{max-width:62rem;margin:0 auto;padding:1.5rem 1rem 4rem}
@@ -14,12 +14,13 @@ h2{font-size:1.35rem;margin:2.2rem 0 .6rem}
 h3{margin:.1rem 0 .2rem;font-size:1.15rem}
 p{margin:.4rem 0}
 a{color:var(--esr)}
+code{overflow-wrap:anywhere}
 .sub{color:var(--mut);max-width:60ch}
 .jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .jump a{padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;border-top:6px solid var(--c,var(--line))}
-.esr{--c:var(--esr)}.daa{--c:var(--daa)}.ras{--c:var(--ras)}
+.esr{--c:var(--esr)}.daa{--c:var(--daa)}.ras{--c:var(--ras)}.eg{--c:var(--eg)}
 .card .tag{font-size:.85rem;color:var(--mut)}
 .card ul{list-style:none;padding:0;margin:.5rem 0 0}
 .card li{margin:.3rem 0}
@@ -47,7 +48,7 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 <body>
 <main>
 <h1>MEI Studiorum</h1>
-<p class="sub">Material de estudo do 1.º semestre do Mestrado em Engenharia Informática (UMinho): <b>ESR</b>, <b>DAA</b> e <b>RAS</b>. Há jogos para treinar para a prova, guias com a matéria e análise das provas dos anos anteriores.</p>
+<p class="sub">Material de estudo do 1.º semestre do Mestrado em Engenharia Informática (UMinho): <b>ESR</b>, <b>DAA</b>, <b>RAS</b> e <b>EG</b>. Há jogos para treinar para a prova, guias com a matéria e análise das provas dos anos anteriores.</p>
 <nav class="jump" aria-label="Secções">
 <a href="#jogos">Jogos</a><a href="#materia">Matéria</a><a href="#como">Como usar</a><a href="#estrutura">Onde está cada coisa</a><a href="#avisos">Avisos</a>
 </nav>
@@ -58,6 +59,7 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 <a class="game" href="1st-Semester/ESR/ESR%20Arcade.html"><b>ESR Arcade ▶</b><span>V/F relâmpago, contas infinitas (cliente-servidor vs P2P, playout, RTCP, PCM, FEC…), laboratório de multicast (IGMP/PIM), flashcards de desenvolvimento, boss e cheatsheet.</span><small>Engenharia de Serviços em Rede</small></a>
 <a class="game" href="1st-Semester/DAA/DAA%20Arcade.html"><b>DAA Arcade ▶</b><span>V/F dos G3 e G5 das provas, lacunas do G1, contas (matriz de confusão, Gini, Q-learning…), flashcards dos G2, boss G5 e cheatsheet.</span><small>Dados e Aprendizagem Automática</small></a>
 <a class="game" href="1st-Semester/RAS/RAS%20Arcade.html"><b>RAS Arcade ▶</b><span>Casos práticos no formato do teste (cenário + alíneas, 25 min), clínica de requisitos, decisões rápidas (Strategy, Observer, Circuit Breaker, princípios, trade-offs), teste simulado de 100 min, folha A4 e cheatsheet.</span><small>Requisitos e Arquiteturas de Software</small></a>
+<a class="game" href="1st-Semester/EG/EG%20Arcade.html"><b>EG Arcade ▶</b><span>Gramáticas de atributos e transformações de AST em Lark no formato do teste, escolha múltipla (as 32 das provas e 126 novas), caça ao bug, exercícios infinitos, teste simulado de 2 h e cheatsheet.</span><small>Engenharia Gramatical</small></a>
 </div>
 
 <h2 id="materia">Matéria por disciplina</h2>
@@ -87,8 +89,16 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 <li><span class="fmt pdf">PDF</span><a href="1st-Semester/RAS/RAS_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
 <li><span class="fmt pdf">PDF</span><a href="1st-Semester/RAS/RAS_QUICK_REVISION.pdf">Revisão rápida</a></li>
 </ul></div>
+<div class="card eg"><h3>EG</h3><div class="tag">Engenharia Gramatical</div>
+<ul>
+<li><span class="fmt jogo">JOGO</span><a href="1st-Semester/EG/EG%20Arcade.html">EG Arcade</a></li>
+<li><span class="fmt html">HTML</span><a href="1st-Semester/EG/EG_STUDY_GUIDE.html">Guia de estudo (navegável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/EG/EG_STUDY_GUIDE.pdf">Guia de estudo</a> · <a href="1st-Semester/EG/EG_STUDY_GUIDE.docx">DOCX</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/EG/EG_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
+<li><span class="fmt pdf">PDF</span><a href="1st-Semester/EG/EG_QUICK_REVISION.pdf">Revisão rápida</a></li>
+</ul></div>
 </div>
-<p style="margin-top:1rem"><b>Comum às três disciplinas:</b> <a href="1st-Semester/README.html">Página do 1.º semestre</a> (sessões de orientação) · <a href="1st-Semester/study_plan.html">Plano de estudo</a> · <a href="1st-Semester/STUDY_OVERVIEW.pdf">Visão geral (PDF)</a> · <a href="1st-Semester/source_inventory.html">Inventário das fontes</a></p>
+<p style="margin-top:1rem"><b>Comum a ESR, DAA e RAS:</b> <a href="1st-Semester/README.html">Página do 1.º semestre</a> (sessões de orientação) · <a href="1st-Semester/study_plan.html">Plano de estudo</a> · <a href="1st-Semester/STUDY_OVERVIEW.pdf">Visão geral (PDF)</a> · <a href="1st-Semester/source_inventory.html">Inventário das fontes</a></p>
 
 <h2 id="como">Como usar</h2>
 <div class="box">
@@ -112,6 +122,7 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 <tr><td>Cheatsheet</td><td colspan="2">Fórmulas, conceitos que se confundem, o que está incerto e contradições entre fontes</td></tr>
 </tbody></table></div>
 <p style="margin-top:.8rem"><b>RAS Arcade</b> é diferente, porque o teste de RAS é só de desenvolvimento (4 perguntas × 5 valores, 100 min): <b>casos práticos</b> com alíneas, resposta modelo e pontos-chave (o modo principal), <b>clínica de requisitos</b> (RF/RNF, defeitos, reescrita), <b>decisões rápidas</b> (padrões, princípios, trade-offs), <b>aquecimento V/F</b> das provas antigas, <b>teste simulado</b> com autoavaliação, <b>folha A4</b> (para copiar à mão) e <b>cheatsheet</b>.</p>
+<p style="margin-top:.8rem"><b>EG Arcade</b> segue as 3 partes do teste de EG (2 h): <b>escolha múltipla</b> com a penalização real, <b>casos</b> de gramáticas de atributos e de transformação de AST com resposta modelo e pontos-chave, <b>caça ao bug</b> em código Lark e LarkAG, <b>exercícios infinitos</b> (slicing, FIRST/FOLLOW, intervalos…), <b>V/F</b>, <b>teste simulado</b> (as duas provas reais ou um aleatório) e <b>cheatsheet</b>.</p>
 <p class="note" style="margin-top:1rem">O progresso fica no <code>localStorage</code> do browser onde jogas. Mudar de browser ou de computador começa do zero. Para apagar o progresso, usa o botão no fim da página inicial do jogo.</p>
 
 <h2 id="estrutura">Onde está cada coisa</h2>
@@ -121,11 +132,12 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 └── 1st-Semester/
     ├── README.html / .md      ← página do semestre e sessões de orientação
     ├── study_plan.*           ← plano de estudo por sessões
-    ├── STUDY_OVERVIEW.*       ← visão geral das três disciplinas
+    ├── STUDY_OVERVIEW.*       ← visão geral de ESR, DAA e RAS
     ├── source_inventory.*     ← lista das fontes usadas
     ├── ESR/                   ← ESR Arcade.html + guias, análise de provas, revisão
     ├── DAA/                   ← DAA Arcade.html + guias, análise de provas, revisão
     ├── RAS/                   ← RAS Arcade.html + guias, análise de provas, revisão
+    ├── EG/                    ← EG Arcade.html + guias, análise de provas, revisão
     └── _build/                ← código que gera os guias (build.py + src/*.md)</pre>
 
 <h2 id="avisos">Avisos</h2>
@@ -135,7 +147,7 @@ footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
 <li>Os enunciados, slides e fichas dos docentes <b>não estão neste repositório</b>; pede-os nos canais da UC.</li>
 </ul>
 
-<footer>Para regenerar os guias: <code>python 1st-Semester/_build/build.py</code> (precisa da biblioteca <code>markdown</code>, do Google Chrome e do Microsoft Word). Os jogos são HTML independentes e não passam pelo build.</footer>
+<footer>Para regenerar os guias: <code>python 1st-Semester/_build/build.py</code> (precisa da biblioteca <code>markdown</code>, do Chrome ou Chromium, e do Word ou, fora do Windows, do LibreOffice). Os jogos são HTML independentes e não passam pelo build.</footer>
 </main>
 </body>
 </html>

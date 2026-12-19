@@ -1,10 +1,11 @@
-"""Gera HTML, PDF (Chrome headless) e DOCX (Word via COM) a partir dos ficheiros Markdown em src/.
+"""Gera HTML, PDF (Chrome headless) e DOCX (Word via COM, ou LibreOffice fora do Windows) a partir dos ficheiros Markdown em src/.
 
 Uso:  python build.py            (tudo)
       python build.py ESR        (só um curso)
-Requisitos: biblioteca Python `markdown`, Google Chrome, Microsoft Word (para DOCX).
+Requisitos: biblioteca Python `markdown`, Google Chrome ou Chromium, e Microsoft Word (Windows) ou
+LibreOffice (outros sistemas) para DOCX. A variável de ambiente CHROME indica outro executável.
 """
-import re, sys, subprocess, shutil, html as H
+import base64, os, re, sys, subprocess, shutil, html as H
 from pathlib import Path
 import markdown
 
@@ -12,7 +13,9 @@ BUILD = Path(__file__).resolve().parent
 OUT = BUILD.parent
 SRC = BUILD / "src"
 TMP = BUILD / "tmp"
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME = (os.environ.get("CHROME")
+          or next(filter(None, map(shutil.which, ("google-chrome-stable", "google-chrome", "chromium"))), None)
+          or r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 CSS = (BUILD / "style.css").read_text(encoding="utf-8")
 
 TAGS = {
@@ -178,8 +181,52 @@ def queue_docx(html_path: Path, docx_path: Path):
     DOCX_JOBS.append((html_path, docx_path))
 
 
+def soffice_docx(html_path: Path, docx_path: Path):
+    """Sem Word: LibreOffice. As figuras vão como PNG embutido, porque ele não embute os SVG ligados."""
+    text = html_path.read_text(encoding="utf-8")
+
+    def png(m):
+        svg = html_path.parent / m.group(1)
+        size = re.search(r'width="(\d+)" height="(\d+)"', svg.read_text(encoding="utf-8"))
+        w, h = map(int, size.groups())
+        out = svg.with_suffix(".png")
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        f"--window-size={w},{h}", f"--screenshot={out}", svg.as_uri()],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        sw = min(w, 620)
+        data = base64.b64encode(out.read_bytes()).decode()
+        return f'<img src="data:image/png;base64,{data}" width="{sw}" height="{round(h * sw / w)}">'
+    text = re.sub(r'<img src="([^"]+\.svg)"[^>]*>', png, text)
+    # o importador HTML do LibreOffice ignora bordas e fundos em CSS de <div>: passa-os para tabelas
+    text = re.sub(r"<summary>.*?</summary>", "", text)
+    text = re.sub(r"<figure[^>]*>(.*?)</figure>", r'<p align="center">\1</p>', text, flags=re.S)
+    text = re.sub(r"<figcaption>(.*?)</figcaption>", r"<br><i>\1</i>", text, flags=re.S)
+    text = re.sub(r'<p class="admonition-title">(.*?)</p>', r"<p><b>\1</b></p>", text, flags=re.S)
+    text = re.sub(r'<div class="t">(.*?)</div>', r'<p><font size="7"><b>\1</b></font></p>', text)
+    text = text.replace("<table>", '<table border="1" cellspacing="0" cellpadding="4" width="100%">')
+    boxes = {"def": "#eef4ff", "ex": "#ecf8f1", "warn": "#fff3ea", "obj": "#e9f7f8", "key": "#fff9e0",
+             "conf": "#fff0f2", "exer": "#f4efff", "src": "#f3f4f6"}
+    text = re.sub(r'<div class="admonition (\w+)">(.*?)</div>',
+                  lambda m: (f'<table border="1" cellspacing="0" cellpadding="6" width="100%"><tr>'
+                             f'<td bgcolor="{boxes.get(m.group(1), "#fafafa")}">{m.group(2)}</td></tr></table>'),
+                  text, flags=re.S)
+    # sem um parágrafo entre elas, tabelas seguidas fundem-se numa só
+    text = text.replace("</table>", '</table><p><font size="1">&nbsp;</font></p>')
+    src = TMP / f"{docx_path.stem}.html"
+    src.write_text(text, encoding="utf-8")
+    subprocess.run(["soffice", f"-env:UserInstallation={(TMP / 'lo-profile').as_uri()}", "--headless",
+                    "--infilter=HTML (StarWriter)", "--convert-to", "docx:MS Word 2007 XML",
+                    "--outdir", str(docx_path.parent), str(src)],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    print("DOCX ok:", docx_path.name)
+
+
 def run_docx_jobs():
     if not DOCX_JOBS:
+        return
+    if not shutil.which("powershell"):
+        for h, d in DOCX_JOBS:
+            soffice_docx(h, d)
         return
     lines = ['$ErrorActionPreference="Stop"', '$w = New-Object -ComObject Word.Application', '$w.Visible=$false', '$w.DisplayAlerts=0']
     for h, d in DOCX_JOBS:
@@ -237,7 +284,9 @@ COURSES = {
     "ESR": ("Engenharia de Serviços em Rede", "Exame: segunda-feira, 14/12/2026, 17:00–20:00"),
     "DAA": ("Dados e Aprendizagem Automática", "Exame: quarta-feira, 16/12/2026, 09:00–12:00"),
     "RAS": ("Requisitos e Arquiteturas de Software", "Exame/teste: sexta-feira, 18/12/2026, 16:00–19:00"),
+    "EG": ("Engenharia Gramatical", "Teste: terça-feira, 05/01/2027, 14:00–16:00"),
 }
+GENERATED = {"EG": "19/12/2026"}  # os outros: 07/12/2026
 
 
 def build_course(code):
@@ -246,7 +295,7 @@ def build_course(code):
     parts = split_parts(text)
     od = OUT / code
     print(f"[{code}]")
-    build_doc(text, f"{code} — Guia de Estudo", f"{name} · {when}", "MEI · Dossier de estudo · gerado a 07/12/2026",
+    build_doc(text, f"{code} — Guia de Estudo", f"{name} · {when}", f"MEI · Dossier de estudo · gerado a {GENERATED.get(code, '07/12/2026')}",
               f"{code} · Guia de estudo", od, f"{code}_STUDY_GUIDE", ("html", "pdf", "docx"))
     exam = parts["D"] + "\n" + parts.get("E", "")
     build_doc(exam, f"{code} — Análise de Exames", f"{name} · {when}", "MEI · Análise de provas anteriores + preparação ativa",
@@ -274,7 +323,7 @@ def build_extras():
 
 if __name__ == "__main__":
     TMP.mkdir(exist_ok=True)
-    want = sys.argv[1:] or ["ESR", "DAA", "RAS", "OVERVIEW", "EXTRAS"]
+    want = sys.argv[1:] or ["ESR", "DAA", "RAS", "EG", "OVERVIEW", "EXTRAS"]
     for w in want:
         if w == "OVERVIEW":
             build_overview()

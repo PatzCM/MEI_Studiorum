@@ -1,0 +1,2005 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EG — Guia de Estudo</title><style>/* Estilo comum aos dossiers — pensado para leitura com PHDA/autismo:
+   blocos curtos, cores com significado fixo, muito espaço em branco. */
+:root{
+  --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fb;
+  --def:#1f5fbf;  --def-bg:#eef4ff;
+  --ex:#1d7a46;   --ex-bg:#ecf8f1;
+  --warn:#b5470b; --warn-bg:#fff3ea;
+  --exer:#6b3fb5; --exer-bg:#f4efff;
+  --sol:#3d5a40;  --sol-bg:#f1f6ef;
+  --obj:#0b6e79;  --obj-bg:#e9f7f8;
+  --src:#555f6e;  --src-bg:#f3f4f6;
+  --conf:#b0182d; --conf-bg:#fff0f2;
+  --key:#8a6d00;  --key-bg:#fff9e0;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:50rem;margin:0 auto;padding:1.5rem 1.5rem 6rem}
+h1,h2,h3,h4{line-height:1.25;font-weight:650}
+h1{font-size:1.75rem;margin:3rem 0 1rem;padding-bottom:.4rem;border-bottom:3px solid var(--ink)}
+h2{font-size:1.3rem;margin:2.2rem 0 .8rem;padding:.35rem .6rem;background:var(--paper);border-left:5px solid var(--ink);border-radius:4px}
+h3{font-size:1.08rem;margin:1.6rem 0 .5rem;color:#24324a}
+h4{font-size:1rem;margin:1.2rem 0 .4rem}
+p{margin:.5rem 0}
+ul,ol{margin:.4rem 0 .6rem;padding-left:1.4rem}
+li{margin:.18rem 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:#f1f3f7;padding:.05rem .3rem;border-radius:3px}
+pre{background:#f6f7fa;border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;overflow-x:auto;font-size:.85rem;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;vertical-align:top;text-align:left}
+th{background:#eef1f6;font-weight:600}
+tr:nth-child(even) td{background:#fafbfd}
+hr{border:none;border-top:1px dashed var(--line);margin:1.5rem 0}
+blockquote{margin:.6rem 0;padding:.3rem .9rem;border-left:4px solid var(--line);color:var(--muted)}
+.cover{padding:2rem 0 1rem;border-bottom:3px solid var(--ink);margin-bottom:1rem}
+.cover .k{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cover .t{font-size:2.1rem;font-weight:700;margin:.2rem 0}
+.cover .s{color:var(--muted)}
+
+/* Etiquetas de prioridade e de tipo de evidência */
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.05rem .4rem;border-radius:3px;vertical-align:middle;margin:0 .15rem;border:1px solid transparent;white-space:nowrap}
+.p-e{background:#c8102e;color:#fff}
+.p-i{background:#e8a317;color:#1d2433}
+.p-c{background:#dfe4ec;color:#3b4456}
+.ev-exp{background:#fff;border-color:#1f5fbf;color:#1f5fbf}
+.ev-pad{background:#fff;border-color:#6b3fb5;color:#6b3fb5}
+.ev-inf{background:#fff;border-color:#b5470b;color:#b5470b}
+.ev-comp{background:#fff;border-color:#555f6e;color:#555f6e}
+.time{background:#0b6e79;color:#fff}
+
+/* Caixas (admonitions) */
+.admonition{border:1px solid var(--line);border-left:6px solid var(--src);border-radius:6px;padding:.55rem .85rem .6rem;margin:.9rem 0;background:var(--src-bg);break-inside:avoid}
+.admonition>.admonition-title{font-weight:700;margin:0 0 .3rem;font-size:.95rem}
+.admonition p:last-child{margin-bottom:0}
+.admonition.def{border-left-color:var(--def);background:var(--def-bg)}
+.admonition.def>.admonition-title{color:var(--def)}
+.admonition.ex{border-left-color:var(--ex);background:var(--ex-bg)}
+.admonition.ex>.admonition-title{color:var(--ex)}
+.admonition.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.admonition.warn>.admonition-title{color:var(--warn)}
+.admonition.exer{border-left-color:var(--exer);background:var(--exer-bg)}
+.admonition.exer>.admonition-title{color:var(--exer)}
+.admonition.obj{border-left-color:var(--obj);background:var(--obj-bg)}
+.admonition.obj>.admonition-title{color:var(--obj)}
+.admonition.src{border-left-color:var(--src);background:var(--src-bg)}
+.admonition.src>.admonition-title{color:var(--src)}
+.admonition.conf{border-left-color:var(--conf);background:var(--conf-bg)}
+.admonition.conf>.admonition-title{color:var(--conf)}
+.admonition.key{border-left-color:var(--key);background:var(--key-bg)}
+.admonition.key>.admonition-title{color:var(--key)}
+.admonition.method{border-left-color:var(--obj);background:#fff}
+.admonition.method>.admonition-title{color:var(--obj)}
+.admonition.inf{border-left-color:var(--warn);background:#fff}
+.admonition.inf>.admonition-title{color:var(--warn)}
+.admonition.miss{border-left-color:#888;background:#fafafa;border-style:dashed}
+.admonition.miss>.admonition-title{color:#555}
+
+/* Soluções escondidas */
+details.sol{border:1px solid #c9d8c5;border-radius:6px;background:var(--sol-bg);margin:.5rem 0 1rem;padding:.2rem .8rem}
+details.sol>summary{cursor:pointer;font-weight:650;color:var(--sol);padding:.3rem 0}
+details.sol[open]>summary{border-bottom:1px dashed #c9d8c5;margin-bottom:.4rem}
+
+/* Diagramas */
+figure{margin:1rem 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* Árvores largas: com scroll no ecrã, em página ao baixo no PDF */
+figure.wide{overflow-x:auto;border:1px solid var(--line);border-radius:6px;padding:.5rem}
+figure.wide svg{max-width:none}
+@page wide{size:A4 landscape}
+
+/* Enunciados e escolha múltipla */
+.enun{border:1px solid var(--line);border-left:6px solid var(--exer);border-radius:6px;padding:.4rem .9rem;margin:.8rem 0}
+.enun ul.al{list-style:none;padding-left:0}
+.mcq{margin:.9rem 0;break-inside:avoid}
+.mcq ol{margin:.2rem 0 0;padding-left:2rem}
+.soltitle{margin:.3rem 0;color:var(--muted)}
+
+/* Navegação HTML */
+.layout{display:flex}
+nav.toc{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:18rem;flex:none;border-right:1px solid var(--line);background:var(--paper);padding:1rem .8rem;font-size:.86rem}
+nav.toc ul{list-style:none;padding-left:.7rem;margin:.1rem 0}
+nav.toc>ul{padding-left:0}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.12rem .3rem;border-radius:3px}
+nav.toc a:hover{background:#e6eaf2}
+nav.toc .tools{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem}
+nav.toc button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:#fff;border-radius:4px;padding:.2rem .45rem;cursor:pointer}
+.content{flex:1;min-width:0}
+section.collapsible>h2{cursor:pointer}
+section.collapsible>h2::after{content:" ▾";color:var(--muted);font-weight:400}
+section.collapsible.closed>h2::after{content:" ▸"}
+section.collapsible.closed>*:not(h2){display:none}
+.legend{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;margin:1rem 0;background:#fff}
+@media (max-width:900px){nav.toc{display:none}}
+@media screen and (max-width:900px){main table{display:block;overflow-x:auto}}
+
+/* Impressão / PDF */
+@media print{
+  html{font-size:10.5pt}
+  main{max-width:none;padding:0}
+  nav.toc,.noprint{display:none!important}
+  h1{break-before:page;margin-top:0}
+  h1.first,.cover+h1{break-before:auto}
+  h2,h3{break-after:avoid}
+  table,pre,.admonition,figure{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .enun pre,pre.long,.long pre,.long table{break-inside:auto}
+  .long tr{break-inside:avoid}
+  figure.wide{page:wide;border:none;padding:0;overflow:visible}
+  figure.wide svg{max-width:100%;max-height:165mm}
+  details.sol>summary{display:none}
+}
+</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.querySelector('main'); let sec=null;
+  for(const el of [...m.children]){
+    if(el.tagName==='H1'||el.classList.contains('cover')){sec=null;continue}
+    if(el.tagName==='H2'){sec=document.createElement('section');sec.className='collapsible';el.before(sec);sec.append(el);
+      el.title='Clique para recolher/expandir';el.addEventListener('click',e=>e.currentTarget.parentElement.classList.toggle('closed'));continue}
+    if(sec) sec.append(el);
+  }
+  const all=(f)=>document.querySelectorAll('section.collapsible').forEach(f);
+  document.getElementById('b-exp').onclick=()=>all(s=>s.classList.remove('closed'));
+  document.getElementById('b-col').onclick=()=>all(s=>s.classList.add('closed'));
+  document.getElementById('b-sol').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=true);
+  document.getElementById('b-hid').onclick=()=>document.querySelectorAll('details.sol').forEach(d=>d.open=false);
+  const reveal=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(t){let p=t.closest('section.collapsible');if(p)p.classList.remove('closed');
+      if(t.tagName==='H2'&&t.parentElement.classList.contains('collapsible'))t.parentElement.classList.remove('closed');t.scrollIntoView();}};
+  window.addEventListener('hashchange',reveal); reveal();
+});
+</script></head><body><div class="layout"><nav class="toc"><div class="tools noprint"><button id="b-exp">Expandir tudo</button><button id="b-col">Recolher tudo</button><button id="b-sol">Mostrar soluções</button><button id="b-hid">Esconder soluções</button></div><b>Índice</b><ul><li><a href="#a-orientacao">A. Orientação</a><ul><li><a href="#a1-informacao-da-prova">A1. Informação da prova</a></li><li><a href="#a2-codigos-das-fontes">A2. Códigos das fontes</a></li><li><a href="#a3-mapa-global">A3. Mapa global</a></li><li><a href="#a4-como-estudar">A4. Como estudar</a></li></ul></li><li><a href="#b-explicacao-por-tema">B. Explicação por tema</a><ul><li><a href="#b1-linguagens-e-o-caminho-de-um-texto-importante">B1. Linguagens e o caminho de um texto IMPORTANTE</a></li><li><a href="#b2-linguagens-regulares-importante">B2. Linguagens regulares IMPORTANTE</a></li><li><a href="#b3-gramaticas-independentes-do-contexto-importante">B3. Gramáticas independentes do contexto IMPORTANTE</a></li><li><a href="#b4-parsing-ll-e-lr-importante">B4. Parsing LL e LR IMPORTANTE</a></li><li><a href="#b5-sdt-e-ast-essencial">B5. SDT e AST ESSENCIAL</a></li><li><a href="#b6-transformar-arvores-com-lark-essencial">B6. Transformar árvores com Lark ESSENCIAL</a></li><li><a href="#b7-gramaticas-de-atributos-essencial">B7. Gramáticas de atributos ESSENCIAL</a></li><li><a href="#b8-grafos-de-programa-essencial">B8. Grafos de programa ESSENCIAL</a></li><li><a href="#b9-analise-estatica-essencial">B9. Análise estática ESSENCIAL</a></li><li><a href="#b10-qualidade-de-linguagens-e-gramaticas-importante">B10. Qualidade de linguagens e gramáticas IMPORTANTE</a></li><li><a href="#b11-ferramentas-e-ide-complementar">B11. Ferramentas e IDE COMPLEMENTAR</a></li></ul></li><li><a href="#c-exercicios-praticos-e-metodologia">C. Exercícios práticos e metodologia</a><ul><li><a href="#c1-metodo-da-pergunta-2-essencial">C1. Método da pergunta 2 ESSENCIAL</a></li><li><a href="#c2-metodo-da-pergunta-3-essencial">C2. Método da pergunta 3 ESSENCIAL</a></li><li><a href="#c3-mais-casos-para-treinar">C3. Mais casos para treinar</a></li></ul></li><li><a href="#d-analise-das-provas-anteriores">D. Análise das provas anteriores</a><ul><li><a href="#d1-estrutura-explicito-nas-fontes">D1. Estrutura EXPLÍCITO NAS FONTES</a></li><li><a href="#d2-temas-da-pergunta-1-padrao-observado">D2. Temas da pergunta 1 PADRÃO OBSERVADO</a></li><li><a href="#d3-o-que-se-repete-padrao-observado">D3. O que se repete PADRÃO OBSERVADO</a></li></ul></li><li><a href="#e-preparacao-ativa">E. Preparação ativa</a><ul><li><a href="#e1-pergunta-1-do-teste-modelo-x1">E1. Pergunta 1 do teste modelo (X1)</a></li><li><a href="#e2-pergunta-1-do-teste-202526-x2">E2. Pergunta 1 do teste 2025/26 (X2)</a></li><li><a href="#e3-perguntas-2-e-3-do-teste-modelo-x1">E3. Perguntas 2 e 3 do teste modelo (X1)</a></li><li><a href="#e4-perguntas-2-e-3-do-teste-202526-x2">E4. Perguntas 2 e 3 do teste 2025/26 (X2)</a></li><li><a href="#e5-solucoes-da-pergunta-1">E5. Soluções da pergunta 1</a></li><li><a href="#e6-solucoes-das-perguntas-2-e-3">E6. Soluções das perguntas 2 e 3</a></li></ul></li><li><a href="#f-revisao-rapida">F. Revisão rápida</a><ul><li><a href="#f1-o-teste-em-6-linhas">F1. O teste em 6 linhas</a></li><li><a href="#f2-definicoes-numa-pagina">F2. Definições numa página</a></li><li><a href="#f3-pergunta-2-em-cartao">F3. Pergunta 2 em cartão</a></li><li><a href="#f4-pergunta-3-em-cartao">F4. Pergunta 3 em cartão</a></li><li><a href="#f5-armadilhas">F5. Armadilhas</a></li><li><a href="#f6-antes-de-entregar">F6. Antes de entregar</a></li></ul></li></ul></nav><div class="content"><main><div class="cover"><div class="k">MEI · Dossier de estudo · gerado a 19/12/2026</div><div class="t">EG — Guia de Estudo</div><div class="s">Engenharia Gramatical · Teste: terça-feira, 05/01/2027, 14:00–16:00</div></div><div class="legend"><b>Legenda.</b> Prioridade: <span class="tag p-e">ESSENCIAL</span> <span class="tag p-i">IMPORTANTE</span> <span class="tag p-c">COMPLEMENTAR</span> · Origem da afirmação: <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> <span class="tag ev-pad">PADRÃO OBSERVADO</span> <span class="tag ev-inf">INFERÊNCIA</span> <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span> · Caixas: 📘 definição · 🧪 exemplo · ⚠️ armadilha · ✏️ exercício · 🔑 a reter · ⚖️ discrepância · ❓ em falta.</div><h1 id="a-orientacao">A. Orientação</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · O que este dossier te dá</p>
+<ul>
+<li>O <strong>formato exato</strong> do teste, visto em duas provas: 16 escolhas múltiplas (8 valores), uma gramática de atributos (5) e uma transformação de AST em Lark (7).</li>
+<li>A matéria dos 9 notebooks em blocos curtos, com prioridade marcada.</li>
+<li>As duas provas resolvidas, com as perguntas separadas das respostas.</li>
+<li>Para treinar a sério, usa o <strong><a href="EG%20Arcade.html">EG Arcade</a></strong>: tem mais casos, exercícios infinitos e o teste simulado de 2 horas.</li>
+</ul>
+</div>
+<h2 id="a1-informacao-da-prova">A1. Informação da prova</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste</td>
+<td><strong>Terça-feira, 5/1/2027, 14:00</strong></td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [S]</td>
+</tr>
+<tr>
+<td>Exame</td>
+<td>26/1/2027</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [S]</td>
+</tr>
+<tr>
+<td>Classificação</td>
+<td>Teste 50 % + projeto 50 %, ambos obrigatórios, <strong>mínimo de 10</strong> em cada</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [S]</td>
+</tr>
+<tr>
+<td>Projeto</td>
+<td>Relatório do TP2 a 14/1, apresentações a 15/1</td>
+<td><span class="tag ev-exp">EXPLÍCITO NAS FONTES</span> [S]</td>
+</tr>
+<tr>
+<td>Duração e língua</td>
+<td><strong>2 horas</strong>, 20 valores, em <strong>inglês</strong></td>
+<td><span class="tag ev-pad">PADRÃO OBSERVADO</span> [X1, X2]</td>
+</tr>
+<tr>
+<td>Pergunta 1</td>
+<td>16 escolhas múltiplas × 0,5. Cada errada desconta 20 %, ou seja, 0,1</td>
+<td><span class="tag ev-pad">PADRÃO OBSERVADO</span> [X1, X2]</td>
+</tr>
+<tr>
+<td>Pergunta 2</td>
+<td>Gramática de atributos em LarkAG: a) 0,7 · b) 0,7 · c) 1,5 · d) 1,5 · e) 0,6</td>
+<td><span class="tag ev-pad">PADRÃO OBSERVADO</span> [X1, X2]</td>
+</tr>
+<tr>
+<td>Pergunta 3</td>
+<td>Mini-linguagem em Lark: a) gramática 2 · b) AST 0,5 · c) e d) transformação e validação, 2 + 2,5</td>
+<td><span class="tag ev-pad">PADRÃO OBSERVADO</span> [X1, X2]</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Nunca deixes uma escolha múltipla em branco</p>
+<p>Responder ao calhas vale, em média, 0,25 × 0,5 − 0,75 × 0,1 = <strong>+0,05</strong>. Se conseguires excluir uma opção, sobe para 1/3 × 0,5 − 2/3 × 0,1 = <strong>+0,1</strong>. Em branco vale 0.</p>
+</div>
+<h2 id="a2-codigos-das-fontes">A2. Códigos das fontes</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NB1–NB9</td>
+<td>Notebooks teóricos: NB1 introdução · NB2 linguagens regulares · NB3 análise léxica · NB4 linguagens independentes do contexto · NB5 análise sintática · NB6 análise semântica e gramáticas de atributos · NB7 qualidade · NB8 representações intermédias e análise estática · NB9 ferramentas e IDE</td>
+</tr>
+<tr>
+<td>EX1–EX6</td>
+<td>Notebooks de exercícios: EX1 regulares · EX2 Ply e Lark · EX3 travessias de AST · EX4 LarkAG · EX5 qualidade · EX6 grafos e análise</td>
+</tr>
+<tr>
+<td>X1</td>
+<td>Teste modelo 2025/26</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Teste 2025/26 (época normal)</td>
+</tr>
+<tr>
+<td>S</td>
+<td><a href="https://nmacedo.github.io/EG/">Página da UC</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition miss">
+<p class="admonition-title">❓ Em falta / não verificável · O que não encontrei ou não pude confirmar</p>
+<ul>
+<li><strong>Não há soluções oficiais</strong> das duas provas. As respostas são minhas, justificadas com os notebooks. Todo o código foi executado.</li>
+<li><strong>Não sei se há consulta.</strong> Nem as provas nem a página da UC o dizem. Pergunta à equipa docente.</li>
+<li>As duas provas são do mesmo ano letivo. O formato pode mudar este ano.</li>
+<li>Nunca vi sair tabelas LL/LR, cálculo de métricas, contas com intervalos nem o NB9. Estão nos notebooks deste ano, por isso podem sair.</li>
+</ul>
+</div>
+<h2 id="a3-mapa-global">A3. Mapa global</h2>
+<figure>
+<svg width="720" height="290" viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Noto Sans, Arial" font-size="12">
+<g fill="#eef4ff" stroke="#1f5fbf" stroke-width="2"><rect x="10" y="20" width="130" height="64" rx="8"/><rect x="195" y="20" width="130" height="64" rx="8"/><rect x="380" y="20" width="130" height="64" rx="8"/></g>
+<rect x="565" y="20" width="145" height="64" rx="8" fill="#ecf8f1" stroke="#1d7a46" stroke-width="2"/>
+<g text-anchor="middle"><g font-weight="bold" font-size="13"><text x="75" y="46">Análise léxica</text><text x="260" y="46">Análise sintática</text><text x="445" y="46">Análise semântica</text><text x="637" y="46">Usar a árvore</text></g>
+<text x="75" y="66">NB2, NB3</text><text x="260" y="66">NB4, NB5</text><text x="445" y="66">NB6</text><text x="637" y="66">NB6, NB8</text>
+<g fill="#555" font-size="11"><text x="167" y="44">tokens</text><text x="352" y="44">árvore</text><text x="537" y="38">árvore</text><text x="537" y="68">anotada</text></g></g>
+<g stroke="#444" stroke-width="2"><line x1="141" y1="52" x2="188" y2="52"/><line x1="326" y1="52" x2="373" y2="52"/><line x1="511" y1="52" x2="558" y2="52"/></g>
+<g fill="#444"><path d="M194 52l-9-5v10z"/><path d="M379 52l-9-5v10z"/><path d="M564 52l-9-5v10z"/></g>
+<g fill="#fff3ea" stroke="#b5470b" stroke-width="2"><rect x="10" y="125" width="222" height="72" rx="8"/><rect x="249" y="125" width="222" height="72" rx="8"/><rect x="488" y="125" width="222" height="72" rx="8"/></g>
+<g><text x="22" y="147" font-weight="bold">Pergunta 2 · 5 valores</text><text x="22" y="166">Gramáticas de atributos</text><text x="22" y="184" fill="#555">NB6.4, EX4</text>
+<text x="261" y="147" font-weight="bold">Pergunta 3 · 7 valores</text><text x="261" y="166">Gramática, AST, transformações</text><text x="261" y="184" fill="#555">NB6.3, EX2, EX3</text>
+<text x="500" y="147" font-weight="bold">Pergunta 1 · 8 valores</text><text x="500" y="166">Um pouco de tudo</text><text x="500" y="184" fill="#555">NB1 a NB8</text></g>
+<rect x="10" y="220" width="700" height="56" rx="8" fill="#f7f8fb" stroke="#777"/>
+<text x="22" y="243"><tspan font-weight="bold">À volta da linguagem:</tspan> qualidade e métricas (NB7) · ferramentas, LSP, agentes (NB9)</text><text x="22" y="263" fill="#555">Na pergunta 1 saiu sempre uma de qualidade. O NB9 ainda não saiu.</text>
+</svg>
+<figcaption>Da sequência de caracteres à análise do programa, e onde cada parte entra no teste.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Prioridade</th>
+<th>Evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gramáticas de atributos: classificar, ordenar, anotar, estender, condições</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Pergunta 2 de X1 e X2; mais 2 e 3 escolhas múltiplas</td>
+</tr>
+<tr>
+<td>Lark: gramática, AST, Transformer, Interpreter</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>Pergunta 3 de X1 e X2</td>
+</tr>
+<tr>
+<td>SDT e AST</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>5 perguntas em X1, 4 em X2</td>
+</tr>
+<tr>
+<td>Grafos de programa (fluxo de controlo e de dados)</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>2 perguntas em cada prova</td>
+</tr>
+<tr>
+<td>Análise estática: aproximação, estática e dinâmica</td>
+<td><span class="tag p-e">ESSENCIAL</span></td>
+<td>2 perguntas em cada prova</td>
+</tr>
+<tr>
+<td>Pipeline, linguagens regulares, gramáticas e ambiguidade</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>4 perguntas em cada prova</td>
+</tr>
+<tr>
+<td>Fatores de qualidade</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>1 pergunta em cada prova</td>
+</tr>
+<tr>
+<td>Parsing LL e LR (FIRST, FOLLOW, conflitos)</td>
+<td><span class="tag p-i">IMPORTANTE</span></td>
+<td>NB5 é longo; nunca saiu uma tabela</td>
+</tr>
+<tr>
+<td>Métricas, intervalos, LSP</td>
+<td><span class="tag p-c">COMPLEMENTAR</span></td>
+<td>NB7, NB8, NB9; nunca saíram</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a4-como-estudar">A4. Como estudar</h2>
+<ol>
+<li>Faz o teste modelo no <a href="EG%20Arcade.html#teste">Arcade</a>, sem ajuda. Ficas a saber onde estás.</li>
+<li>Lê B6 e B7 e treina a pergunta 2. Depois a pergunta 3. Juntas valem 12 valores e repetem-se muito.</li>
+<li>Lê o resto da parte B aos poucos e testa cada tema com escolhas múltiplas.</li>
+<li>Na última semana, faz o X2 em papel, em 2 horas.</li>
+<li>Na véspera, lê só a parte F.</li>
+</ol>
+<p><strong>Tempo no teste (sugestão minha):</strong> pergunta 1 em 25–30 min, pergunta 2 em 35, pergunta 3 em 45, rever em 10–15.</p>
+<h1 id="b-explicacao-por-tema">B. Explicação por tema</h1>
+<h2 id="b1-linguagens-e-o-caminho-de-um-texto-importante">B1. Linguagens e o caminho de um texto <span class="tag p-i">IMPORTANTE</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Linguagem formal [NB1]</p>
+<p>Um conjunto de palavras construídas a partir de um alfabeto, definido matematicamente. Uma linguagem de computador tem sintaxe rigorosa e semântica sem ambiguidade, ao contrário de uma língua natural.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Entra</th>
+<th>Sai</th>
+<th>Apanha erros como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Léxica</td>
+<td>caracteres</td>
+<td>tokens</td>
+<td>símbolo que não existe</td>
+</tr>
+<tr>
+<td>Sintática</td>
+<td>tokens</td>
+<td>árvore</td>
+<td>falta um parêntese</td>
+</tr>
+<tr>
+<td>Semântica</td>
+<td>árvore</td>
+<td>árvore anotada com tipos, âmbitos e ligações</td>
+<td>variável não declarada, tipos errados</td>
+</tr>
+<tr>
+<td>Transformação, análise, tradução</td>
+<td>árvore anotada</td>
+<td>valor, relatório, outro código</td>
+<td>depende do objetivo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Front end</strong> = compreender a linguagem de origem. <strong>Back end</strong> = produzir o resultado.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de Chomsky</th>
+<th>Linguagem</th>
+<th>Máquina que a reconhece</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>regular</td>
+<td>autómato finito</td>
+<td>identificadores</td>
+</tr>
+<tr>
+<td>2</td>
+<td>independente do contexto</td>
+<td>autómato de pilha</td>
+<td>aⁿbⁿ, parênteses</td>
+</tr>
+<tr>
+<td>1</td>
+<td>dependente do contexto</td>
+<td>linearmente limitado</td>
+<td>aⁿbⁿcⁿ</td>
+</tr>
+<tr>
+<td>0</td>
+<td>recursivamente enumerável</td>
+<td>máquina de Turing</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cada tipo inclui o de cima: toda a linguagem regular é também independente do contexto.</p>
+<h2 id="b2-linguagens-regulares-importante">B2. Linguagens regulares <span class="tag p-i">IMPORTANTE</span></h2>
+<p>Expressões regulares, DFA, NFA e ε-NFA reconhecem <strong>exatamente as mesmas</strong> linguagens [NB2].</p>
+<table>
+<thead>
+<tr>
+<th>De → para</th>
+<th>Como</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RE → ε-NFA</td>
+<td>construção de Thompson</td>
+<td></td>
+</tr>
+<tr>
+<td>NFA → DFA</td>
+<td>construção por subconjuntos</td>
+<td>até 2ⁿ estados</td>
+</tr>
+<tr>
+<td>ε-NFA → RE</td>
+<td>eliminação de estados</td>
+<td></td>
+</tr>
+<tr>
+<td>DFA → DFA mínimo</td>
+<td>juntar estados equivalentes</td>
+<td>é único (a menos dos nomes)</td>
+</tr>
+</tbody>
+</table>
+<p>Para saber se duas expressões são equivalentes: converte as duas em DFA mínimos e vê se são iguais.</p>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Subconjuntos: cadeias de bits cujo penúltimo símbolo é 1 [NB2]</p>
+<p>NFA: q0 fica em q0 com 0 e 1 e vai para q1 com 1; q1 vai para q2 (final) com 0 e 1.</p>
+<table>
+<thead>
+<tr>
+<th>Estado do DFA</th>
+<th>com 0</th>
+<th>com 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>→ {q0}</code></td>
+<td><code>{q0}</code></td>
+<td><code>{q0, q1}</code></td>
+</tr>
+<tr>
+<td><code>{q0, q1}</code></td>
+<td><code>{q0, q2}</code></td>
+<td><code>{q0, q1, q2}</code></td>
+</tr>
+<tr>
+<td><code>* {q0, q2}</code></td>
+<td><code>{q0}</code></td>
+<td><code>{q0, q1}</code></td>
+</tr>
+<tr>
+<td><code>* {q0, q1, q2}</code></td>
+<td><code>{q0, q2}</code></td>
+<td><code>{q0, q1, q2}</code></td>
+</tr>
+</tbody>
+</table>
+<p>São finais (*) os conjuntos que contêm q2.</p>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · O que um autómato finito não faz</p>
+<p>Não conta sem limite, porque só se lembra do estado em que está. Por isso não reconhece aⁿbⁿ nem parênteses encaixados. As <em>backreferences</em> das bibliotecas de expressões regulares já saem das linguagens regulares.</p>
+</div>
+<p><strong>Análise léxica [NB3].</strong> Cada token tem um tipo, um valor e uma posição. Junta-se os padrões numa só expressão regular. Quando há dúvida é preciso uma regra de prioridade: por exemplo, uma palavra-chave deve ganhar a um identificador.</p>
+<h2 id="b3-gramaticas-independentes-do-contexto-importante">B3. Gramáticas independentes do contexto <span class="tag p-i">IMPORTANTE</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Gramática independente do contexto [NB4]</p>
+<p>Terminais, não terminais, produções e um símbolo inicial. Cada produção tem <strong>um único não terminal</strong> do lado esquerdo.</p>
+</div>
+<ul>
+<li><strong>Ambígua:</strong> existe pelo menos uma palavra com duas árvores diferentes (o mesmo que duas derivações à esquerda, ou duas à direita). Ter várias derivações para a mesma árvore <strong>não</strong> é ambiguidade.</li>
+<li><strong>Ambiguidade inerente:</strong> há linguagens em que todas as gramáticas são ambíguas, como {aⁱbʲcᵏ | i = j ou j = k}.</li>
+<li><strong>Autómato de pilha:</strong> autómato finito com uma pilha. Reconhece exatamente as linguagens independentes do contexto, mas precisa de ser <strong>não determinista</strong>: aqui o determinismo perde expressividade.</li>
+</ul>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Precedência e associatividade pela forma da gramática</p>
+<pre><code>e : e "+" t | t        # + liga menos e associa à esquerda
+t : t "*" f | f        # * fica mais fundo, por isso liga mais
+f : INT | "(" e ")"
+</code></pre>
+<p>Recursão à esquerda → associa à esquerda. Recursão à direita → associa à direita. A versão <code>e : e "+" e | e "*" e | INT</code> é ambígua.</p>
+</div>
+<h2 id="b4-parsing-ll-e-lr-importante">B4. Parsing LL e LR <span class="tag p-i">IMPORTANTE</span></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>LL(1), de cima para baixo</th>
+<th>LR, de baixo para cima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Derivação</td>
+<td>à esquerda</td>
+<td>à direita, ao contrário</td>
+</tr>
+<tr>
+<td>Decide</td>
+<td>que produção expandir, com 1 token de avanço</td>
+<td><em>shift</em> ou <em>reduce</em></td>
+</tr>
+<tr>
+<td>Recursão à esquerda</td>
+<td>proibida</td>
+<td>funciona bem</td>
+</tr>
+<tr>
+<td>Conflitos</td>
+<td>FIRST/FIRST, FIRST/FOLLOW</td>
+<td>shift/reduce, reduce/reduce</td>
+</tr>
+<tr>
+<td>Na prática</td>
+<td>escreve-se à mão (descida recursiva)</td>
+<td>gera-se (Ply, Lark LALR)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · FIRST, FOLLOW e a condição LL(1) [NB5]</p>
+<ol>
+<li><strong>FIRST(α):</strong> terminais por que pode começar o que sai de α. Inclui ε se α pode desaparecer.</li>
+<li><strong>FOLLOW(inicial)</strong> contém <code>$</code>.</li>
+<li>Em <code>a → … b β</code>: junta FIRST(β) sem ε a FOLLOW(b). Se β pode desaparecer, ou não existe, junta também FOLLOW(a).</li>
+<li>É LL(1) se, para cada não terminal, os FIRST das alternativas não se cruzam e, quando uma alternativa pode dar ε, os FIRST das outras não cruzam o FOLLOW.</li>
+</ol>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Uma gramática de listas, antes e depois [NB5]</p>
+<pre><code>list     : "[" elements "]" | "[" "]"
+elements : INT | INT "," elements
+</code></pre>
+<p>Conflitos FIRST/FIRST nas duas regras: as alternativas começam pelo mesmo símbolo. Põe-se o começo em evidência:</p>
+<pre><code>list          : "[" rest_list
+rest_list     : elements "]" | "]"
+elements      : INT rest_elements
+rest_elements : "," elements | ε
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>FIRST</th>
+<th>FOLLOW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list</td>
+<td>[</td>
+<td>$</td>
+</tr>
+<tr>
+<td>rest_list</td>
+<td>INT, ]</td>
+<td>$</td>
+</tr>
+<tr>
+<td>elements</td>
+<td>INT</td>
+<td>]</td>
+</tr>
+<tr>
+<td>rest_elements</td>
+<td><code>,</code> e ε</td>
+<td>]</td>
+</tr>
+</tbody>
+</table>
+<p><code>rest_elements</code> pode dar ε: compara-se FIRST <code>,</code> com FOLLOW <code>]</code>. Não se cruzam, logo é LL(1).</p>
+</div>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Shift-reduce de 1 + 2 * 3 [NB5]</p>
+<p>Gramática: <code>e → e + t | t</code>, <code>t → t * f | f</code>, <code>f → INT</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Pilha</th>
+<th>Falta ler</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>INT + INT * INT $</td>
+<td>shift</td>
+</tr>
+<tr>
+<td>INT</td>
+<td>+ INT * INT $</td>
+<td>reduce até <code>e</code> (f, t, e)</td>
+</tr>
+<tr>
+<td>e</td>
+<td>+ INT * INT $</td>
+<td>shift, shift</td>
+</tr>
+<tr>
+<td>e + INT</td>
+<td>* INT $</td>
+<td>reduce até <code>t</code> (f, t)</td>
+</tr>
+<tr>
+<td><strong>e + t</strong></td>
+<td>* INT $</td>
+<td><strong>shift</strong>: <code>*</code> não está em FOLLOW(e)</td>
+</tr>
+<tr>
+<td>e + t * INT</td>
+<td>$</td>
+<td>reduce <code>f</code></td>
+</tr>
+<tr>
+<td>e + t * f</td>
+<td>$</td>
+<td>reduce <code>t → t * f</code></td>
+</tr>
+<tr>
+<td>e + t</td>
+<td>$</td>
+<td>reduce <code>e → e + t</code></td>
+</tr>
+</tbody>
+</table>
+<p>No estado a negrito, LR(0) tem um conflito shift/reduce. SLR(1) resolve-o com o FOLLOW.</p>
+</div>
+<p><strong>Famílias:</strong> LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1), quanto às gramáticas que aceitam. O Ply é LALR(1). Num conflito shift/reduce faz <em>shift</em>; num reduce/reduce escolhe a regra definida primeiro. O Lark usa <strong>Earley</strong> por omissão, que aceita qualquer gramática, incluindo ambíguas.</p>
+<h2 id="b5-sdt-e-ast-essencial">B5. SDT e AST <span class="tag p-e">ESSENCIAL</span></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SDT (tradução dirigida pela sintaxe)</th>
+<th>Baseada em AST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quando corre a semântica</td>
+<td>durante o parsing (em LR, em cada <em>reduce</em>)</td>
+<td>depois, sobre a árvore</td>
+</tr>
+<tr>
+<td>Passagens</td>
+<td>uma só</td>
+<td>as que forem precisas</td>
+</tr>
+<tr>
+<td>Vantagem</td>
+<td>eficiente, simples para casos pequenos</td>
+<td>modular, separa parsing de semântica</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>acoplada à gramática; herdados difíceis em LR</td>
+<td>mais memória e mais código</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · AST</p>
+<p>Árvore que guarda só a estrutura com significado. Deita fora pontuação, parênteses e palavras-chave que já cumpriram o seu papel.</p>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Porque é que os herdados são difíceis em SDT?</p>
+<p>Em parsing de baixo para cima, a ação corre no <em>reduce</em>, quando os filhos <strong>já</strong> foram processados. Um herdado tinha de estar pronto <strong>antes</strong> deles. Foi a pergunta 1(k) de X1.</p>
+</div>
+<p><strong>Tabela de símbolos [NB6]:</strong> associa cada nome ao que se sabe dele (tipo, valor, inicializado). Com âmbitos encaixados usa-se uma pilha: ao entrar, empilha; ao sair, desempilha; a procura vai do âmbito mais interno para o mais externo.</p>
+<h2 id="b6-transformar-arvores-com-lark-essencial">B6. Transformar árvores com Lark <span class="tag p-e">ESSENCIAL</span></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Ordem</th>
+<th>O que acontece à árvore</th>
+<th>Usa para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>de baixo para cima</td>
+<td>cada nó é trocado pelo valor devolvido</td>
+<td>avaliar, construir dicionários e listas</td>
+</tr>
+<tr>
+<td><strong>Visitor</strong></td>
+<td><code>visit()</code> de baixo para cima, <code>visit_topdown()</code> ao contrário</td>
+<td>fica igual</td>
+<td>recolher informação</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>de cima para baixo, e tu decides quando visitar os filhos</td>
+<td>fica igual</td>
+<td>contexto, âmbitos, ciclos, validação</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition key">
+<p class="admonition-title">🔑 A reter · Como escolher em 5 segundos</p>
+<p>“Devolve um valor, um dicionário, uma lista” → <strong>Transformer</strong>. “Verifica se…” → <strong>Interpreter</strong> com uma lista de erros.</p>
+</div>
+<p>Exemplo completo, executado:</p>
+<pre class="long"><code>from lark import Lark, Transformer
+from lark.visitors import Interpreter
+
+G = r"""
+start : stmt*
+stmt  : "let" ID "=" expr ";"   -&gt; decl
+      | "print" expr ";"        -&gt; show
+?expr : expr "+" atom           -&gt; add
+      | atom
+?atom : INT                     -&gt; num
+      | ID                      -&gt; var
+ID  : /[a-z]+/
+INT : /[0-9]+/
+%import common.WS
+%ignore WS
+"""
+
+class Calc(Transformer):              # de baixo para cima: cada nó vira um valor
+    def __init__(self):
+        super().__init__()
+        self.env, self.out = {}, []
+    def num(self, c):  return int(c[0])
+    def var(self, c):  return self.env[str(c[0])]
+    def add(self, c):  return c[0] + c[1]
+    def decl(self, c): self.env[str(c[0])] = c[1]
+    def show(self, c): self.out.append(c[0])
+    def start(self, c): return self.out
+
+class Check(Interpreter):             # de cima para baixo: eu escolho a ordem
+    def __init__(self):
+        self.known, self.errors = set(), []
+    def decl(self, tree):
+        name, expr = tree.children
+        self.visit(expr)                    # primeiro a expressão...
+        self.known.add(str(name))           # ...e só depois a declaração
+    def var(self, tree):
+        if str(tree.children[0]) not in self.known:
+            self.errors.append(f"{tree.children[0]}: não declarada")
+
+parser = Lark(G, parser="lalr")
+tree = parser.parse("let x = 1 + 2; let y = x + 4; print y;")
+print(Calc().transform(tree))         # [7]
+
+check = Check()
+check.visit(parser.parse("let x = x + 1; print z;"))
+print(check.errors)                   # ['x: não declarada', 'z: não declarada']</code></pre>
+
+<p><strong>Regras do Lark que contam no teste</strong></p>
+<ul>
+<li>Regras em minúsculas, terminais em MAIÚSCULAS. A regra inicial é <code>start</code>.</li>
+<li>Os literais anónimos (<code>"{"</code>, <code>"let"</code>) <strong>não aparecem</strong> na árvore. Os terminais com nome aparecem.</li>
+<li><code>?regra</code> desaparece quando só tem um filho. <code>-&gt; nome</code> muda o nome do nó.</li>
+<li><code>x ("," x)*</code> é uma lista com vírgulas. <code>x*</code> e <code>x+</code> metem os filhos diretamente no nó.</li>
+<li><code>%ignore WS</code> para os espaços.</li>
+<li>Num Transformer, um método com o nome de um <strong>terminal</strong> converte o token: <code>INT = int</code>.</li>
+<li>Num Interpreter, se definires um método para um nó, os filhos só são visitados se chamares <code>self.visit_children(tree)</code> ou <code>self.visit(filho)</code>.</li>
+</ul>
+<h2 id="b7-gramaticas-de-atributos-essencial">B7. Gramáticas de atributos <span class="tag p-e">ESSENCIAL</span></h2>
+<div class="admonition def">
+<p class="admonition-title">📘 Definição · Gramática de atributos [NB6]</p>
+<p>Uma gramática independente do contexto em que cada símbolo tem <strong>atributos</strong> e cada produção tem <strong>regras</strong> que os calculam. Podem juntar-se condições de contexto. É <strong>declarativa</strong>: diz quanto vale cada atributo, não a ordem de cálculo.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Sintetizado</th>
+<th>Herdado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A informação</td>
+<td>sobe</td>
+<td>desce ou vem de um irmão</td>
+</tr>
+<tr>
+<td>A equação está</td>
+<td>na produção em que o símbolo está à <strong>esquerda</strong></td>
+<td>na produção em que o símbolo está à <strong>direita</strong></td>
+</tr>
+<tr>
+<td>Depende de</td>
+<td>filhos (e de herdados do próprio)</td>
+<td>pai e irmãos</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>valor, tipo, lista, contagem</td>
+<td>contexto, âmbito, base, apelido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ordem de avaliação.</strong> Desenha uma seta de cada atributo para os que precisam dele. Uma ordem válida é qualquer <strong>ordenação topológica</strong> desse grafo. Se houver um ciclo, a gramática não está bem definida.</p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Condição</th>
+<th>Avalia-se</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-atribuída</td>
+<td>só sintetizados</td>
+<td>de baixo para cima, durante parsing LR</td>
+</tr>
+<tr>
+<td>L-atribuída</td>
+<td>cada herdado depende só do pai e de irmãos <strong>à esquerda</strong></td>
+<td>numa passagem da esquerda para a direita</td>
+</tr>
+</tbody>
+</table>
+<p>Toda a S-atribuída é L-atribuída.</p>
+<h3 id="sintaxe-do-larkag">Sintaxe do LarkAG</h3>
+<p>Exemplo clássico, executado: o número vem antes da base, e a base tem de chegar a todos os algarismos.</p>
+<pre class="long"><code>SA(num)    { val : int }
+SA(digits) { val : int }
+IA(digits) { radix : int }
+SA(digit)  { val : int }
+SA(base)   { radix : int }
+
+start : num
+
+num : digits base
+ER { digits.radix = base.radix;
+     num.val      = digits.val; }
+
+digits : digit
+ER { digits.val = digit.val; }
+       | digits digit
+ER { digits[2].radix = digits[1].radix;
+     digits[1].val   = digits[2].val * digits[1].radix + digit.val; }
+
+digit : DIGIT
+ER { digit.val = int(DIGIT); }
+
+base : "b"
+ER { base.radix = 2; }
+     | "o"
+ER { base.radix = 8; }
+     | "d"
+ER { base.radix = 10; }
+
+DIGIT : /[0-9]/</code></pre>
+
+<figure><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 388 498" width="388" height="498" role="img" aria-label="Número em base 2 anotado" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="50" y1="424" x2="50" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="50" y1="354" x2="50" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="148" y1="339" x2="148" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="100" y1="269" x2="50" y2="299" style="stroke:#667" stroke-width="1.5"/><line x1="100" y1="269" x2="148" y2="299" style="stroke:#667" stroke-width="1.5"/><line x1="240" y1="254" x2="240" y2="299" style="stroke:#667" stroke-width="1.5"/><line x1="170" y1="184" x2="100" y2="214" style="stroke:#667" stroke-width="1.5"/><line x1="170" y1="184" x2="240" y2="214" style="stroke:#667" stroke-width="1.5"/><line x1="254" y1="99" x2="170" y2="129" style="stroke:#667" stroke-width="1.5"/><line x1="254" y1="99" x2="338" y2="129" style="stroke:#667" stroke-width="1.5"/><line x1="254" y1="29" x2="254" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="25" y="454" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="50" y="471" text-anchor="middle" xml:space="preserve" style="fill:#667">DIGIT</text><text x="50" y="486" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;1&quot;</text><rect x="11" y="384" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="50" y="401" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digit</text><text x="19" y="416" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 1</text><rect x="4" y="299" width="93" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="50" y="316" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digits</text><text x="12" y="331" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 1</text><text x="12" y="346" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ radix = 2</text><rect x="123" y="384" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="148" y="401" text-anchor="middle" xml:space="preserve" style="fill:#667">DIGIT</text><text x="148" y="416" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;0&quot;</text><rect x="109" y="299" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="148" y="316" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digit</text><text x="117" y="331" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 0</text><rect x="53" y="214" width="93" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="100" y="231" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digits</text><text x="61" y="246" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 2</text><text x="61" y="261" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ radix = 2</text><rect x="214" y="299" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="240" y="316" text-anchor="middle" xml:space="preserve" style="fill:#667">DIGIT</text><text x="240" y="331" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;1&quot;</text><rect x="200" y="214" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="240" y="231" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digit</text><text x="208" y="246" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 1</text><rect x="123" y="129" width="93" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="170" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">digits</text><text x="131" y="161" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 5</text><text x="131" y="176" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ radix = 2</text><rect x="291" y="129" width="93" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="338" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">base</text><text x="299" y="161" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ radix = 2</text><rect x="214" y="59" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="254" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">num</text><text x="222" y="91" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 5</text><rect x="228" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="254" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>1 0 1 b = 5. Verde ↑ sintetizado, laranja ↓ herdado. Árvore gerada a partir da execução.</figcaption></figure>
+
+<ul>
+<li><code>SA(x) { a : int }</code> declara um sintetizado; <code>IA(x) { a : int }</code> um herdado.</li>
+<li>Depois de <strong>cada alternativa</strong> vêm as suas regras, em <code>ER { … }</code>.</li>
+<li>Se o símbolo se repete, numera-se <strong>a partir de 1 e a contar com o lado esquerdo</strong>: em <code>digits : digits digit</code>, <code>digits[1]</code> é o pai e <code>digits[2]</code> o filho.</li>
+<li>Um terminal é uma string: <code>int(DIGIT)</code>, <code>str(ID)</code>.</li>
+<li><code>CC { condição -&gt; "mensagem"; }</code> indica o que <strong>tem de ser verdade</strong>.</li>
+<li>Esta gramática <strong>não é L-atribuída</strong>: <code>digits.radix</code> depende de <code>base</code>, que está à direita.</li>
+</ul>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · Seis padrões que resolvem quase todas as extensões</p>
+<table>
+<thead>
+<tr>
+<th>Preciso de…</th>
+<th>Faço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>contar</td>
+<td>base 1; passo <code>x[1].n = x[2].n + 1</code></td>
+</tr>
+<tr>
+<td>somar ou fazer a média</td>
+<td>dois sintetizados, soma e contagem; divide no fim</td>
+</tr>
+<tr>
+<td>máximo ou profundidade</td>
+<td><code>max(x[2].m, y.m)</code>; na profundidade, +1 ao entrar</td>
+</tr>
+<tr>
+<td>juntar em lista ou dicionário</td>
+<td><code>x[2].l + [y.v]</code> ou <code>x[2].d | { y.k : y.v }</code></td>
+</tr>
+<tr>
+<td>levar contexto para baixo</td>
+<td>herdado copiado: <code>x[2].c = x[1].c; y.c = x[1].c</code></td>
+</tr>
+<tr>
+<td>estado que atravessa uma lista</td>
+<td>cada elemento herda <code>before</code> e sintetiza <code>after</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="b8-grafos-de-programa-essencial">B8. Grafos de programa <span class="tag p-e">ESSENCIAL</span></h2>
+<table>
+<thead>
+<tr>
+<th>Grafo</th>
+<th>Nós</th>
+<th>Arestas</th>
+<th>Responde a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fluxo de controlo</td>
+<td>blocos básicos</td>
+<td>caminhos possíveis</td>
+<td>o que é alcançável? onde há ciclos?</td>
+</tr>
+<tr>
+<td>Fluxo de dados (DFG)</td>
+<td>cálculos</td>
+<td>quem produz → quem usa</td>
+<td>que definições chegam aqui? é constante?</td>
+</tr>
+<tr>
+<td>Dependências (PDG)</td>
+<td>instruções</td>
+<td>dados + controlo</td>
+<td>o que influencia esta linha? (<em>slicing</em>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bloco básico:</strong> sequência de instruções com uma só entrada e uma só saída. Se a primeira corre, correm todas.</p>
+<table>
+<thead>
+<tr>
+<th>Dependência</th>
+<th>Padrão</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fluxo (verdadeira)</td>
+<td>escreve, depois lê</td>
+<td><code>a = 1; b = a</code></td>
+</tr>
+<tr>
+<td>anti</td>
+<td>lê, depois escreve</td>
+<td><code>b = a; a = 2</code></td>
+</tr>
+<tr>
+<td>saída</td>
+<td>escreve, depois escreve</td>
+<td><code>a = 1; a = 2</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Definições alcançáveis [NB8]</p>
+<pre><code>y = 0;                  // B1: y₁
+if (x &gt; 0) y = y + 1;   // B2: y₂
+else       y = y - 1;   // B3: y₃
+while (y &lt; 5)           // B4
+    y = y + 2;          // B5: y₄
+return y;               // B6
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Que <code>y</code> podem chegar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2, B3</td>
+<td>y₁</td>
+</tr>
+<tr>
+<td>B4, B5, B6</td>
+<td>y₂, y₃, y₄</td>
+</tr>
+</tbody>
+</table>
+<p>y₁ nunca chega a B4: os dois ramos voltam a escrever em <code>y</code>. y₄ chega a B4 e a B5 por causa do ciclo.</p>
+</div>
+<div class="admonition conf">
+<p class="admonition-title">⚖️ Discrepância entre fontes · “Código morto” tem dois sentidos</p>
+<p>O NB8 distingue <strong>inalcançável</strong> (nunca corre; vê-se no grafo de fluxo de controlo) de <strong>morto</strong> (corre, mas o valor nunca é usado; vê-se no DFG). A pergunta 1(l) de X2 chama <em>dead code</em> aos blocos inalcançáveis. Se a pergunta falar do <em>control-flow graph</em>, responde <strong>alcançabilidade</strong>.</p>
+</div>
+<p><strong>Outras representações [NB8].</strong> <em>Three-address code</em>: no máximo um operador por instrução. <strong>SSA</strong>: cada variável é atribuída uma só vez; nas junções, uma função φ escolhe a versão. Uma representação intermédia comum evita um tradutor por cada par linguagem–máquina.</p>
+<h2 id="b9-analise-estatica-essencial">B9. Análise estática <span class="tag p-e">ESSENCIAL</span></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Estática</th>
+<th>Dinâmica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corre o programa?</td>
+<td>não</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>Cobre</td>
+<td>todos os comportamentos possíveis</td>
+<td>só os que foram executados</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>tem de aproximar</td>
+<td>pode falhar caminhos raros</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Porque é que se aproxima?</strong> Saber exatamente o que um programa faz é, em geral, <strong>indecidível</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Sobre-aproximação</th>
+<th>Sub-aproximação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inclui tudo o que <strong>pode</strong> acontecer, e talvez mais</td>
+<td>só inclui coisas que acontecem <strong>mesmo</strong></td>
+</tr>
+<tr>
+<td><strong>sólida</strong> (<em>sound</em>): não escapa nenhum erro</td>
+<td><strong>completa</strong> (<em>complete</em>): não há falsos alarmes</td>
+</tr>
+<tr>
+<td>pode dar falsos positivos</td>
+<td>pode ter falsos negativos</td>
+</tr>
+</tbody>
+</table>
+<p>Os termos sólida e completa estão aqui do ponto de vista de um <strong>detetor de erros</strong>, como no NB8.</p>
+<div class="admonition ex">
+<p class="admonition-title">🧪 Exemplo · Intervalos: valor absoluto [NB8]</p>
+<p>Com x ∈ [−3, 4]: <code>if (x &lt; 0) y = 0 - x; else y = x;</code></p>
+<ul>
+<li>Ramo x &lt; 0: x ∈ [−3, −1], logo y ∈ [1, 3].</li>
+<li>Ramo x ≥ 0: x ∈ [0, 4], logo y ∈ [0, 4].</li>
+<li>Junção: [1, 3] ⊔ [0, 4] = <strong>[0, 4]</strong>. Fica provado que y nunca é negativo.</li>
+</ul>
+<p>Contas: [a,b] + [c,d] = [a+c, b+d]; [a,b] − [c,d] = [a−d, b−c]. Em ciclos, o <em>widening</em> garante que a análise termina.</p>
+</div>
+<p><strong>Taint analysis:</strong> marca dados vindos de fora e vê se chegam a um sítio sensível sem serem limpos.</p>
+<h2 id="b10-qualidade-de-linguagens-e-gramaticas-importante">B10. Qualidade de linguagens e gramáticas <span class="tag p-i">IMPORTANTE</span></h2>
+<table>
+<thead>
+<tr>
+<th>Fator [NB7]</th>
+<th>Pergunta que o resume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expressividade</td>
+<td>Digo o que quero com clareza?</td>
+</tr>
+<tr>
+<td>Documentação</td>
+<td>Consigo explicar o código dentro do código?</td>
+</tr>
+<tr>
+<td>Unicidade</td>
+<td>Há uma só maneira de dizer cada coisa?</td>
+</tr>
+<tr>
+<td>Consistência</td>
+<td>Problemas parecidos resolvem-se de forma parecida?</td>
+</tr>
+<tr>
+<td>Extensibilidade</td>
+<td>Posso acrescentar conceitos à linguagem?</td>
+</tr>
+<tr>
+<td>Escalabilidade</td>
+<td>Serve para programas pequenos e grandes?</td>
+</tr>
+<tr>
+<td>Fiabilidade</td>
+<td>Ajuda a evitar erros (tipos, limites, exceções)?</td>
+</tr>
+<tr>
+<td>Modularidade</td>
+<td>Posso dividir em partes independentes?</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Consistência não é unicidade</p>
+<p>As duas perguntas que saíram tinham a mesma resposta: <strong>consistência</strong>. X1: resolver problemas análogos com estratégias semelhantes. X2: acrescentar coisas novas e manter as antigas por compatibilidade.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Métricas de gramáticas</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho</td>
+<td>nº de terminais, não terminais e produções; comprimento do lado direito; tamanho da tabela</td>
+</tr>
+<tr>
+<td>Forma</td>
+<td>recursão (esquerda, direita, direta), notação (BNF ou EBNF)</td>
+</tr>
+<tr>
+<td>Lexicográficas</td>
+<td>clareza dos nomes e palavras-chave, comentários</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b11-ferramentas-e-ide-complementar">B11. Ferramentas e IDE <span class="tag p-c">COMPLEMENTAR</span></h2>
+<ul>
+<li><strong>LSP</strong> [NB9]: protocolo entre editor e servidor de linguagem. Um servidor serve vários editores. Usa JSON-RPC.</li>
+<li><strong>Pedido</strong> (tem <code>id</code> e espera resposta): <em>hover</em>, <em>definition</em>, <em>rename</em>, <em>completion</em>. <strong>Notificação</strong> (sem resposta): <code>didOpen</code>, <code>didChange</code>, <code>publishDiagnostics</code>.</li>
+<li><strong>Posições:</strong> o Lark conta linhas e colunas a partir de 1; o LSP a partir de <strong>0</strong>, com o fim exclusivo. Linha 3, coluna 5 no Lark → linha 2, carácter 4 no LSP.</li>
+<li><strong>DAP:</strong> o equivalente para depuração. <strong>MCP:</strong> ferramentas, recursos e <em>prompts</em> para agentes.</li>
+</ul>
+<h1 id="c-exercicios-praticos-e-metodologia">C. Exercícios práticos e metodologia</h1>
+<h2 id="c1-metodo-da-pergunta-2-essencial">C1. Método da pergunta 2 <span class="tag p-e">ESSENCIAL</span></h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · Alínea a alínea</p>
+<ol>
+<li><strong>a)</strong> Tabela com atributo, tipo e o que guarda. Justifica: sobe dos filhos, ou desce do pai e dos irmãos.</li>
+<li><strong>b)</strong> Escreve as dependências com setas e põe por ordem. Fórmula frequente: tokens → herdados a descer → sintetizados a subir.</li>
+<li><strong>c)</strong> Desenha a árvore <strong>sem</strong> atributos. Preenche os herdados de cima para baixo e só depois os sintetizados de baixo para cima. Com recursão à esquerda, o primeiro elemento fica no fundo; com recursão à direita, fica o último.</li>
+<li><strong>d)</strong> Declara o atributo, caso base, passo recursivo, e propaga até ao símbolo pedido.</li>
+<li><strong>e)</strong> <code>CC</code> na produção onde o valor existe. A condição é <strong>positiva</strong>.</li>
+</ol>
+</div>
+<div class="admonition warn">
+<p class="admonition-title">⚠️ Atenção · Erros que custam pontos</p>
+<ul>
+<li>Trocar <code>x[1]</code> e <code>x[2]</code>.</li>
+<li>Esquecer <code>int(…)</code> e somar strings.</li>
+<li>Esquecer de passar o herdado ao elemento <strong>e</strong> ao resto da lista.</li>
+<li>Escrever na CC a condição de erro em vez da condição certa.</li>
+<li>Esquecer a segunda alternativa da regra.</li>
+</ul>
+</div>
+<h3 id="caso-resolvido-encomendas-com-iva-conhecimento-complementar">Caso resolvido: encomendas com IVA <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span></h3>
+<p>Cenário inventado por mim, no formato do teste. Tenta cada alínea antes de abrir.</p>
+<div class="enun"><p>Consider the following AG for a list of orders, each with its VAT rate:</p><pre><code>SA(orders) { totals : list }
+SA(order)  { total : float }
+SA(lines)  { total : float }
+IA(lines)  { vat : int }
+SA(line)   { total : float }
+IA(line)   { vat : int }
+SA(qty)    { val : int }
+SA(price)  { val : int }
+
+start : orders
+
+orders : order
+ER { orders.totals = [order.total]; }
+       | orders ";" order
+ER { orders[1].totals = orders[2].totals + [order.total]; }
+
+order : "vat" INT ":" lines
+ER { lines.vat   = int(INT);
+     order.total = lines.total; }
+
+lines : line
+ER { line.vat    = lines.vat;
+     lines.total = line.total; }
+      | lines "," line
+ER { lines[2].vat   = lines[1].vat;
+     line.vat       = lines[1].vat;
+     lines[1].total = lines[2].total + line.total; }
+
+line : ID qty "x" price
+ER { line.total = qty.val * price.val * (100 + line.vat) / 100; }
+
+qty : INT
+ER { qty.val = int(INT); }
+
+price : INT
+ER { price.val = int(INT); }
+
+ID  : /[a-z]+/
+INT : /[0-9]+/</code></pre><p>Input for (c): <code>vat 23 : book 2 x 10, pen 5 x 1</code></p></div>
+
+<p><strong>a)</strong> Identify the inherited and synthesized attributes in the AG above, and explain the information they contain.</p>
+<details class="sol long"><summary>a)</summary><ul><li><b>Herdado:</b> <code>vat</code>, em <code>lines</code> e <code>line</code>: a taxa de IVA da encomenda.</li><li><b>Sintetizados:</b> <code>qty.val</code> e <code>price.val</code> (números lidos dos tokens), <code>line.total</code> (preço da linha com IVA), <code>lines.total</code> e <code>order.total</code> (somas) e <code>orders.totals</code> (lista com o total de cada encomenda).</li></ul></details>
+
+<p><strong>b)</strong> What is a valid evaluation order for the declared attributes?</p>
+<details class="sol long"><summary>b)</summary><p><code>lines.vat</code> → <code>line.vat</code> (a descer) → <code>qty.val</code>, <code>price.val</code> → <code>line.total</code> → <code>lines.total</code> → <code>order.total</code> → <code>orders.totals</code> (a subir). <code>qty.val</code> e <code>price.val</code> só dependem de tokens e podem vir primeiro.</p></details>
+
+<p><strong>c)</strong> Draw the abstract syntax tree (AST) with the annotated attributes for the given input.</p>
+<details class="sol long"><summary>c)</summary><figure><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 556 568" width="556" height="568" role="img" aria-label="Encomenda anotada" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="170" y1="494" x2="170" y2="524" style="stroke:#667" stroke-width="1.5"/><line x1="264" y1="494" x2="264" y2="524" style="stroke:#667" stroke-width="1.5"/><line x1="176" y1="424" x2="89" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="176" y1="424" x2="170" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="176" y1="424" x2="264" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="176" y1="339" x2="176" y2="369" style="stroke:#667" stroke-width="1.5"/><line x1="422" y1="409" x2="422" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="512" y1="409" x2="512" y2="454" style="stroke:#667" stroke-width="1.5"/><line x1="428" y1="339" x2="344" y2="369" style="stroke:#667" stroke-width="1.5"/><line x1="428" y1="339" x2="422" y2="369" style="stroke:#667" stroke-width="1.5"/><line x1="428" y1="339" x2="512" y2="369" style="stroke:#667" stroke-width="1.5"/><line x1="302" y1="254" x2="176" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="302" y1="254" x2="428" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="164" y1="169" x2="26" y2="199" style="stroke:#667" stroke-width="1.5"/><line x1="164" y1="169" x2="302" y2="199" style="stroke:#667" stroke-width="1.5"/><line x1="164" y1="99" x2="164" y2="129" style="stroke:#667" stroke-width="1.5"/><line x1="164" y1="29" x2="164" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="199" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="26" y="216" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="26" y="231" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;23&quot;</text><rect x="60" y="454" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="89" y="471" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="89" y="486" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;book&quot;</text><rect x="151" y="524" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="170" y="541" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="170" y="556" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2&quot;</text><rect x="130" y="454" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="170" y="471" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">qty</text><text x="138" y="486" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 2</text><rect x="242" y="524" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="264" y="541" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="264" y="556" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;10&quot;</text><rect x="221" y="454" width="86" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="264" y="471" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">price</text><text x="229" y="486" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 10</text><rect x="120" y="369" width="114" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="176" y="386" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">line</text><text x="128" y="401" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ total = 24.6</text><text x="128" y="416" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ vat = 23</text><rect x="120" y="284" width="114" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="176" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">lines</text><text x="128" y="316" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ total = 24.6</text><text x="128" y="331" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ vat = 23</text><rect x="319" y="369" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="344" y="386" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="344" y="401" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;pen&quot;</text><rect x="403" y="454" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="422" y="471" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="422" y="486" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;5&quot;</text><rect x="382" y="369" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="422" y="386" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">qty</text><text x="390" y="401" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 5</text><rect x="494" y="454" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="512" y="471" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="512" y="486" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;1&quot;</text><rect x="473" y="369" width="79" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="512" y="386" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">price</text><text x="481" y="401" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ val = 1</text><rect x="372" y="284" width="114" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="428" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">line</text><text x="380" y="316" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ total = 6.15</text><text x="380" y="331" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ vat = 23</text><rect x="242" y="199" width="121" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="302" y="216" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">lines</text><text x="250" y="231" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ total = 30.75</text><text x="250" y="246" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ vat = 23</text><rect x="104" y="129" width="121" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="164" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">order</text><text x="112" y="161" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ total = 30.75</text><rect x="93" y="59" width="142" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="164" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">orders</text><text x="101" y="91" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ totals = [30.75]</text><rect x="139" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="164" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Verde ↑ = sintetizado, laranja ↓ = herdado.</figcaption></figure><p>2 × 10 × 1,23 = 24,6; 5 × 1 × 1,23 = 6,15; total 30,75.</p></details>
+
+<p><strong>d)</strong> Extend the AG to calculate, for each order, the value of its most expensive line.</p>
+<details class="sol long"><summary>d)</summary><pre><code>SA(order) { best : float }
+SA(lines) { best : float }
+
+order : "vat" INT ":" lines
+ER { order.best = lines.best; }
+
+lines : line
+ER { lines.best = line.total; }
+      | lines "," line
+ER { lines[1].best = max(lines[2].best, line.total); }</code></pre><p>Com a entrada dada: 24,6.</p></details>
+
+<p><strong>e)</strong> Add a context condition to check that all quantities are positive.</p>
+<details class="sol long"><summary>e)</summary><pre><code>line : ID qty "x" price
+CC { qty.val &gt; 0 -&gt; "The quantity must be positive"; }</code></pre><p>A gramática já exclui negativos (<code>INT</code> não tem sinal); falta excluir o zero.</p></details>
+
+<h2 id="c2-metodo-da-pergunta-3-essencial">C2. Método da pergunta 3 <span class="tag p-e">ESSENCIAL</span></h2>
+<div class="admonition method">
+<p class="admonition-title">🧭 Método · Alínea a alínea</p>
+<ol>
+<li><strong>a)</strong> Uma regra por conceito do enunciado. Define todos os terminais e acaba com <code>%ignore WS</code>. Escreve as assunções que fizeres.</li>
+<li><strong>b)</strong> Cada nó tem o nome da regra; as folhas são os tokens com nome. Sem chavetas nem palavras-chave.</li>
+<li><strong>Calcular</strong> → Transformer. Escreve um método por regra, das folhas para cima. Diz em comentário o que cada um devolve.</li>
+<li><strong>Validar</strong> → Interpreter. No <code>__init__</code>, o que já foi visto e a lista de erros. Um método por regra que declara e outro por regra que usa.</li>
+</ol>
+</div>
+<h3 id="caso-resolvido-contas-e-transferencias-conhecimento-complementar">Caso resolvido: contas e transferências <span class="tag ev-comp">CONHECIMENTO COMPLEMENTAR</span></h3>
+<div class="enun"><p>Consider a DSL for bank accounts and transfers:</p><pre>accounts { alice : 100; bob : 50; }
+transfers { alice -> bob : 30; bob -> alice : 70; }</pre></div>
+
+<p><strong>a)</strong> Write a context-free grammar (CFG) to recognize this language.</p>
+<details class="sol long"><summary>a)</summary><pre><code>start: accounts transfers
+accounts: "accounts" "{" account+ "}"
+account: ID ":" INT ";"
+transfers: "transfers" "{" transfer* "}"
+transfer: ID "-&gt;" ID ":" INT ";"
+
+ID: /[a-z]\w*/
+%import common.INT
+%import common.WS
+%ignore WS</code></pre></details>
+
+<p><strong>b)</strong> Draw the abstract syntax tree (AST) resulting from processing the example under your CFG.</p>
+<details class="sol long"><summary>b)</summary><figure><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 647 213" width="647" height="213" role="img" aria-label="AST do exemplo" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="72" y1="139" x2="36" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="72" y1="139" x2="106" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="199" y1="139" x2="170" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="199" y1="139" x2="229" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="135" y1="84" x2="72" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="135" y1="84" x2="199" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="360" y1="139" x2="296" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="360" y1="139" x2="366" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="360" y1="139" x2="425" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="553" y1="139" x2="484" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="553" y1="139" x2="554" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="553" y1="139" x2="621" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="456" y1="84" x2="360" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="456" y1="84" x2="553" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="296" y1="29" x2="135" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="296" y1="29" x2="456" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="169" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="36" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="36" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;alice&quot;</text><rect x="81" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="106" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="106" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;100&quot;</text><rect x="39" y="114" width="65" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="72" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">account</text><rect x="144" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="170" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="170" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;bob&quot;</text><rect x="207" y="169" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="229" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="229" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;50&quot;</text><rect x="167" y="114" width="65" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="199" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">account</text><rect x="99" y="59" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="135" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">accounts</text><rect x="263" y="169" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="296" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="296" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;alice&quot;</text><rect x="340" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="366" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="366" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;bob&quot;</text><rect x="403" y="169" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="425" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="425" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;30&quot;</text><rect x="324" y="114" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="360" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">transfer</text><rect x="459" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="484" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="484" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;bob&quot;</text><rect x="522" y="169" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="554" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="554" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;alice&quot;</text><rect x="599" y="169" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="621" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="621" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;70&quot;</text><rect x="517" y="114" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="553" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">transfer</text><rect x="417" y="59" width="79" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="456" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">transfers</text><rect x="270" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="296" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Árvore gerada pelo Lark.</figcaption></figure></details>
+
+<p><strong>c)</strong> Write an AST transformation that returns a dictionary with the final balance of each account.</p>
+<details class="sol long"><summary>c)</summary><pre><code>from lark import Transformer
+
+class Balances(Transformer):
+    ID = str
+    INT = int
+
+    def account(self, children):
+        return tuple(children)             # (nome, saldo)
+
+    def accounts(self, pairs):
+        return dict(pairs)
+
+    def transfer(self, children):
+        return tuple(children)             # (origem, destino, valor)
+
+    def transfers(self, ts):
+        return ts
+
+    def start(self, children):
+        balance, transfers = children
+        for src, dst, amount in transfers:
+            balance[src] -= amount
+            balance[dst] += amount
+        return balance</code></pre><p>No exemplo: alice 140, bob 10.</p></details>
+
+<p><strong>d)</strong> Validate whether: all the accounts in transfers exist; no account is declared twice; no transfer exceeds the balance available at that moment.</p>
+<details class="sol long"><summary>d)</summary><pre><code>from lark.visitors import Interpreter
+
+class BankValidator(Interpreter):
+    def __init__(self):
+        self.balance = {}
+        self.errors = []
+
+    def account(self, tree):
+        name, value = str(tree.children[0]), int(tree.children[1])
+        if name in self.balance:
+            self.errors.append(f"{name}: declared twice")
+        self.balance[name] = value
+
+    def transfer(self, tree):
+        src, dst = str(tree.children[0]), str(tree.children[1])
+        amount = int(tree.children[2])
+        unknown = [a for a in (src, dst) if a not in self.balance]
+        if unknown:
+            self.errors += [f"{a}: unknown account" for a in unknown]
+        elif amount &gt; self.balance[src]:
+            self.errors.append(f"{src}: only has {self.balance[src]}, cannot send {amount}")
+        else:
+            self.balance[src] -= amount
+            self.balance[dst] += amount</code></pre><p>“At that moment” obriga a <b>ir atualizando</b> os saldos durante a visita: não basta comparar com o saldo inicial.</p></details>
+
+<h2 id="c3-mais-casos-para-treinar">C3. Mais casos para treinar</h2>
+<p>Estão no <a href="EG%20Arcade.html#casos">Arcade</a>, com pontos-chave para te corrigires:</p>
+<ul>
+<li><strong>Listas mistas com média</strong>: Exercício oficial EX04, exercício 1 (resolução minha, verificada com os testes do notebook)</li>
+<li><strong>Listas encaixadas com numeração</strong>: Adaptado do exercício oficial EX04, exercício 3</li>
+<li><strong>Números em várias bases</strong>: Cenário de treino (exemplo clássico, adaptado ao LarkAG)</li>
+<li><strong>Lógica de primeira ordem</strong>: Exercício oficial EX04, exercício 2 (resolução minha, verificada com os testes do notebook). Mais difícil do que o teste</li>
+<li><strong>Autómatos finitos</strong>: Cenário de treino (criado por mim, no formato do teste)</li>
+<li><strong>Pastas e ficheiros (recursivo)</strong>: Cenário de treino (criado por mim, no formato do teste)</li>
+</ul>
+<h1 id="d-analise-das-provas-anteriores">D. Análise das provas anteriores</h1>
+<h2 id="d1-estrutura-explicito-nas-fontes">D1. Estrutura <span class="tag ev-exp">EXPLÍCITO NAS FONTES</span></h2>
+<table>
+<thead>
+<tr>
+<th>Prova</th>
+<th>Pergunta 1 (8 v)</th>
+<th>Pergunta 2 (5 v)</th>
+<th>Pergunta 3 (7 v)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1, modelo</td>
+<td>16 escolhas múltiplas</td>
+<td>Famílias: apelido herdado; contar filhos; mínimo de 2 filhos</td>
+<td>Horários: Transformer para dicionário (2); validação (2,5)</td>
+</tr>
+<tr>
+<td>X2, época normal</td>
+<td>16 escolhas múltiplas</td>
+<td>Disciplinas e notas: média de cada aluno em cada disciplina; condição sobre o número de notas</td>
+<td>Labirinto em grelha: validação (2); pontos do percurso (2,5)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d2-temas-da-pergunta-1-padrao-observado">D2. Temas da pergunta 1 <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>X1</th>
+<th>X2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDT e AST</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Gramáticas de atributos</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Grafos de programa</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Análise estática</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Pipeline e linguagens</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Linguagens regulares</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Gramáticas e PDA</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Qualidade</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Parsing LL e LR; ferramentas</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d3-o-que-se-repete-padrao-observado">D3. O que se repete <span class="tag ev-pad">PADRÃO OBSERVADO</span></h2>
+<ul>
+<li>A pergunta 2 tem sempre <strong>uma lista recursiva</strong> com um atributo herdado que a percorre. Vê o lado da recursão: em X1 (<code>nomes</code>) é à esquerda, em X2 (<code>students</code>) é à <strong>direita</strong>, e a árvore cai para o outro lado.</li>
+<li>A alínea d) pediu um atributo novo que <strong>conta</strong> (X1) e outro que <strong>faz médias</strong> (X2). A alínea e) pediu sempre uma <strong>condição de contexto</strong>.</li>
+<li>A pergunta 3 pede sempre um cálculo <strong>e</strong> uma validação com várias condições.</li>
+<li>Na escolha múltipla, as opções erradas descrevem muitas vezes o conceito vizinho ou exageram (<em>cannot</em>, <em>always</em>, <em>only</em>). É só uma pista: algumas respostas certas também têm <em>all</em>, <em>every</em> ou <em>only</em>.</li>
+</ul>
+<div class="admonition inf">
+<p class="admonition-title">🔮 Inferência (não é certeza) · O que é provável em janeiro de 2027 (hipóteses, não certezas)</p>
+<ul>
+<li>O mesmo formato, com outros dois cenários <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li>Na pergunta 1, o peso continua em SDT/AST, gramáticas de atributos, grafos e análise estática <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+<li>Pode aparecer uma pergunta sobre ferramentas e LSP: o NB9 faz parte dos notebooks de 2026/27 e nunca saiu <span class="tag ev-inf">INFERÊNCIA</span>.</li>
+</ul>
+</div>
+<h1 id="e-preparacao-ativa">E. Preparação ativa</h1>
+<div class="admonition obj">
+<p class="admonition-title">🎯 Objetivos · Como usar</p>
+<p>Perguntas <strong>reais</strong>, em inglês como na prova. Responde em papel e só depois consulta E5 e E6. Não há chave oficial: as respostas são minhas e têm a justificação.</p>
+</div>
+<h2 id="e1-pergunta-1-do-teste-modelo-x1">E1. Pergunta 1 do teste modelo (X1)</h2>
+<div class="mcq"><b>1a)</b> What distinguishes computer languages from natural languages?<ol type="A"><li>Computer languages allow ambiguous semantics but strict syntax.</li><li>Computers always extract exact meaning from natural languages.</li><li>Computer languages have strict syntax and unambiguous semantics.</li><li>Natural languages have stricter syntax rules than computer languages.</li></ol></div>
+
+<div class="mcq"><b>1b)</b> What is a formal language?<ol type="A"><li>A language with ambiguous syntax used for natural communication.</li><li>A set of words built from an alphabet, defined mathematically.</li><li>A programming language with strict type checking.</li><li>Any language that can be executed by a computer.</li></ol></div>
+
+<div class="mcq"><b>1c)</b> Which of the following formalisms is strictly more expressive than finite automata?<ol type="A"><li>Deterministic finite automata (DFAs).</li><li>Pushdown automata (PDAs).</li><li>Regular expressions (REs).</li><li>Non-deterministic finite automata (NFAs).</li></ol></div>
+
+<div class="mcq"><b>1d)</b> What makes a context-free grammar (CFG) ambiguous?<ol type="A"><li>Having more than one start symbol.</li><li>The language it recognizes is finite.</li><li>Allowing multiple syntax trees or leftmost/rightmost derivations for the same word.</li><li>The presence of ε-productions.</li></ol></div>
+
+<div class="mcq"><b>1e)</b> What is the primary characteristic of syntax-directed translation (SDT)?<ol type="A"><li>Semantic analysis is performed only after the AST is fully constructed.</li><li>All attributes must be inherited attributes.</li><li>Semantic actions are executed during parsing as grammar rules are recognized.</li><li>Parsing and semantics are strictly separated into independent modules.</li></ol></div>
+
+<div class="mcq"><b>1f)</b> In bottom-up parsing, when are semantic actions typically executed in SDT?<ol type="A"><li>When the parser performs a reduction using a grammar rule.</li><li>Before the parser reads any input tokens.</li><li>Only after the final parse tree is built.</li><li>Whenever a shift operation occurs.</li></ol></div>
+
+<div class="mcq"><b>1g)</b> Which is a core difference between SDT and AST-based translation?<ol type="A"><li>SDT translation separates parsing from semantic analysis.</li><li>AST-based translation separates parsing from semantic analysis.</li><li>SDT requires an AST to be built previously.</li><li>AST-based translation cannot support inherited attributes.</li></ol></div>
+
+<div class="mcq"><b>1h)</b> Which of these tasks is most appropriate for a Transformer rather than a Visitor?<ol type="A"><li>Performing type checking.</li><li>Executing a program with conditionals and loops.</li><li>Evaluating arithmetic expressions into a numeric result.</li><li>Mutating tokens in-place.</li></ol></div>
+
+<div class="mcq"><b>1i)</b> Which statement best describes an attribute grammar (AG)?<ol type="A"><li>A grammar that replaces ASTs entirely.</li><li>A grammar annotated with synthesized attributes.</li><li>A grammar used only for code generation.</li><li>A grammar extended with attributes and semantic rules.</li></ol></div>
+
+<div class="mcq"><b>1j)</b> In attribute grammars (AGs), semantic rules:<ol type="A"><li>Define how attribute values are computed for each production.</li><li>Are executed in arbitrary order.</li><li>Specify how terminals should be printed.</li><li>Eliminate the need for parsing.</li></ol></div>
+
+<div class="mcq"><b>1k)</b> Which challenge often arises when implementing inherited attributes in SDT?<ol type="A"><li>They may require semantic actions to execute before all children are parsed.</li><li>They result in ambiguous grammars.</li><li>Inherited attributes cannot have complex datatypes.</li><li>There is no challenge for inherited attributes, SDT acts top-down.</li></ol></div>
+
+<div class="mcq"><b>1l)</b> Which statement best describes the role of a Control-Flow Graph (CFG)?<ol type="A"><li>It ensures variables are only assigned once through a transformation.</li><li>It models all possible execution paths through a program by connecting basic blocks.</li><li>It tracks the flow of data values between definitions and uses.</li><li>It represents the syntactic structure of a program, similar to an AST.</li></ol></div>
+
+<div class="mcq"><b>1m)</b> Reaching definitions analysis is used in data-flow analysis to:<ol type="A"><li>Find which definitions can reach a use at runtime.</li><li>Determine if a value is constant across all paths.</li><li>Detect unreachable blocks in a procedure.</li><li>Identify which control-flow edges correspond to loops.</li></ol></div>
+
+<div class="mcq"><b>1n)</b> What is the primary goal of static program analysis?<ol type="A"><li>To improve runtime performance through caching.</li><li>To learn about all possible program behaviors without running it.</li><li>To observe actual executions of a program.</li><li>To execute the program on symbolic inputs.</li></ol></div>
+
+<div class="mcq"><b>1o)</b> Which of the following is a key limitation of dynamic analysis?<ol type="A"><li>It may miss rare execution paths not tested.</li><li>It cannot observe concrete program behaviors.</li><li>It always requires full code coverage.</li><li>It cannot handle external inputs.</li></ol></div>
+
+<div class="mcq"><b>1p)</b> Which quality factor focuses on the ability to solve analogous problems using similar strategies and constructs?<ol type="A"><li>Expressiveness</li><li>Reliability</li><li>Consistency</li><li>Uniqueness</li></ol></div>
+
+<h2 id="e2-pergunta-1-do-teste-202526-x2">E2. Pergunta 1 do teste 2025/26 (X2)</h2>
+<div class="mcq"><b>1a)</b> What is the primary goal of semantic elaboration in the language processing pipeline?<ol type="A"><li>To generate the final output code or interpretation results.</li><li>To convert characters into tokens for later stages.</li><li>To annotate the AST with information such as types, scopes, and bindings.</li><li>To restructure the input according to grammar rules.</li></ol></div>
+
+<div class="mcq"><b>1b)</b> Which statement about regular languages (RLs) is correct?<ol type="A"><li>They can only be recognized using deterministic finite automata.</li><li>They can be recognized using finite automata or regular expressions.</li><li>They require a stack to be recognized.</li><li>They are more expressive than context-free languages.</li></ol></div>
+
+<div class="mcq"><b>1c)</b> Which of the following statements is true regarding regular expressions (REs) and finite automata (FAs)?<ol type="A"><li>Every RE can be converted into an equivalent FA and vice versa.</li><li>REs cannot describe empty strings.</li><li>FAs can recognize languages that REs cannot.</li><li>REs are more expressive than context-free grammars (CFGs).</li></ol></div>
+
+<div class="mcq"><b>1d)</b> Which of the following is a characteristic of a context-free grammar (CFG)?<ol type="A"><li>It can only generate regular languages.</li><li>Each production has a single non-terminal symbol on the left-hand side.</li><li>Each production has exactly one terminal symbol on the left-hand side.</li><li>It cannot contain recursive productions.</li></ol></div>
+
+<div class="mcq"><b>1e)</b> Which challenge is associated with syntax-directed translation (SDT)?<ol type="A"><li>It cannot compute synthesized attributes.</li><li>It cannot detect semantic errors.</li><li>It tightly couples semantic actions to the grammar, making maintenance difficult.</li><li>It requires multiple AST traversals for every computation.</li></ol></div>
+
+<div class="mcq"><b>1f)</b> Why can syntax-directed translation (SDT) be efficient compared to AST-based approaches?<ol type="A"><li>Semantic actions are executed during parsing, avoiding a second semantic pass.</li><li>It guarantees that no semantic errors will occur after parsing.</li><li>It automatically optimizes attribute dependencies.</li><li>It eliminates parsing entirely.</li></ol></div>
+
+<div class="mcq"><b>1g)</b> Which of the following best describes an abstract syntax tree (AST)?<ol type="A"><li>A complete and detailed representation of all syntactic tokens and grammar symbols.</li><li>A structure produced only after code generation.</li><li>A tree that preserves only semantically relevant structure, removing syntactic noise.</li><li>A non-hierarchical list of tokens annotated with semantic attributes.</li></ol></div>
+
+<div class="mcq"><b>1h)</b> Why are modern compilers more likely to use AST-based semantic elaboration instead of syntax-directed translation (SDT)?<ol type="A"><li>SDT is incompatible with recursive grammars.</li><li>AST-based elaboration is faster than SDT in all cases.</li><li>SDT cannot handle synthesized attributes.</li><li>AST-based elaboration is more modular, separates parsing from semantic analysis.</li></ol></div>
+
+<div class="mcq"><b>1i)</b> What is the primary goal of an attribute grammar (AG)?<ol type="A"><li>To enforce lexical scoping rules during parsing.</li><li>To replace context-free grammars entirely.</li><li>To provide a declarative mechanism to attach semantic information to syntactic constructs.</li><li>To optimize code during compilation.</li></ol></div>
+
+<div class="mcq"><b>1j)</b> Which statement best distinguishes synthesized attributes?<ol type="A"><li>They are computed from the attributes of the node’s children.</li><li>They cannot participate in attribute dependencies.</li><li>They flow from the parent node down to children.</li><li>They can only hold Boolean values.</li></ol></div>
+
+<div class="mcq"><b>1k)</b> How is the order of attribute evaluation determined in an attribute grammar (AG)?<ol type="A"><li>It always follows a strict left-to-right traversal of the parse tree.</li><li>It is fixed by the sequence in which productions appear in the grammar.</li><li>It is derived from the dependency graph of attributes.</li><li>It is predetermined by the parser type (LL or LR).</li></ol></div>
+
+<div class="mcq"><b>1l)</b> Dead code detection using a control-flow graph (CFG) is based on:<ol type="A"><li>Checking for blocks that cannot appear in any loop.</li><li>Determining which blocks are not reachable from the entry block.</li><li>Identifying nodes that have no outgoing data-flow edges.</li><li>Finding definitions that never reach any use.</li></ol></div>
+
+<div class="mcq"><b>1m)</b> Data-flow graphs (DFGs) primarily capture:<ol type="A"><li>Control dependencies between branches and statements.</li><li>Memory layout of variables at runtime.</li><li>Value production and consumption relationships between operations.</li><li>The call structure between different functions.</li></ol></div>
+
+<div class="mcq"><b>1n)</b> Why must static analyses use approximations?<ol type="A"><li>Approximations are easier to implement.</li><li>Static analysis techniques are not intended to be precise.</li><li>Exact reasoning about program behavior is generally undecidable.</li><li>Programming languages forbid exact reasoning.</li></ol></div>
+
+<div class="mcq"><b>1o)</b> What is the main characteristic of an over-approximate analysis?<ol type="A"><li>It includes all behaviors that may occur.</li><li>It considers only behaviors that are proven to occur.</li><li>It reports no false positives.</li><li>It is incomplete but precise.</li></ol></div>
+
+<div class="mcq"><b>1p)</b> A language that adds new features but keeps legacy constructs for compatibility risks reducing which quality factor?<ol type="A"><li>Reliability</li><li>Consistency</li><li>Scalability</li><li>Modularity</li></ol></div>
+
+<h2 id="e3-perguntas-2-e-3-do-teste-modelo-x1">E3. Perguntas 2 e 3 do teste modelo (X1)</h2>
+<h3 id="pergunta-2-familias-pais-maes-e-filhos">Pergunta 2 · Famílias: pais, mães e filhos</h3>
+<div class="enun"><p>Consider the following attribute grammar (AG), presented in the LarkAG syntax:</p><pre><code>SA(familia)       { pares : list }
+SA(apelido)       { txt : str }
+SA(filhos)        { pares : list }
+SA(nomes)         { pares : list }
+IA(nomes)         { apel : str }
+
+start : familias
+familias : familia
+         | familias ";" familia
+
+familia : pai "+" mae ":" filhos
+ER { familia.pares = filhos.pares; }
+
+pai : NOME
+mae : NOME
+
+filhos : nomes "-" apelido
+ER { nomes.apel   = apelido.txt;
+     filhos.pares = nomes.pares; }
+
+nomes : NOME
+ER { nomes.pares = [(str(NOME), nomes.apel)]; }
+      | nomes "," NOME
+ER { nomes[1].pares = nomes[2].pares + [(str(NOME), nomes[1].apel)];
+     nomes[2].apel  = nomes[1].apel; }
+
+apelido : NOME
+ER { apelido.txt = str(NOME); }
+
+NOME : /[a-zA-Z]+/</code></pre><p>Input for (c):</p><pre>manuel + ana : Rosa, Rui, Helena - henriques;
+jose + joana : teresa - sousa</pre><ul class="al"><li><b>a)</b> Identify the inherited and synthesized attributes in the AG above, and explain the information they contain. <i>(0,7 v)</i></li><li><b>b)</b> What is a valid evaluation order for the declared attributes? <i>(0,7 v)</i></li><li><b>c)</b> Draw the abstract syntax tree (AST) with the annotated attributes, resulting from processing the text with the given AG. <i>(1,5 v)</i></li><li><b>d)</b> Extend the AG with the attributes, and the corresponding evaluation rules, needed to calculate the number of children per family. <i>(1,5 v)</i></li><li><b>e)</b> Add a context condition to the AG to check whether all families have at least 2 children. <i>(0,6 v)</i></li></ul></div>
+
+<h3 id="pergunta-3-horarios-de-empregados">Pergunta 3 · Horários de empregados</h3>
+<div class="enun"><p>Consider that a software company has a schedule management system for employees, which supports both employees preferences and schedule restrictions. The system supports the definition of schedules in a domain-specific language. Example of the expected syntax:</p>
+<pre>employees {
+    employee alice: "Alice Johnson" preferences {
+        availability: 2025-03-21, 2025-03-22, 2025-03-23;
+        preferredShift: morning;
+    }
+    employee bob: "Bob Smith" preferences {
+        availability: 2025-03-24, 2025-03-25;
+        preferredShift: evening;
+} }
+schedule {
+    assign alice to morning on 2025-03-21;
+    assign bob to evening on 2025-03-24;
+}</pre><ul class="al"><li><b>a)</b> Write a context-free grammar (CFG) to recognize this language. <i>(2 v)</i></li><li><b>b)</b> Draw the abstract syntax tree (AST) resulting from processing the example under your CFG. <i>(0,5 v)</i></li><li><b>c)</b> Write an AST transformation (using, for instance, a Lark Transformer) to retrieve a dictionary from employee names to their availability. <i>(2 v)</i></li><li><b>d)</b> Validate (using, for instance, a Lark Visitor) whether a schedule specification is valid: all assigned employees exist in the list of employees; the assigned schedules are consistent with the availability and preferred shift. <i>(2,5 v)</i></li></ul></div>
+
+<h2 id="e4-perguntas-2-e-3-do-teste-202526-x2">E4. Perguntas 2 e 3 do teste 2025/26 (X2)</h2>
+<h3 id="pergunta-2-disciplinas-e-notas">Pergunta 2 · Disciplinas e notas</h3>
+<div class="enun"><p>Consider the following attribute grammar (AG), presented in the LarkAG syntax, to store the student grades in a list of courses:</p><pre><code>SA(courses)  { enrolled : dict }
+SA(course)   { name : str, enrolled : list }
+SA(students) { enrolled : list }
+IA(students) { assigns : int }
+SA(student)  { name : str }
+IA(student)  { assigns : int }
+
+start : courses
+
+courses : courses ";" course
+ER { courses[1].enrolled = courses[2].enrolled | { course.name : course.enrolled }; }
+        | course
+ER { courses.enrolled = { course.name : course.enrolled }; }
+
+course : ID "," INT ":" students
+ER { course.name = str(ID);
+     course.enrolled = students.enrolled;
+     students.assigns = int(INT); }
+
+students : student
+ER { student.assigns = students.assigns;
+     students.enrolled = [student.name]; }
+         | student "," students
+ER { student.assigns = students[1].assigns;
+     students[2].assigns = students[1].assigns;
+     students[1].enrolled = [student.name] + students[2].enrolled; }
+
+student : "(" ID "," grades ")"
+ER { student.name = str(ID); }
+
+grades : INT
+       | grades "," INT
+
+ID : /[a-zA-Z]+/
+INT : /\d+/</code></pre><p>Input for (c):</p><pre>EG , 2 : (John, 10, 12), (Jane, 18, 17);
+MF , 3 : (John, 7, 12, 20), (Jane, 37, 13, 17)</pre><ul class="al"><li><b>a)</b> Identify the inherited and synthesized attributes in the AG above, and explain the information they contain. <i>(0,7 v)</i></li><li><b>b)</b> What is a valid evaluation order for the declared attributes? <i>(0,7 v)</i></li><li><b>c)</b> Draw the abstract syntax tree (AST) with the annotated attributes, resulting from processing the text with the given AG. <i>(1,5 v)</i></li><li><b>d)</b> Extend the AG with the attributes, and the corresponding evaluation rules, needed to calculate the average grade of each student in each course. <i>(1,5 v)</i></li><li><b>e)</b> Add a context condition to the AG to check whether students have the correct number of grades assigned. <i>(0,6 v)</i></li></ul></div>
+
+<h3 id="pergunta-3-labirinto-em-grelha">Pergunta 3 · Labirinto em grelha</h3>
+<div class="enun"><p>Consider that you are encoding a grid labyrinth, which has a size, a starting position for the player, a list of penalty and bonus positions, and a list of instructions that are specified to move the player.</p>
+<pre>size : 10 x 10;
+start : 5 5;
+penalty : 2 3, 5 4, 2 6;
+bonus : 1 3, 6 6, 4 4, 7 6, 6 4;
+instructions : U L R R;</pre><ul class="al"><li><b>a)</b> Write a context-free grammar (CFG) to recognize this language. <i>(2 v)</i></li><li><b>b)</b> Draw the abstract syntax tree (AST) resulting from processing the example under your CFG. <i>(0,5 v)</i></li><li><b>c)</b> Validate (using, for instance, a Lark Visitor or Interpreter) whether a grid declaration is valid: the start, penalty and bonus positions are within the size of the grid; they must not overlap with each other. <i>(2 v)</i></li><li><b>d)</b> Write an AST transformation (using, for instance, a Lark Transformer) to retrieve the points obtained from following the instructions. Each bonus position gives 1 point, and each penalty position takes 1 point. You can assume the instructions do not move outside the grid. <i>(2,5 v)</i></li></ul></div>
+
+<h2 id="e5-solucoes-da-pergunta-1">E5. Soluções da pergunta 1</h2>
+<details class="sol long"><summary>Teste modelo (X1)</summary><h4>Teste modelo (X1)</h4><table><tr><th></th><th>Resposta</th><th>Porquê</th></tr><tr><td>a</td><td><b>C.</b> Computer languages have strict syntax and unambiguous semantics.</td><td>Uma linguagem de computador é definida de forma precisa: sintaxe rígida e um só significado. É isso que permite processá-la automaticamente [NB01].</td></tr><tr><td>b</td><td><b>B.</b> A set of words built from an alphabet, defined mathematically.</td><td>Linguagem formal = conjunto de palavras sobre um alfabeto (L ⊆ Σ*). Nem todas se executam: HTML e JSON também são linguagens formais [NB01–02].</td></tr><tr><td>c</td><td><b>B.</b> Pushdown automata (PDAs).</td><td>DFA, NFA e RE têm todos o mesmo poder (linguagens regulares). O PDA acrescenta uma pilha e reconhece linguagens independentes do contexto, como aⁿbⁿ [NB02, NB04].</td></tr><tr><td>d</td><td><b>C.</b> Allowing multiple syntax trees or leftmost/rightmost derivations for the same word.</td><td>Ambígua = alguma palavra tem duas ou mais árvores sintáticas (ou, o que é equivalente, duas derivações mais à esquerda) [NB04].</td></tr><tr><td>e</td><td><b>C.</b> Semantic actions are executed during parsing as grammar rules are recognized.</td><td>Na SDT as ações semânticas estão coladas às produções e correm durante o parsing. As opções A e D descrevem a abordagem baseada em AST [NB06].</td></tr><tr><td>f</td><td><b>A.</b> When the parser performs a reduction using a grammar rule.</td><td>Num parser LR, a ação de uma regra corre quando o lado direito é reduzido: nesse momento os valores dos filhos já são conhecidos [NB05–06].</td></tr><tr><td>g</td><td><b>B.</b> AST-based translation separates parsing from semantic analysis.</td><td>Com AST: primeiro constrói-se a árvore, depois percorre-se. A SDT mistura as duas coisas. E a travessia da AST suporta bem herdados (top-down) [NB06].</td></tr><tr><td>h</td><td><b>C.</b> Evaluating arithmetic expressions into a numeric result.</td><td>O Transformer vai de baixo para cima e troca cada nó pelo valor calculado: ideal para reduzir uma expressão a um número. Ciclos e condicionais precisam de controlar a visita (Interpreter). Nota: o NB06 também faz type checking com um Transformer, mas a opção que melhor o define é a C.</td></tr><tr><td>i</td><td><b>D.</b> A grammar extended with attributes and semantic rules.</td><td>AG = CFG + atributos + regras de avaliação. A opção B é incompleta: também há herdados [NB06.4].</td></tr><tr><td>j</td><td><b>A.</b> Define how attribute values are computed for each production.</td><td>Cada produção tem equações que definem os valores dos atributos. A ordem não é arbitrária: respeita as dependências [NB06.4].</td></tr><tr><td>k</td><td><b>A.</b> They may require semantic actions to execute before all children are parsed.</td><td>O herdado vem do pai ou dos irmãos e o filho precisa dele antes de ser processado. Num parser LR, a ação só corre na redução, tarde demais: daí produções auxiliares, pilhas ou tabelas globais [NB06].</td></tr><tr><td>l</td><td><b>B.</b> It models all possible execution paths through a program by connecting basic blocks.</td><td>A = SSA; C = DFG; D = AST. O grafo de fluxo de controlo liga blocos básicos por arestas de fluxo possível [NB08].</td></tr><tr><td>m</td><td><b>A.</b> Find which definitions can reach a use at runtime.</td><td>Uma definição alcança um uso se existir um caminho entre os dois sem redefinição da variável. B é propagação de constantes; C é alcançabilidade no grafo de fluxo de controlo [NB08].</td></tr><tr><td>n</td><td><b>B.</b> To learn about all possible program behaviors without running it.</td><td>Estática = sem executar, raciocinar sobre todos os comportamentos possíveis. C é análise dinâmica; D é só uma técnica (execução simbólica) [NB08].</td></tr><tr><td>o</td><td><b>A.</b> It may miss rare execution paths not tested.</td><td>A análise dinâmica só vê as execuções que observa: o que não foi exercitado fica por conhecer [NB08].</td></tr><tr><td>p</td><td><b>C.</b> Consistency</td><td>Consistência: construções semelhantes seguem regras semelhantes. Unicidade é haver uma só forma de escrever a mesma coisa [NB07].</td></tr></table></details>
+
+<details class="sol long"><summary>Teste 2025/26 (X2)</summary><h4>Teste 2025/26 (X2)</h4><table><tr><th></th><th>Resposta</th><th>Porquê</th></tr><tr><td>a</td><td><b>C.</b> To annotate the AST with information such as types, scopes, and bindings.</td><td>A elaboração semântica enriquece a AST. B é análise léxica; D é análise sintática; A é a fase final [NB06].</td></tr><tr><td>b</td><td><b>B.</b> They can be recognized using finite automata or regular expressions.</td><td>Autómatos finitos e expressões regulares descrevem exatamente as linguagens regulares. “Only” estraga a opção A: os NFA também servem [NB02].</td></tr><tr><td>c</td><td><b>A.</b> Every RE can be converted into an equivalent FA and vice versa.</td><td>RE → ε-NFA (Thompson) → DFA (subconjuntos) → RE (eliminação de estados). São equivalentes [NB02].</td></tr><tr><td>d</td><td><b>B.</b> Each production has a single non-terminal symbol on the left-hand side.</td><td>É a definição: A → α, com um só não-terminal à esquerda, sem contexto à volta [NB04].</td></tr><tr><td>e</td><td><b>C.</b> It tightly couples semantic actions to the grammar, making maintenance difficult.</td><td>O acoplamento entre ações e gramática é o ponto fraco da SDT: mudar uma mexe na outra [NB06].</td></tr><tr><td>f</td><td><b>A.</b> Semantic actions are executed during parsing, avoiding a second semantic pass.</td><td>Faz tudo numa passagem: não constrói a árvore para depois a voltar a percorrer [NB06].</td></tr><tr><td>g</td><td><b>C.</b> A tree that preserves only semantically relevant structure, removing syntactic noise.</td><td>A opção A é a árvore de derivação (concreta). A AST deita fora parênteses, pontos e vírgulas e nós intermédios [NB06].</td></tr><tr><td>h</td><td><b>D.</b> AST-based elaboration is more modular, separates parsing from semantic analysis.</td><td>Modularidade: várias passagens independentes sobre a mesma árvore. Não é por velocidade (a SDT até poupa uma passagem) [NB06].</td></tr><tr><td>i</td><td><b>C.</b> To provide a declarative mechanism to attach semantic information to syntactic constructs.</td><td>Palavra-chave: declarativo. Diz-se o que vale cada atributo, não quando é calculado [NB06.4].</td></tr><tr><td>j</td><td><b>A.</b> They are computed from the attributes of the node’s children.</td><td>Sintetizado sobe (dos filhos para o pai); herdado desce ou vem do lado [NB06.4].</td></tr><tr><td>k</td><td><b>C.</b> It is derived from the dependency graph of attributes.</td><td>Faz-se uma ordenação topológica do grafo de dependências. Se houver um ciclo, não há ordem [NB06.4].</td></tr><tr><td>l</td><td><b>B.</b> Determining which blocks are not reachable from the entry block.</td><td>Com o grafo de fluxo de CONTROLO só se vê o que não é alcançável. Cuidado: o NB08 chama a isto “unreachable code” e reserva “dead code” para valores nunca usados, que se vê no DFG (opções C e D).</td></tr><tr><td>m</td><td><b>C.</b> Value production and consumption relationships between operations.</td><td>DFG: quem produz um valor e quem o consome. A é a parte de controlo do PDG; D é um grafo de chamadas [NB08].</td></tr><tr><td>n</td><td><b>C.</b> Exact reasoning about program behavior is generally undecidable.</td><td>Indecidibilidade (problema da paragem): nenhuma análise que termine sempre responde com exatidão a qualquer pergunta não trivial sobre programas [NB08].</td></tr><tr><td>o</td><td><b>A.</b> It includes all behaviors that may occur.</td><td>P ⊆ M: inclui todos os comportamentos reais e talvez alguns impossíveis. Não falha erros, mas pode dar falsos positivos. B e C são a sub-aproximação [NB08].</td></tr><tr><td>p</td><td><b>B.</b> Consistency</td><td>O NB07 dá exatamente este exemplo: funcionalidades novas com compatibilidade para trás levam a estilos desencontrados, ou seja, inconsistência.</td></tr></table></details>
+
+<h2 id="e6-solucoes-das-perguntas-2-e-3">E6. Soluções das perguntas 2 e 3</h2>
+<h3 id="familias-pais-maes-e-filhos">Famílias: pais, mães e filhos</h3>
+<details class="sol long"><summary>a)</summary><div class="soltitle"><b>a)</b> Identify the inherited and synthesized attributes in the AG above, and explain the information they contain.</div><table><tr><th>Atributo</th><th>Tipo</th><th>O que guarda</th></tr>
+<tr><td><code>apelido.txt</code></td><td>sintetizado</td><td>o texto do apelido, tirado do token</td></tr>
+<tr><td><code>nomes.apel</code></td><td><b>herdado</b></td><td>o apelido da família, que desce para cada nome da lista</td></tr>
+<tr><td><code>nomes.pares</code></td><td>sintetizado</td><td>lista de pares (nome, apelido) dos nomes já processados</td></tr>
+<tr><td><code>filhos.pares</code></td><td>sintetizado</td><td>os pares de todos os filhos do casal</td></tr>
+<tr><td><code>familia.pares</code></td><td>sintetizado</td><td>o mesmo, ao nível da família</td></tr></table>
+<p><b>Como justificar:</b> é sintetizado quando a equação está na produção em que o símbolo aparece do lado <b>esquerdo</b> (o valor sobe). É herdado quando a equação está numa produção em que o símbolo aparece do lado <b>direito</b>: <code>nomes.apel = apelido.txt</code> (vem do irmão) e <code>nomes[2].apel = nomes[1].apel</code> (vem do pai).</p></details>
+
+<details class="sol long"><summary>b)</summary><div class="soltitle"><b>b)</b> What is a valid evaluation order for the declared attributes?</div><p>Para cada família:</p><ol><li><code>apelido.txt</code></li><li><code>nomes.apel</code>, de cima para baixo (do <code>nomes</code> da raiz até ao mais fundo)</li><li><code>nomes.pares</code>, de baixo para cima (do mais fundo até à raiz da lista)</li><li><code>filhos.pares</code></li><li><code>familia.pares</code></li></ol>
+<p><b>Porquê:</b> é uma ordenação topológica das dependências: <code>apelido.txt → nomes.apel → nomes.pares → filhos.pares → familia.pares</code>. As duas famílias são independentes, por isso a ordem entre elas é livre.</p>
+<p><b>Detalhe que vale a pena escrever:</b> <code>nomes</code> depende de um irmão à <b>direita</b> (<code>apelido</code>). A gramática <b>não é L-atribuída</b>, e uma só travessia da esquerda para a direita não chega: é preciso visitar <code>apelido</code> primeiro.</p></details>
+
+<details class="sol long"><summary>c)</summary><div class="soltitle"><b>c)</b> Draw the abstract syntax tree (AST) with the annotated attributes, resulting from processing the text with the given AG.</div><p>Verde ↑ = sintetizado, laranja ↓ = herdado. (Árvore gerada a partir da execução real da AG.)</p><figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 1179 728" width="1179" height="728" role="img" aria-label="Árvore anotada do teste modelo" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="40" y1="309" x2="40" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="114" y1="309" x2="114" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="260" y1="654" x2="260" y2="684" style="stroke:#667" stroke-width="1.5"/><line x1="324" y1="569" x2="260" y2="599" style="stroke:#667" stroke-width="1.5"/><line x1="324" y1="569" x2="408" y2="599" style="stroke:#667" stroke-width="1.5"/><line x1="402" y1="469" x2="324" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="402" y1="469" x2="481" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="604" y1="424" x2="604" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="503" y1="354" x2="402" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="503" y1="354" x2="604" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="271" y1="254" x2="40" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="271" y1="254" x2="114" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="271" y1="254" x2="503" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="271" y1="139" x2="271" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="719" y1="209" x2="719" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="792" y1="209" x2="792" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="940" y1="339" x2="940" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="1114" y1="324" x2="1114" y2="384" style="stroke:#667" stroke-width="1.5"/><line x1="1027" y1="224" x2="940" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="1027" y1="224" x2="1114" y2="284" style="stroke:#667" stroke-width="1.5"/><line x1="873" y1="154" x2="719" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="873" y1="154" x2="792" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="873" y1="154" x2="1027" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="572" y1="84" x2="271" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="572" y1="84" x2="873" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="572" y1="29" x2="572" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="384" width="72" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="40" y="401" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="40" y="416" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;manuel&quot;</text><rect x="22" y="284" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="40" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pai</text><rect x="88" y="384" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="114" y="401" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="114" y="416" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;ana&quot;</text><rect x="95" y="284" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="114" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">mae</text><rect x="232" y="684" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="260" y="701" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="260" y="716" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Rosa&quot;</text><rect x="151" y="599" width="219" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="260" y="616" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">nomes</text><text x="159" y="631" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(Rosa, henriques)]</text><text x="159" y="646" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ apel = &quot;henriques&quot;</text><rect x="382" y="599" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="408" y="616" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="408" y="631" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Rui&quot;</text><rect x="214" y="499" width="219" height="70" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="324" y="516" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">nomes</text><text x="222" y="531" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(Rosa, henriques),</text><text x="222" y="546" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  (Rui, henriques)]</text><text x="222" y="561" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ apel = &quot;henriques&quot;</text><rect x="445" y="499" width="72" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="481" y="516" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="481" y="531" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Helena&quot;</text><rect x="293" y="384" width="219" height="85" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="402" y="401" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">nomes</text><text x="301" y="416" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(Rosa, henriques),</text><text x="301" y="431" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  (Rui, henriques), (Helena,</text><text x="301" y="446" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  henriques)]</text><text x="301" y="461" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ apel = &quot;henriques&quot;</text><rect x="557" y="499" width="93" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="604" y="516" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="604" y="531" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;henriques&quot;</text><rect x="529" y="384" width="149" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="604" y="401" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">apelido</text><text x="537" y="416" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ txt = &quot;henriques&quot;</text><rect x="393" y="284" width="219" height="70" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="503" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">filhos</text><text x="401" y="316" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(Rosa, henriques),</text><text x="401" y="331" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  (Rui, henriques), (Helena,</text><text x="401" y="346" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  henriques)]</text><rect x="162" y="184" width="219" height="70" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="271" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">familia</text><text x="170" y="216" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(Rosa, henriques),</text><text x="170" y="231" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  (Rui, henriques), (Helena,</text><text x="170" y="246" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  henriques)]</text><rect x="235" y="114" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="271" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">familias</text><rect x="690" y="284" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="719" y="301" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="719" y="316" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;jose&quot;</text><rect x="700" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="719" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pai</text><rect x="760" y="284" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="792" y="301" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="792" y="316" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;joana&quot;</text><rect x="774" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="792" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">mae</text><rect x="904" y="384" width="72" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="940" y="401" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="940" y="416" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;teresa&quot;</text><rect x="837" y="284" width="205" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="940" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">nomes</text><text x="845" y="316" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(teresa, sousa)]</text><text x="845" y="331" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ apel = &quot;sousa&quot;</text><rect x="1082" y="384" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1114" y="401" text-anchor="middle" xml:space="preserve" style="fill:#667">NOME</text><text x="1114" y="416" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;sousa&quot;</text><rect x="1054" y="284" width="121" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1114" y="301" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">apelido</text><text x="1062" y="316" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ txt = &quot;sousa&quot;</text><rect x="924" y="184" width="205" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1027" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">filhos</text><text x="932" y="216" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(teresa, sousa)]</text><rect x="770" y="114" width="205" height="40" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="873" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">familia</text><text x="778" y="146" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ pares = [(teresa, sousa)]</text><rect x="536" y="59" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="572" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">familias</text><rect x="547" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="572" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Verde ↑ = sintetizado, laranja ↓ = herdado.</figcaption></figure>
+<ul><li>A lista de nomes é <b>recursiva à esquerda</b>: o último nome (Helena) fica perto da raiz e o primeiro (Rosa) no fundo.</li><li><code>apel</code> é igual em todos os <code>nomes</code> da mesma família; <code>pares</code> cresce à medida que se sobe.</li><li>No papel podes abreviar: “(Rosa, h)” com a legenda h = henriques.</li></ul></details>
+
+<details class="sol long"><summary>d)</summary><div class="soltitle"><b>d)</b> Extend the AG with the attributes, and the corresponding evaluation rules, needed to calculate the number of children per family.</div><p>Um atributo sintetizado <code>num</code>, que conta na lista e sobe até à família (só mostro o que se acrescenta):</p><pre><code>SA(familia) { num : int }
+SA(filhos)  { num : int }
+SA(nomes)   { num : int }
+
+familia : pai "+" mae ":" filhos
+ER { familia.num = filhos.num; }
+
+filhos : nomes "-" apelido
+ER { filhos.num = nomes.num; }
+
+nomes : NOME
+ER { nomes.num = 1; }
+      | nomes "," NOME
+ER { nomes[1].num = nomes[2].num + 1; }</code></pre><p>Para a entrada dada: 3 e 1.</p><p><b>Alternativa curta:</b> <code>familia.num = len(filhos.pares)</code> dá o mesmo valor, porque há um par por filho. A versão com contador mostra melhor que sabes definir atributos.</p></details>
+
+<details class="sol long"><summary>e)</summary><div class="soltitle"><b>e)</b> Add a context condition to the AG to check whether all families have at least 2 children.</div><pre><code>familia : pai "+" mae ":" filhos
+CC { filhos.num &gt;= 2 -&gt; "A familia tem menos de 2 filhos"; }</code></pre><p>A condição diz o que <b>tem de ser verdade</b>. Como está na produção de <code>familia</code>, é verificada para cada família. Com a entrada da alínea c) <b>falha</b>: a segunda família só tem a Teresa.</p></details>
+
+<h3 id="horarios-de-empregados">Horários de empregados</h3>
+<details class="sol long"><summary>a)</summary><div class="soltitle"><b>a)</b> Write a context-free grammar (CFG) to recognize this language.</div><pre><code>start: employees schedule
+employees: "employees" "{" employee+ "}"
+employee: "employee" ID ":" STRING "preferences" "{" availability shift "}"
+availability: "availability" ":" DATE ("," DATE)* ";"
+shift: "preferredShift" ":" SHIFT ";"
+schedule: "schedule" "{" assign* "}"
+assign: "assign" ID "to" SHIFT "on" DATE ";"
+
+SHIFT: "morning" | "afternoon" | "evening"
+DATE: /\d{4}-\d{2}-\d{2}/
+STRING: /"[^"]*"/
+ID: /[a-zA-Z]\w*/
+%import common.WS
+%ignore WS</code></pre><ul><li>Uma regra por conceito (<code>availability</code>, <code>shift</code>): a AST fica logo organizada para as alíneas seguintes.</li><li><b>Assunções a escrever:</b> os turnos são morning, afternoon e evening (o exemplo só mostra dois); há pelo menos um empregado; o horário pode estar vazio.</li></ul></details>
+
+<details class="sol long"><summary>b)</summary><div class="soltitle"><b>b)</b> Draw the abstract syntax tree (AST) resulting from processing the example under your CFG.</div><figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 1662 283" width="1662" height="283" role="img" aria-label="AST do exemplo" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="376" y1="194" x2="264" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="376" y1="194" x2="376" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="376" y1="194" x2="488" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="590" y1="194" x2="590" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="313" y1="139" x2="36" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="313" y1="139" x2="142" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="313" y1="139" x2="376" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="313" y1="139" x2="590" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="915" y1="194" x2="859" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="915" y1="194" x2="971" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="1072" y1="194" x2="1072" y2="239" style="stroke:#667" stroke-width="1.5"/><line x1="870" y1="139" x2="666" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="870" y1="139" x2="750" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="870" y1="139" x2="915" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="870" y1="139" x2="1072" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="591" y1="84" x2="313" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="591" y1="84" x2="870" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1249" y1="139" x2="1156" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1249" y1="139" x2="1240" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1249" y1="139" x2="1342" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1519" y1="139" x2="1430" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1519" y1="139" x2="1506" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1519" y1="139" x2="1608" y2="169" style="stroke:#667" stroke-width="1.5"/><line x1="1384" y1="84" x2="1249" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1384" y1="84" x2="1519" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="988" y1="29" x2="591" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="988" y1="29" x2="1384" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="169" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="36" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="36" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;alice&quot;</text><rect x="81" y="169" width="121" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="142" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">STRING</text><text x="142" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Alice Johnson&quot;</text><rect x="214" y="239" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="264" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="264" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-21&quot;</text><rect x="326" y="239" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="376" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="376" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-22&quot;</text><rect x="438" y="239" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="488" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="488" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-23&quot;</text><rect x="326" y="169" width="100" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="376" y="186" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">availability</text><rect x="550" y="239" width="79" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="590" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">SHIFT</text><text x="590" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;morning&quot;</text><rect x="564" y="169" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="590" y="186" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">shift</text><rect x="277" y="114" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="313" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">employee</text><rect x="641" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="666" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="666" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;bob&quot;</text><rect x="704" y="169" width="93" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="750" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">STRING</text><text x="750" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Bob Smith&quot;</text><rect x="809" y="239" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="859" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="859" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-24&quot;</text><rect x="921" y="239" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="971" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="971" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-25&quot;</text><rect x="865" y="169" width="100" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="915" y="186" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">availability</text><rect x="1033" y="239" width="79" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1072" y="256" text-anchor="middle" xml:space="preserve" style="fill:#667">SHIFT</text><text x="1072" y="271" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;evening&quot;</text><rect x="1047" y="169" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1072" y="186" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">shift</text><rect x="834" y="114" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="870" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">employee</text><rect x="552" y="59" width="79" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="591" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">employees</text><rect x="1124" y="169" width="65" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1156" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="1156" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;alice&quot;</text><rect x="1201" y="169" width="79" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1240" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">SHIFT</text><text x="1240" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;morning&quot;</text><rect x="1292" y="169" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1342" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="1342" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-21&quot;</text><rect x="1220" y="114" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1249" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">assign</text><rect x="1404" y="169" width="51" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1430" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="1430" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;bob&quot;</text><rect x="1467" y="169" width="79" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1506" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">SHIFT</text><text x="1506" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;evening&quot;</text><rect x="1558" y="169" width="100" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1608" y="186" text-anchor="middle" xml:space="preserve" style="fill:#667">DATE</text><text x="1608" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2025-03-24&quot;</text><rect x="1490" y="114" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1519" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">assign</text><rect x="1348" y="59" width="72" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1384" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">schedule</text><rect x="962" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="988" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Árvore gerada pelo Lark.</figcaption></figure><p>As palavras-chave e a pontuação não aparecem: o Lark filtra os literais anónimos. Os tokens com nome ficam.</p></details>
+
+<details class="sol long"><summary>c)</summary><div class="soltitle"><b>c)</b> Write an AST transformation (using, for instance, a Lark Transformer) to retrieve a dictionary from employee names to their availability.</div><pre><code>from lark import Transformer
+
+class Availability(Transformer):
+    def STRING(self, tok):
+        return str(tok)[1:-1]              # tira as aspas
+
+    def DATE(self, tok):
+        return str(tok)
+
+    def availability(self, dates):
+        return dates                       # lista de datas
+
+    def employee(self, children):
+        _id, name, dates, _shift = children
+        return (name, dates)
+
+    def employees(self, pairs):
+        return dict(pairs)
+
+    def start(self, children):
+        return children[0]                 # ignora o schedule</code></pre><p>Uso: <code>Availability().transform(tree)</code>. Resultado com o exemplo: o dicionário pedido, testado.</p><p><b>Raciocínio:</b> de baixo para cima. As datas viram lista, cada <code>employee</code> vira um par, <code>employees</code> vira dicionário.</p></details>
+
+<details class="sol long"><summary>d)</summary><div class="soltitle"><b>d)</b> Validate (using, for instance, a Lark Visitor) whether a schedule specification is valid: all assigned employees exist in the list of employees; the assigned schedules are consistent with the availability and preferred shift.</div><pre><code>from lark.visitors import Interpreter
+
+class Validator(Interpreter):
+    def __init__(self):
+        self.info = {}                     # id -&gt; (datas, turno preferido)
+        self.errors = []
+
+    # start, employees e schedule não precisam de método: o Interpreter
+    # visita-lhes os filhos da esquerda para a direita (employees primeiro)
+
+    def employee(self, tree):
+        id_, _name, availability, shift = tree.children
+        dates = {str(d) for d in availability.children}
+        self.info[str(id_)] = (dates, str(shift.children[0]))
+
+    def assign(self, tree):
+        id_, shift, date = (str(c) for c in tree.children)
+        if id_ not in self.info:
+            self.errors.append(f"{id_}: employee does not exist")
+            return
+        dates, preferred = self.info[id_]
+        if date not in dates:
+            self.errors.append(f"{id_}: not available on {date}")
+        if shift != preferred:
+            self.errors.append(f"{id_}: prefers {preferred}, assigned to {shift}")</code></pre><p>Uso: <code>v = Validator(); v.visit(tree); v.errors</code> (lista vazia = válido).</p><ul><li><b>Porquê Interpreter:</b> visita os filhos da esquerda para a direita, por isso os empregados são registados antes de se verem as atribuições.</li><li>Com um <code>Visitor</code>, a ordem é de baixo para cima; seria mais seguro fazer duas passagens: uma para recolher, outra para verificar.</li></ul></details>
+
+<h3 id="disciplinas-e-notas">Disciplinas e notas</h3>
+<details class="sol long"><summary>a)</summary><div class="soltitle"><b>a)</b> Identify the inherited and synthesized attributes in the AG above, and explain the information they contain.</div><table><tr><th>Atributo</th><th>Tipo</th><th>O que guarda</th></tr>
+<tr><td><code>courses.enrolled</code></td><td>sintetizado</td><td>dicionário disciplina → lista de alunos inscritos</td></tr>
+<tr><td><code>course.name</code></td><td>sintetizado</td><td>nome da disciplina</td></tr>
+<tr><td><code>course.enrolled</code></td><td>sintetizado</td><td>lista de alunos da disciplina</td></tr>
+<tr><td><code>students.enrolled</code></td><td>sintetizado</td><td>lista de alunos a partir deste ponto da lista</td></tr>
+<tr><td><code>student.name</code></td><td>sintetizado</td><td>nome do aluno</td></tr>
+<tr><td><code>students.assigns</code>, <code>student.assigns</code></td><td><b>herdado</b></td><td>número de avaliações da disciplina (o INT do cabeçalho), que desce até cada aluno</td></tr></table>
+<p><b>Justificação:</b> os sintetizados são definidos na produção do próprio símbolo, com valores dos filhos ou de tokens. Os <code>assigns</code> são definidos na produção do <b>pai</b> (<code>course</code> ou <code>students</code>) e descem.</p></details>
+
+<details class="sol long"><summary>b)</summary><div class="soltitle"><b>b)</b> What is a valid evaluation order for the declared attributes?</div><p>Para cada <code>course</code>:</p><ol><li><code>course.name</code> (só depende do token) e <code>students.assigns</code> (do INT)</li><li><code>student.assigns</code> e <code>students[2].assigns</code>, de cima para baixo</li><li><code>student.name</code></li><li><code>students.enrolled</code>, de baixo para cima</li><li><code>course.enrolled</code></li><li><code>courses.enrolled</code>, da primeira disciplina para a última</li></ol>
+<p>É uma ordem topológica; não é única. Por exemplo, <code>student.name</code> só depende do token e pode ser calculado em qualquer momento antes de <code>students.enrolled</code>. A gramática é <b>L-atribuída</b> (os herdados só vêm do pai ou de tokens), logo uma travessia em profundidade da esquerda para a direita chega.</p></details>
+
+<details class="sol long"><summary>c)</summary><div class="soltitle"><b>c)</b> Draw the abstract syntax tree (AST) with the annotated attributes, resulting from processing the text with the given AG.</div><p>Verde ↑ = sintetizado, laranja ↓ = herdado.</p><figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 1102 768" width="1102" height="768" role="img" aria-label="Árvore anotada do teste 2025/26" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="208" y1="609" x2="208" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="240" y1="524" x2="208" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="240" y1="524" x2="271" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="189" y1="469" x2="138" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="189" y1="469" x2="240" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="404" y1="679" x2="404" y2="724" style="stroke:#667" stroke-width="1.5"/><line x1="436" y1="609" x2="404" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="436" y1="609" x2="467" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="385" y1="554" x2="334" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="385" y1="554" x2="436" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="386" y1="469" x2="385" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="288" y1="384" x2="189" y2="414" style="stroke:#667" stroke-width="1.5"/><line x1="288" y1="384" x2="386" y2="414" style="stroke:#667" stroke-width="1.5"/><line x1="157" y1="299" x2="26" y2="329" style="stroke:#667" stroke-width="1.5"/><line x1="157" y1="299" x2="78" y2="329" style="stroke:#667" stroke-width="1.5"/><line x1="157" y1="299" x2="288" y2="329" style="stroke:#667" stroke-width="1.5"/><line x1="157" y1="214" x2="157" y2="244" style="stroke:#667" stroke-width="1.5"/><line x1="705" y1="609" x2="705" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="736" y1="524" x2="705" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="736" y1="524" x2="768" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="780" y1="439" x2="736" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="780" y1="439" x2="824" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="708" y1="384" x2="635" y2="414" style="stroke:#667" stroke-width="1.5"/><line x1="708" y1="384" x2="780" y2="414" style="stroke:#667" stroke-width="1.5"/><line x1="957" y1="679" x2="957" y2="724" style="stroke:#667" stroke-width="1.5"/><line x1="988" y1="609" x2="957" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="988" y1="609" x2="1020" y2="654" style="stroke:#667" stroke-width="1.5"/><line x1="1032" y1="524" x2="988" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="1032" y1="524" x2="1076" y2="584" style="stroke:#667" stroke-width="1.5"/><line x1="960" y1="469" x2="887" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="960" y1="469" x2="1032" y2="499" style="stroke:#667" stroke-width="1.5"/><line x1="960" y1="384" x2="960" y2="414" style="stroke:#667" stroke-width="1.5"/><line x1="834" y1="299" x2="708" y2="329" style="stroke:#667" stroke-width="1.5"/><line x1="834" y1="299" x2="960" y2="329" style="stroke:#667" stroke-width="1.5"/><line x1="678" y1="214" x2="523" y2="244" style="stroke:#667" stroke-width="1.5"/><line x1="678" y1="214" x2="576" y2="244" style="stroke:#667" stroke-width="1.5"/><line x1="678" y1="214" x2="834" y2="244" style="stroke:#667" stroke-width="1.5"/><line x1="418" y1="129" x2="157" y2="159" style="stroke:#667" stroke-width="1.5"/><line x1="418" y1="129" x2="678" y2="159" style="stroke:#667" stroke-width="1.5"/><line x1="418" y1="29" x2="418" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="329" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="26" y="346" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="26" y="361" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;EG&quot;</text><rect x="60" y="329" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="78" y="346" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="78" y="361" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2&quot;</text><rect x="109" y="499" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="138" y="516" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="138" y="531" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;John&quot;</text><rect x="186" y="654" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="208" y="671" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="208" y="686" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;10&quot;</text><rect x="179" y="584" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="208" y="601" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="249" y="584" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="271" y="601" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="271" y="616" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;12&quot;</text><rect x="210" y="499" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="240" y="516" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="128" y="414" width="121" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="189" y="431" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">student</text><text x="136" y="446" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;John&quot;</text><text x="136" y="461" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 2</text><rect x="305" y="584" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="334" y="601" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="334" y="616" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Jane&quot;</text><rect x="382" y="724" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="404" y="741" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="404" y="756" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;18&quot;</text><rect x="375" y="654" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="404" y="671" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="445" y="654" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="467" y="671" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="467" y="686" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;17&quot;</text><rect x="406" y="584" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="436" y="601" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="324" y="499" width="121" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="385" y="516" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">student</text><text x="332" y="531" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;Jane&quot;</text><text x="332" y="546" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 2</text><rect x="305" y="414" width="163" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="386" y="431" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">students</text><text x="313" y="446" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;Jane&quot;]</text><text x="313" y="461" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 2</text><rect x="178" y="329" width="219" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="288" y="346" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">students</text><text x="186" y="361" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;John&quot;, &quot;Jane&quot;]</text><text x="186" y="376" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 2</text><rect x="47" y="244" width="219" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="157" y="261" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">course</text><text x="55" y="276" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;EG&quot;</text><text x="55" y="291" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;John&quot;, &quot;Jane&quot;]</text><rect x="58" y="159" width="198" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="157" y="176" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">courses</text><text x="66" y="191" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = {EG: [&quot;John&quot;,</text><text x="66" y="206" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  &quot;Jane&quot;]}</text><rect x="501" y="244" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="523" y="261" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="523" y="276" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;MF&quot;</text><rect x="557" y="244" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="576" y="261" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="576" y="276" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;3&quot;</text><rect x="606" y="414" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="635" y="431" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="635" y="446" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;John&quot;</text><rect x="686" y="654" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="705" y="671" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="705" y="686" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;7&quot;</text><rect x="676" y="584" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="705" y="601" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="746" y="584" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="768" y="601" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="768" y="616" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;12&quot;</text><rect x="708" y="499" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="736" y="516" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="802" y="499" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="824" y="516" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="824" y="531" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;20&quot;</text><rect x="751" y="414" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="780" y="431" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="647" y="329" width="121" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="708" y="346" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">student</text><text x="655" y="361" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;John&quot;</text><text x="655" y="376" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 3</text><rect x="858" y="499" width="58" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="887" y="516" text-anchor="middle" xml:space="preserve" style="fill:#667">ID</text><text x="887" y="531" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;Jane&quot;</text><rect x="935" y="724" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="957" y="741" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="957" y="756" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;37&quot;</text><rect x="928" y="654" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="957" y="671" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="998" y="654" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1020" y="671" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="1020" y="686" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;13&quot;</text><rect x="960" y="584" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="988" y="601" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="1054" y="584" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1076" y="601" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="1076" y="616" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;17&quot;</text><rect x="1003" y="499" width="58" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1032" y="516" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">grades</text><rect x="899" y="414" width="121" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="960" y="431" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">student</text><text x="907" y="446" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;Jane&quot;</text><text x="907" y="461" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 3</text><rect x="878" y="329" width="163" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="960" y="346" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">students</text><text x="886" y="361" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;Jane&quot;]</text><text x="886" y="376" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 3</text><rect x="724" y="244" width="219" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="834" y="261" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">students</text><text x="732" y="276" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;John&quot;, &quot;Jane&quot;]</text><text x="732" y="291" text-anchor="start" xml:space="preserve" style="fill:#c2410c" font-weight="700">↓ assigns = 3</text><rect x="569" y="159" width="219" height="55" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="678" y="176" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">course</text><text x="577" y="191" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ name = &quot;MF&quot;</text><text x="577" y="206" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = [&quot;John&quot;, &quot;Jane&quot;]</text><rect x="319" y="59" width="198" height="70" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="418" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">courses</text><text x="327" y="91" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">↑ enrolled = {EG: [&quot;John&quot;,</text><text x="327" y="106" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  &quot;Jane&quot;], MF: [&quot;John&quot;,</text><text x="327" y="121" text-anchor="start" xml:space="preserve" style="fill:#157a42" font-weight="700">  &quot;Jane&quot;]}</text><rect x="392" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="418" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Verde ↑ = sintetizado, laranja ↓ = herdado.</figcaption></figure>
+<ul><li>Repara nas duas recursões diferentes: <code>courses</code> é recursiva à <b>esquerda</b>, <code>students</code> é recursiva à <b>direita</b>, e <code>grades</code> à esquerda.</li><li><code>grades</code> não tem atributos: só mostra a estrutura.</li></ul></details>
+
+<details class="sol long"><summary>d)</summary><div class="soltitle"><b>d)</b> Extend the AG with the attributes, and the corresponding evaluation rules, needed to calculate the average grade of each student in each course.</div><p><code>grades</code> passa a sintetizar a soma e o número de notas; <code>student</code> calcula a média:</p><pre><code>SA(grades)  { sum : int, count : int }
+SA(student) { avg : float }
+
+student : "(" ID "," grades ")"
+ER { student.avg = grades.sum / grades.count; }
+
+grades : INT
+ER { grades.sum = int(INT);
+     grades.count = 1; }
+       | grades "," INT
+ER { grades[1].sum = grades[2].sum + int(INT);
+     grades[1].count = grades[2].count + 1; }</code></pre><p>Resultado: EG → John 11, Jane 17,5; MF → John 13, Jane 22,33 (o enunciado tem mesmo uma nota 37).</p>
+<p><b>Se quiseres levar as médias até à raiz</b> (mais completo, mesmo esquema do <code>enrolled</code>):</p><pre><code>SA(students) { avgs : dict }
+SA(course)   { avgs : dict }
+SA(courses)  { avgs : dict }
+
+students : student
+ER { students.avgs = { student.name : student.avg }; }
+         | student "," students
+ER { students[1].avgs = { student.name : student.avg } | students[2].avgs; }
+
+course : ID "," INT ":" students
+ER { course.avgs = students.avgs; }
+
+courses : courses ";" course
+ER { courses[1].avgs = courses[2].avgs | { course.name : course.avgs }; }
+        | course
+ER { courses.avgs = { course.name : course.avgs }; }</code></pre></details>
+
+<details class="sol long"><summary>e)</summary><div class="soltitle"><b>e)</b> Add a context condition to the AG to check whether students have the correct number of grades assigned.</div><pre><code>student : "(" ID "," grades ")"
+CC { grades.count == student.assigns -&gt; "Numero de notas errado"; }</code></pre><p>É para isto que serve o herdado <code>assigns</code>: traz o número esperado até ao aluno, onde se compara com o número real. A entrada dada cumpre a condição; <code>EG , 2 : (John, 10)</code> daria erro.</p></details>
+
+<h3 id="labirinto-em-grelha">Labirinto em grelha</h3>
+<details class="sol long"><summary>a)</summary><div class="soltitle"><b>a)</b> Write a context-free grammar (CFG) to recognize this language.</div><pre><code>start: size begin penalty bonus instructions
+size: "size" ":" INT "x" INT ";"
+begin: "start" ":" pos ";"
+penalty: "penalty" ":" positions ";"
+bonus: "bonus" ":" positions ";"
+positions: (pos ("," pos)*)?
+pos: INT INT
+instructions: "instructions" ":" MOVE* ";"
+
+MOVE: "U" | "D" | "L" | "R"
+%import common.INT
+%import common.WS
+%ignore WS</code></pre><ul><li><code>start</code> é a regra inicial do Lark, por isso a posição de partida chama-se <code>begin</code>.</li><li>Assunção: as listas de posições e de instruções podem ser vazias.</li></ul></details>
+
+<details class="sol long"><summary>b)</summary><div class="soltitle"><b>b)</b> Draw the abstract syntax tree (AST) resulting from processing the example under your CFG.</div><figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" class="tree" viewBox="0 0 1214 298" width="1214" height="298" role="img" aria-label="AST do exemplo" font-family="ui-monospace,Consolas,monospace" font-size="11.5"><line x1="54" y1="84" x2="26" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="54" y1="84" x2="82" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="159" y1="139" x2="134" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="159" y1="139" x2="184" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="159" y1="84" x2="159" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="257" y1="209" x2="232" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="257" y1="209" x2="282" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="209" x2="330" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="209" x2="380" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="453" y1="209" x2="428" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="453" y1="209" x2="478" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="139" x2="257" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="139" x2="355" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="139" x2="453" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="355" y1="84" x2="355" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="551" y1="209" x2="526" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="551" y1="209" x2="576" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="649" y1="209" x2="624" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="649" y1="209" x2="674" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="209" x2="722" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="209" x2="772" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="845" y1="209" x2="820" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="845" y1="209" x2="870" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="943" y1="209" x2="918" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="943" y1="209" x2="968" y2="254" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="139" x2="551" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="139" x2="649" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="139" x2="747" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="139" x2="845" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="139" x2="943" y2="184" style="stroke:#667" stroke-width="1.5"/><line x1="747" y1="84" x2="747" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1104" y1="84" x2="1020" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1104" y1="84" x2="1076" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1104" y1="84" x2="1132" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="1104" y1="84" x2="1188" y2="114" style="stroke:#667" stroke-width="1.5"/><line x1="579" y1="29" x2="54" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="579" y1="29" x2="159" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="579" y1="29" x2="355" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="579" y1="29" x2="747" y2="59" style="stroke:#667" stroke-width="1.5"/><line x1="579" y1="29" x2="1104" y2="59" style="stroke:#667" stroke-width="1.5"/><rect x="4" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="26" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="26" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;10&quot;</text><rect x="60" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="82" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="82" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;10&quot;</text><rect x="32" y="59" width="44" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="54" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">size</text><rect x="116" y="184" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="134" y="201" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="134" y="216" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;5&quot;</text><rect x="165" y="184" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="184" y="201" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="184" y="216" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;5&quot;</text><rect x="140" y="114" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="159" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="134" y="59" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="159" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">begin</text><rect x="214" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="232" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="232" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2&quot;</text><rect x="263" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="282" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="282" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;3&quot;</text><rect x="238" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="257" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="312" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="330" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="330" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;5&quot;</text><rect x="361" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="380" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="380" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;4&quot;</text><rect x="336" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="355" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="410" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="428" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="428" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;2&quot;</text><rect x="459" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="478" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="478" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;6&quot;</text><rect x="434" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="453" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="316" y="114" width="79" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="355" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">positions</text><rect x="322" y="59" width="65" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="355" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">penalty</text><rect x="508" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="526" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="526" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;1&quot;</text><rect x="557" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="576" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="576" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;3&quot;</text><rect x="532" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="551" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="606" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="624" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="624" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;6&quot;</text><rect x="655" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="674" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="674" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;6&quot;</text><rect x="630" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="649" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="704" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="722" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="722" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;4&quot;</text><rect x="753" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="772" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="772" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;4&quot;</text><rect x="728" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="747" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="802" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="820" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="820" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;7&quot;</text><rect x="851" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="870" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="870" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;6&quot;</text><rect x="826" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="845" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="900" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="918" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="918" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;6&quot;</text><rect x="949" y="254" width="37" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="968" y="271" text-anchor="middle" xml:space="preserve" style="fill:#667">INT</text><text x="968" y="286" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;4&quot;</text><rect x="924" y="184" width="37" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="943" y="201" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">pos</text><rect x="708" y="114" width="79" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="747" y="131" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">positions</text><rect x="722" y="59" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="747" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">bonus</text><rect x="998" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1020" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">MOVE</text><text x="1020" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;U&quot;</text><rect x="1054" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1076" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">MOVE</text><text x="1076" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;L&quot;</text><rect x="1110" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1132" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">MOVE</text><text x="1132" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;R&quot;</text><rect x="1166" y="114" width="44" height="40" rx="7" style="fill:#f3f3f3;stroke:#bbb" stroke-width="1.4"/><text x="1188" y="131" text-anchor="middle" xml:space="preserve" style="fill:#667">MOVE</text><text x="1188" y="146" text-anchor="middle" xml:space="preserve" style="fill:#111">&quot;R&quot;</text><rect x="1054" y="59" width="100" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="1104" y="76" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">instructions</text><rect x="554" y="4" width="51" height="25" rx="7" style="fill:#fff;stroke:#222" stroke-width="1.4"/><text x="579" y="21" text-anchor="middle" xml:space="preserve" style="fill:#111" font-weight="700">start</text></svg><figcaption>Árvore gerada pelo Lark.</figcaption></figure></details>
+
+<details class="sol long"><summary>c)</summary><div class="soltitle"><b>c)</b> Validate (using, for instance, a Lark Visitor or Interpreter) whether a grid declaration is valid: the start, penalty and bonus positions are within the size of the grid; they must not overlap with each other.</div><pre><code>from lark.visitors import Interpreter
+
+class GridValidator(Interpreter):
+    def __init__(self):
+        self.seen = {}                     # posição -&gt; quem a ocupa
+        self.errors = []
+
+    def size(self, tree):                  # visitado primeiro: é o 1.º filho de start
+        self.w, self.h = (int(t) for t in tree.children)
+
+    def begin(self, tree):
+        self.kind = "start"
+        self.visit_children(tree)
+
+    def penalty(self, tree):
+        self.kind = "penalty"
+        self.visit_children(tree)
+
+    def bonus(self, tree):
+        self.kind = "bonus"
+        self.visit_children(tree)
+
+    def pos(self, tree):
+        x, y = (int(t) for t in tree.children)
+        if not (1 &lt;= x &lt;= self.w and 1 &lt;= y &lt;= self.h):
+            self.errors.append(f"{self.kind} {x} {y}: outside the grid")
+        if (x, y) in self.seen:
+            self.errors.append(f"{self.kind} {x} {y}: overlaps {self.seen[(x, y)]}")
+        self.seen[(x, y)] = self.kind</code></pre><ul><li><b>Assunção a escrever:</b> as coordenadas vão de 1 a 10. O enunciado não diz se começam em 0 ou 1.</li><li>Um só método <code>pos</code> chega para as três secções: o atributo <code>kind</code> diz em qual estamos (funciona como um atributo herdado).</li></ul></details>
+
+<details class="sol long"><summary>d)</summary><div class="soltitle"><b>d)</b> Write an AST transformation (using, for instance, a Lark Transformer) to retrieve the points obtained from following the instructions. Each bonus position gives 1 point, and each penalty position takes 1 point. You can assume the instructions do not move outside the grid.</div><pre><code>from lark import Transformer
+
+class Points(Transformer):
+    STEP = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}
+
+    INT = int                              # cada token INT passa a int
+
+    def pos(self, children):
+        return tuple(children)             # (x, y)
+
+    def begin(self, children):
+        return children[0]
+
+    def positions(self, children):
+        return set(children)
+
+    penalty = bonus = begin                # ficam com o conjunto de posições
+
+    def instructions(self, moves):
+        return [str(m) for m in moves]
+
+    def start(self, children):
+        _size, (x, y), penalty, bonus, moves = children
+        points = 0
+        for m in moves:
+            dx, dy = self.STEP[m]
+            x, y = x + dx, y + dy
+            if (x, y) in bonus:
+                points += 1
+            if (x, y) in penalty:
+                points -= 1
+        return points</code></pre><p>No exemplo: (5,4) −1, (4,4) +1, (5,4) −1, (6,4) +1 = <b>0</b>.</p><ul><li>U diminui o y: confirma-se no enunciado, (5,5) → (5,4).</li><li>Passar duas vezes na mesma casa conta duas vezes: (5,4) é penalizada duas vezes no exemplo.</li><li>O cálculo fica em <code>start</code> porque só aí estão juntas a posição, as listas e as instruções.</li></ul></details>
+
+<h1 id="f-revisao-rapida">F. Revisão rápida</h1>
+<h2 id="f1-o-teste-em-6-linhas">F1. O teste em 6 linhas</h2>
+<ul>
+<li><strong>5/1/2027, 14:00.</strong> 2 horas, 20 valores, em inglês.</li>
+<li>Pergunta 1: 16 × 0,5; errada −0,1. <strong>Responde a todas.</strong></li>
+<li>Pergunta 2: gramática de atributos, 5 valores.</li>
+<li>Pergunta 3: gramática, AST, cálculo e validação em Lark, 7 valores.</li>
+<li>Tempo: 30 + 35 + 45 + 10.</li>
+<li>Mínimo de 10 no teste e no projeto.</li>
+</ul>
+<h2 id="f2-definicoes-numa-pagina">F2. Definições numa página</h2>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição curta</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linguagem formal</td>
+<td>conjunto de palavras sobre um alfabeto</td>
+<td>NB1</td>
+</tr>
+<tr>
+<td>Regular</td>
+<td>reconhecida por autómato finito = expressão regular</td>
+<td>NB2</td>
+</tr>
+<tr>
+<td>CFG (gramática)</td>
+<td>um só não terminal à esquerda</td>
+<td>NB4</td>
+</tr>
+<tr>
+<td>Ambígua</td>
+<td>uma palavra com duas árvores</td>
+<td>NB4</td>
+</tr>
+<tr>
+<td>Autómato de pilha</td>
+<td>autómato finito + pilha; mais expressivo do que o finito</td>
+<td>NB4</td>
+</tr>
+<tr>
+<td>LL(1) / LR(1)</td>
+<td>de cima para baixo / de baixo para cima, com 1 token de avanço</td>
+<td>NB5</td>
+</tr>
+<tr>
+<td>SDT</td>
+<td>ações semânticas durante o parsing</td>
+<td>NB6</td>
+</tr>
+<tr>
+<td>AST</td>
+<td>só a estrutura com significado</td>
+<td>NB5, NB6</td>
+</tr>
+<tr>
+<td>Elaboração semântica</td>
+<td>anotar a AST com tipos, âmbitos e ligações</td>
+<td>NB6</td>
+</tr>
+<tr>
+<td>Sintetizado / herdado</td>
+<td>calcula-se a partir dos filhos / vem do pai ou dos irmãos</td>
+<td>NB6</td>
+</tr>
+<tr>
+<td>Ordem de avaliação</td>
+<td>ordenação topológica do grafo de dependências</td>
+<td>NB6</td>
+</tr>
+<tr>
+<td>Consistência</td>
+<td>problemas análogos, soluções semelhantes</td>
+<td>NB7</td>
+</tr>
+<tr>
+<td>CFG (grafo)</td>
+<td>caminhos possíveis entre blocos básicos</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>DFG</td>
+<td>quem produz e quem usa cada valor</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>PDG</td>
+<td>dados + controlo</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>Definições alcançáveis</td>
+<td>que atribuições podem chegar a um uso</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>Sobre-aproximação</td>
+<td>inclui todos os comportamentos possíveis; sólida</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>Sub-aproximação</td>
+<td>só comportamentos reais; completa</td>
+<td>NB8</td>
+</tr>
+<tr>
+<td>LSP</td>
+<td>protocolo entre editor e servidor de linguagem</td>
+<td>NB9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="f3-pergunta-2-em-cartao">F3. Pergunta 2 em cartão</h2>
+<pre><code>SA(x) { a : int }            # sintetizado: sobe
+IA(x) { b : str }            # herdado: desce
+x : x &quot;,&quot; ID
+ER { x[1].a = x[2].a + 1;    # x[1] = pai, x[2] = filho
+     x[2].b = x[1].b; }
+CC { str(ID) != &quot;&quot; -&gt; &quot;mensagem&quot;; }     # o que TEM de ser verdade
+  | ID
+ER { x.a = 1; }              # ordem: tokens, herdados, sintetizados
+</code></pre>
+<h2 id="f4-pergunta-3-em-cartao">F4. Pergunta 3 em cartão</h2>
+<pre><code class="language-python">class T(Transformer):            # calcular: cada método devolve um valor
+    ID = str
+    INT = int
+    def pair(self, c):  return (c[0], c[1])
+    def start(self, c): return dict(c)
+
+class V(Interpreter):            # validar: acumular erros
+    def __init__(self):
+        self.known, self.errors = set(), []
+    def decl(self, tree):
+        self.known.add(str(tree.children[0]))
+    def use(self, tree):
+        if str(tree.children[0]) not in self.known:
+            self.errors.append(&quot;undeclared&quot;)
+</code></pre>
+<h2 id="f5-armadilhas">F5. Armadilhas</h2>
+<ul>
+<li><strong>Visitor:</strong> <code>visit()</code> vai de <strong>baixo para cima</strong>; <code>visit_topdown()</code> é o contrário.</li>
+<li><strong>CFG</strong> pode ser gramática ou grafo. Vê o contexto.</li>
+<li><strong>Código morto</strong> com o grafo de fluxo de controlo = blocos inalcançáveis.</li>
+<li><strong>Sólida</strong> = sem falsos negativos. <strong>Completa</strong> = sem falsos positivos.</li>
+<li>Várias derivações não são ambiguidade; várias <strong>árvores</strong> são.</li>
+<li>Um NFA <strong>não</strong> é mais expressivo do que um DFA. Um autómato de pilha não determinista <strong>é</strong> mais expressivo do que o determinista.</li>
+<li><em>Reduce</em> → a ação corre com os filhos já prontos: bom para sintetizados, mau para herdados.</li>
+</ul>
+<h2 id="f6-antes-de-entregar">F6. Antes de entregar</h2>
+<ul>
+<li>☐ 16 escolhas múltiplas respondidas e assunções escritas</li>
+<li>☐ Atributos novos declarados (<code>SA</code>, <code>IA</code>); regras em <strong>cada</strong> alternativa; índices certos</li>
+<li>☐ <code>%ignore WS</code> e todos os terminais definidos; a validação cobre <strong>todas</strong> as condições</li>
+</ul></main></div></div></body></html>

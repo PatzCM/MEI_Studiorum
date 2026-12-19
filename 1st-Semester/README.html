@@ -14,7 +14,7 @@ h1{font-size:1.8rem;margin:.5rem 0 .2rem}
 .now ol{margin:.2rem 0;padding-left:1.3rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin:1rem 0}
 .card{background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:1rem;border-top:6px solid #1f5fbf}
-.card.daa{border-top-color:#1d7a46}.card.ras{border-top-color:#6b3fb5}
+.card.daa{border-top-color:#1d7a46}.card.ras{border-top-color:#6b3fb5}.card.eg{border-top-color:#b5470b}
 .card h3{margin:.1rem 0 .1rem;font-size:1.15rem}
 .card .when{font-size:.9rem;color:#5b6475;margin-bottom:.5rem}
 .card ul{list-style:none;padding:0;margin:.3rem 0}
@@ -30,7 +30,7 @@ small{color:#5b6475}
 <body>
 <main>
 <h1>Material de estudo — MEI</h1>
-<div class="sub">Guias, análise de provas e revisão para ESR, DAA e RAS · <a href="../index.html">← Página principal</a></div>
+<div class="sub">Guias, análise de provas e revisão para ESR, DAA, RAS e EG · <a href="../index.html">← Página principal</a></div>
 
 <div class="now" style="background:#fff8d6;border-color:#e6c84a;border-left-color:#17171c">
 <h2 style="color:#17171c">🎮 Jogos de treino</h2>
@@ -38,6 +38,7 @@ small{color:#5b6475}
 <li><a href="ESR/ESR%20Arcade.html"><b>ESR Arcade</b></a>: V/F, contas, laboratório de multicast, flashcards, boss</li>
 <li><a href="DAA/DAA%20Arcade.html"><b>DAA Arcade</b></a>: V/F dos G3/G5, lacunas G1, contas, flashcards, boss</li>
 <li><a href="RAS/RAS%20Arcade.html"><b>RAS Arcade</b></a>: casos práticos com alíneas, requisitos, decisões, teste simulado, folha A4</li>
+<li><a href="EG/EG%20Arcade.html"><b>EG Arcade</b></a>: gramáticas de atributos, AST em Lark, escolha múltipla, caça ao bug, exercícios infinitos, teste simulado</li>
 </ul>
 <small>Abre no browser. O progresso fica guardado nesse browser.</small>
 </div>
@@ -48,6 +49,7 @@ small{color:#5b6475}
 <li><b>ESR, sessão de 90 minutos</b>: <a href="ESR/ESR_STUDY_GUIDE.html#a3-mapa-global-ve-isto-primeiro">Guia ESR → A3 (mapa global)</a>, depois D2 (formato), B1.4 e o exercício E1.1.</li>
 <li><b>DAA, sessão de 70 minutos</b>: <a href="DAA/DAA_STUDY_GUIDE.html#a1-informacao-da-prova">Guia DAA → A1 (formato da prova)</a>, depois E1 com a checklist C2.</li>
 <li><b>RAS, sessão de 45 minutos</b>: <a href="RAS/RAS_STUDY_GUIDE.html#a1-informacao-da-prova">Guia RAS → A1</a>, depois A3, B2, B4 e B11 (Observer).</li>
+<li><b>EG, sessão de 60 minutos</b>: <a href="EG/EG_STUDY_GUIDE.html#a1-informacao-da-prova">Guia EG → A1</a>, depois B7 (gramáticas de atributos) e o caso resolvido em C1.</li>
 </ol>
 <small>Segue as sessões sugeridas e ajusta-as à tua disponibilidade: <a href="study_plan.html">Plano de estudo</a>.</small>
 </div>
@@ -89,10 +91,22 @@ small{color:#5b6475}
 <li><span class="fmt pdf">PDF</span><a href="RAS/RAS_QUICK_REVISION.pdf">Revisão rápida</a></li>
 </ul>
 </div>
+<div class="card eg">
+<h3>EG</h3>
+<div class="when">Engenharia Gramatical</div>
+<ul>
+<li><span class="fmt html">JOGO</span><a href="EG/EG%20Arcade.html">EG Arcade</a></li>
+<li><span class="fmt html">HTML</span><a href="EG/EG_STUDY_GUIDE.html">Guia de estudo (navegável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="EG/EG_STUDY_GUIDE.pdf">Guia de estudo</a></li>
+<li><span class="fmt docx">DOCX</span><a href="EG/EG_STUDY_GUIDE.docx">Guia de estudo (editável)</a></li>
+<li><span class="fmt pdf">PDF</span><a href="EG/EG_EXAM_ANALYSIS.pdf">Análise de provas + exercícios</a></li>
+<li><span class="fmt pdf">PDF</span><a href="EG/EG_QUICK_REVISION.pdf">Revisão rápida</a></li>
+</ul>
+</div>
 </div>
 
 <div class="box">
-<h2>Documentos transversais</h2>
+<h2>Documentos transversais (ESR, DAA e RAS)</h2>
 <ul>
 <li><span class="fmt pdf">PDF</span><a href="STUDY_OVERVIEW.pdf">Visão geral</a> · <span class="fmt docx">DOCX</span><a href="STUDY_OVERVIEW.docx">editável</a>: âmbito de cada UC, discrepâncias e lacunas</li>
 <li><span class="fmt html">HTML</span><a href="study_plan.html">Plano de estudo</a> · <span class="fmt md">MD</span><a href="study_plan.md">fonte</a></li>
@@ -117,8 +131,8 @@ small{color:#5b6475}
 <li>As etiquetas <b>EXPLÍCITO / PADRÃO OBSERVADO / INFERÊNCIA / COMPLEMENTAR</b> indicam de onde vem cada afirmação. As inferências <b>não são certezas</b>.</li>
 </ul>
 <small>
-<p>Os ficheiros originais das pastas ESR/, DAA/ e RAS/ não foram alterados.</p>
-<p>Para regenerar tudo, corre <code>python _build/build.py</code>. Precisa da biblioteca <code>markdown</code>, do Google Chrome e do Microsoft Word.</p>
+<p>Os ficheiros originais das pastas ESR/, DAA/, RAS/ e EG/ não foram alterados.</p>
+<p>Para regenerar tudo, corre <code>python _build/build.py</code>. Precisa da biblioteca <code>markdown</code>, do Chrome ou Chromium, e do Word ou, fora do Windows, do LibreOffice.</p>
 </small>
 </div>
 </main>

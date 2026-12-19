@@ -1,12 +1,13 @@
 # First-semester study materials
 
-This folder contains study resources for three MEI courses. For the full overview in Portuguese, open the [main page](../index.html) or read the [repository README](../README.md).
+This folder contains study resources for four MEI courses. For the full overview in Portuguese, open the [main page](../index.html) or read the [repository README](../README.md).
 
 **Practice games** (open in a browser; progress is saved in that browser):
 
 - [ESR Arcade](ESR/ESR%20Arcade.html): true/false rounds, calculations, multicast lab, flashcards, boss
 - [DAA Arcade](DAA/DAA%20Arcade.html): G3/G5 true/false, G1 fill-in-the-blanks, calculations, flashcards, boss
 - [RAS Arcade](RAS/RAS%20Arcade.html): practice cases with sub-questions (exam format), requirements clinic, quick decisions, 100-minute mock test, A4 sheet
+- [EG Arcade](EG/EG%20Arcade.html): attribute grammars and Lark AST transformations (exam format), multiple choice, bug hunt, endless exercises, 2-hour mock test
 
 Course materials:
 
@@ -15,10 +16,11 @@ Course materials:
 | [ESR — Engenharia de Serviços em Rede](ESR/) | Practice game, study guide, exam analysis, and quick revision |
 | [DAA — Dados e Aprendizagem Automática](DAA/) | Practice game, study guide, exam analysis, and quick revision |
 | [RAS — Requisitos e Arquiteturas de Software](RAS/) | Practice game, study guide, exam analysis, and quick revision |
+| [EG — Engenharia Gramatical](EG/) | Practice game, study guide, exam analysis, and quick revision |
 
 Each course guide is available in HTML, PDF, and editable DOCX formats. The HTML versions are navigable and include active practice with solutions kept separate.
 
-## Shared resources
+## Shared resources (ESR, DAA and RAS)
 
 - [Study overview (PDF)](STUDY_OVERVIEW.pdf)
 - [Study plan (HTML)](study_plan.html) · [Markdown source](study_plan.md)
